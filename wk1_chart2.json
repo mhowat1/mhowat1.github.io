@@ -1,21 +1,42 @@
- 
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-
-  "title": {
-    "text":"Real GDP Per Capita",
-    "subtitle": ["Current International USD, PPP", "Source: World Bank"]},
-
-  "width": 400,
-  "height": 300,
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+     
+       "title": {
+        "text": "Declining populations",
+        "subtitle":"Cumulative % change in population. Source: UN.",
+        "subtitleFontStyle":"italic",
+        "subtitleFontSize":10,
+        "anchor": "start",
+        "color": "black"},
+    
+      "data": {
+      "url": "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/main/data/demographicsUNPopChange.csv"
+    },
+    
+    "repeat": {"layer": ["S Korea", "Japan", "UK", "Italy", "Spain", "France", "US"]},
+   
+    "spec": {
+        
+        "height": 300,
+        "width": 240,
  
-  "data": {"url": "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/1/s1_example_data/chart2_GDP_pc_6_countries.csv"},
- 
-  "mark": "line",
- 
-  "encoding": {
-    "x": {"field": "Year", "type": "temporal", "title": null},
-    "y": {"field": "GDP pc", "type": "quantitative", "title": null},
-    "color": {"field": "Country Name", "type": "nominal"}
+        "mark": {
+            "type":"line",
+            "strokeWidth":2},    
+  
+        "encoding": {
+            "x": {
+                "field": "Year",
+                "type": "temporal"},
+    
+            "y": {
+                "field": {"repeat": "layer"},
+                "type": "quantitative",
+                "title": null},
+    
+            "color": {
+                "datum": {"repeat": "layer"},
+                "scale": {"range": ["black", "yellow", "orange", "lightgrey", "lightblue", "pink", "lightgreen"]}}
+          } 
+      }
   }
-}
