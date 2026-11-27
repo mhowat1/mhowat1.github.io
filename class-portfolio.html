@@ -19,7 +19,7 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="portfolio.html">PP434 Projects</a></li>
+        <li><a href="portfolio.html">PP434 Project</a></li>
         <li><a href="class-portfolio.html" aria-current="page">PP434 Portfolio</a></li>
         <li><a href="research.html">Publications &amp; Projects</a></li>
         <li><a href="about.html">About</a></li>
@@ -45,7 +45,19 @@
        and add a matching vegaEmbed line in the script at the bottom of the page. -->
 
   <h2>Challenge 2: Building Visualisations</h2>
-  <section class="chart-section"></section>
+  <p class="section-sub">Created with the Economics Observatory Data Hub</p>
+
+  <section class="chart-section">
+    <h3>Coffee, Tea, and Cocoa CPI Weight</h3>
+    <p>This chart shows the relative weights of coffee, tea, and cocoa in the Consumer Price Index (CPI) over time. The data is sourced from the U.S. Bureau of Labor Statistics and reflects changes in consumer spending patterns for these beverages.</p>
+    <figure id="Location3"></figure>
+  </section>
+
+  <section class="chart-section">
+    <h3>Nuclear Power in Great Britain</h3>
+    <p>This chart shows the output of nuclear power in Great Britain over time. The data is sourced from the IEA via ECO-API.</p>
+    <figure id="Location4"></figure>
+  </section>
 
   <h2>Challenge 3: Visualizing a Policy Debate</h2>
   <section class="chart-section"></section>
@@ -90,6 +102,8 @@
   // Be sure to always use the raw link for specs hosted on GitHub.
   vegaEmbed('#Location1', "wk1_chart1.json");
   vegaEmbed('#Location2', "wk1_chart2.json");
+  vegaEmbed('#Location3', "coffee.json");
+  vegaEmbed('#Location4', "nuclear.json");
 </script>
 
 </body>
