@@ -146,6 +146,16 @@ table.simple .meta { margin-top: 4px; }
 
 /* ---------- Chart sections (PP434 pages) ---------- */
 .chart-section { margin-bottom: 40px; }
-.chart-section h3 { margin-bottom: 8px; }
-.chart-section figure { margin: 16px 0 0; max-width: 100%; overflow-x: auto; }
+/* Chart titles: boxed label */
+.chart-section h3 {
+  display: inline-block; margin-bottom: 14px; padding: 6px 14px;
+  border: 2px solid var(--ink); background: var(--paper);
+}
+/* Charts: black frame with a heavier bottom edge */
+.chart-section figure {
+  margin: 16px 0 0; max-width: 100%; overflow-x: auto;
+  padding: 20px; background: var(--paper);
+  border: 2px solid var(--ink); border-bottom-width: 6px;
+}
+.chart-section figure + figure { margin-top: 24px; }
 .page-intro { margin-bottom: 8px; }

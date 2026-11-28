@@ -1,9 +1,9 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Inflation",
+    "text": "Renewable Energy Use in the UK",
     "anchor": "start",
-    "subtitle": "CPI, % | | Source: WB through ECO API",
+    "subtitle": "Gigawatt-hours | Source: IEA through ECO API",
     "fontSize": "14",
     "subtitleFontSize": "12",
     "color": "#000000",
@@ -21,7 +21,7 @@
     "strokeOpacity": 0
   },
   "data": {
-    "url": "https://api.economicsobservatory.com/ukr/infl?vega",
+    "url": "https://api.economicsobservatory.com/gbr/rGWh?vega",
     "format": {
       "type": "json"
     }
