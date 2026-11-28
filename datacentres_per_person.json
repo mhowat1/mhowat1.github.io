@@ -1,0 +1,92 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Data centre electricity use per person, 2020 to 2025: Ireland, United States, Europe, China and World. Log scale.",
+  "width": "container",
+  "height": 300,
+  "autosize": {"type": "fit-x", "contains": "padding"},
+  "title": {
+    "text": "Data centre electricity use per person, 2020–2025",
+    "subtitle": [
+      "Kilowatt-hours per person per year (log scale). IEA estimates exist for 2020 and 2023–2025 only.",
+      "Source: IEA and Ember via Our World in Data; CSO Ireland (MEC02, PEA01)"
+    ],
+    "anchor": "start",
+    "font": "Georgia",
+    "fontSize": 16,
+    "subtitleColor": "#666",
+    "subtitlePadding": 6,
+    "offset": 14
+  },
+  "data": {"url": "datacentres_kwh_per_person.csv"},
+  "transform": [
+    {"calculate": "toNumber(datum.dc_kwh_per_person)", "as": "kwh"},
+    {"calculate": "toNumber(datum.year)", "as": "yr"}
+  ],
+  "encoding": {
+    "x": {
+      "field": "yr",
+      "type": "quantitative",
+      "title": null,
+      "scale": {"domain": [2020, 2025]},
+      "axis": {"values": [2020, 2021, 2022, 2023, 2024, 2025], "format": "d", "grid": false, "domain": true, "domainColor": "#111", "ticks": false, "labelColor": "#111", "labelPadding": 6}
+    },
+    "y": {
+      "field": "kwh",
+      "type": "quantitative",
+      "title": null,
+      "scale": {"type": "log", "domain": [25, 2000]},
+      "axis": {"values": [25, 50, 100, 250, 500, 1000, 2000], "format": ",.0f", "grid": true, "gridColor": "#e5e5e5", "domain": false, "ticks": false, "labelColor": "#666"}
+    },
+    "color": {
+      "field": "region",
+      "type": "nominal",
+      "scale": {
+        "domain": ["Ireland", "Europe", "United States", "China", "World"],
+        "range": ["#111", "#111", "#8a8a8a", "#8a8a8a", "#8a8a8a"]
+      },
+      "legend": null
+    },
+    "strokeDash": {
+      "field": "region",
+      "type": "nominal",
+      "scale": {
+        "domain": ["Ireland", "Europe", "United States", "China", "World"],
+        "range": [[1, 0], [6, 4], [1, 0], [1, 0], [1, 0]]
+      },
+      "legend": null
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "line", "strokeWidth": 2.5},
+      "encoding": {"detail": {"field": "region"}}
+    },
+    {
+      "mark": {"type": "point", "filled": true, "size": 40},
+      "encoding": {
+        "strokeDash": {"value": [1, 0]},
+        "tooltip": [
+          {"field": "region", "title": "Region"},
+          {"field": "year", "title": "Year"},
+          {"field": "kwh", "type": "quantitative", "title": "kWh per person", "format": ","},
+          {"field": "dc_share_of_electricity_pct", "title": "Share of electricity (%)"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"filter": "datum.yr === 2025"},
+        {"calculate": "datum.region + '  ' + format(datum.kwh, ',')", "as": "label"}
+      ],
+      "mark": {"type": "text", "align": "left", "dx": 8, "fontSize": 12, "fontWeight": "bold"},
+      "encoding": {
+        "text": {"field": "label"},
+        "strokeDash": {"value": [1, 0]}
+      }
+    }
+  ],
+  "config": {
+    "font": "-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif",
+    "view": {"stroke": null}
+  }
+}

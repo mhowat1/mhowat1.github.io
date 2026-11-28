@@ -1,0 +1,192 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Ireland's metered electricity consumption by data centres and other customers, 2015 to 2025, with the data centre share labelled above each bar.",
+  "width": "container",
+  "height": 280,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "title": {
+    "text": "Data centres now use almost a quarter of Ireland's electricity",
+    "subtitle": [
+      "Metered electricity consumption, GWh per year. Labels show the data centre share.",
+      "Source: CSO Ireland, Metered Electricity Consumption (MEC02)"
+    ],
+    "anchor": "start",
+    "font": "Georgia",
+    "fontSize": 16,
+    "subtitleColor": "#666",
+    "subtitlePadding": 6,
+    "offset": 14
+  },
+  "data": {
+    "url": "ireland_datacentre_share.csv"
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelAngle": 0,
+        "domain": false,
+        "ticks": false,
+        "labelColor": "#111",
+        "labelPadding": 6
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "fold": [
+            "dc_gwh",
+            "other_gwh"
+          ],
+          "as": [
+            "series_key",
+            "gwh"
+          ]
+        },
+        {
+          "calculate": "toNumber(datum.gwh)",
+          "as": "gwh"
+        },
+        {
+          "calculate": "datum.series_key === 'dc_gwh' ? 'Data centres' : 'Other customers'",
+          "as": "series"
+        },
+        {
+          "calculate": "datum.series_key === 'dc_gwh' ? 0 : 1",
+          "as": "stack_order"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "width": {
+          "band": 0.75
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "gwh",
+          "type": "quantitative",
+          "stack": "zero",
+          "title": null,
+          "axis": {
+            "grid": true,
+            "gridColor": "#e5e5e5",
+            "domain": false,
+            "ticks": false,
+            "labelColor": "#666",
+            "format": ",.0f",
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Data centres",
+              "Other customers"
+            ],
+            "range": [
+              "#111",
+              "#cfcfcf"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "top",
+            "direction": "horizontal",
+            "labelFontSize": 12,
+            "symbolType": "square"
+          }
+        },
+        "order": {
+          "field": "stack_order"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "series",
+            "title": "Customer type"
+          },
+          {
+            "field": "gwh",
+            "type": "quantitative",
+            "title": "GWh",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "toNumber(datum.total_gwh)",
+          "as": "total"
+        },
+        {
+          "calculate": "toNumber(datum.dc_share_pct)",
+          "as": "share"
+        },
+        {
+          "calculate": "format(datum.share, '.0f') + '%'",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -8,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#111"
+      },
+      "encoding": {
+        "y": {
+          "field": "total",
+          "type": "quantitative",
+          "axis": {
+            "grid": true,
+            "gridColor": "#e5e5e5",
+            "domain": false,
+            "ticks": false,
+            "labelColor": "#666",
+            "format": ",.0f",
+            "tickCount": 5
+          },
+          "title": null
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "share",
+            "type": "quantitative",
+            "title": "Data centre share (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "font": "-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    }
+  }
+}
