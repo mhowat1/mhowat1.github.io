@@ -53,10 +53,10 @@ p { margin: 0 0 1em; }
 .links a + a { margin-left: 16px; }
 
 /* ---------- Landing: intro ---------- */
-.intro { display: grid; grid-template-columns: 1fr 150px; gap: 32px; align-items: start; }
+.intro { display: grid; grid-template-columns: 150px 1fr; gap: 32px; align-items: start; }
 .portrait {
   width: 150px; height: 150px; object-fit: cover; border-radius: 50%;
-  background: var(--soft); display: block;
+  background: var(--soft); display: block; order: -1;
 }
 
 /* ---------- Project cards ---------- */
@@ -134,7 +134,7 @@ table.simple .meta { margin-top: 4px; }
   main.wrap { padding-top: 32px; }
   h1 { font-size: 1.7rem; }
   .intro { grid-template-columns: 1fr; }
-  .portrait { order: -1; width: 110px; height: 110px; }
+  .portrait { width: 110px; height: 110px; }
   .cards { grid-template-columns: 1fr; }
   .cards.single .card { grid-template-columns: 1fr; }
   .cards.single .thumb { aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--rule); }
