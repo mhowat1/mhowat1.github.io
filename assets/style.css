@@ -55,7 +55,7 @@ p { margin: 0 0 1em; }
 /* ---------- Landing: intro ---------- */
 .intro { display: grid; grid-template-columns: 1fr 150px; gap: 32px; align-items: start; }
 .portrait {
-  width: 150px; height: 150px; object-fit: cover; border: 1px solid var(--rule);
+  width: 150px; height: 150px; object-fit: cover; border-radius: 50%;
   background: var(--soft); display: block;
 }
 
@@ -83,9 +83,11 @@ img.thumb { display: block; }
 
 /* Full-width variant for the portfolio page */
 .cards.single { grid-template-columns: 1fr; }
+.cards + .cards { margin-top: 24px; }
 .cards.single .card { display: grid; grid-template-columns: 260px 1fr; }
-.cards.single .thumb { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--rule); }
+.cards.single .thumb { aspect-ratio: auto; min-height: 100%; object-position: left top; border-bottom: 0; border-right: 1px solid var(--rule); }
 .cards.single .card:hover .thumb { border-right-color: var(--paper); }
+.cards.single .card.soon:hover .thumb { border-color: var(--rule); }
 
 /* ---------- Lists (publications, projects, CV-style) ---------- */
 .entries { list-style: none; margin: 0; padding: 0; }
