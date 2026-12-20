@@ -1,0 +1,481 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 560,
+  "height": 560,
+  "data": {
+    "values": [
+      {
+        "label": "",
+        "t0": 3.1416,
+        "t1": 6.2832,
+        "value": null,
+        "fill": "#e6dccb"
+      },
+      {
+        "label": "",
+        "t0": 0,
+        "t1": 3.1416,
+        "value": null,
+        "fill": "#cfe8d8"
+      },
+      {
+        "label": "Traditional fossil fuels $70.2B",
+        "t0": 3.1416,
+        "t1": 4.7124,
+        "value": 70.2,
+        "fill": "#2f5a6b"
+      },
+      {
+        "label": "Direct spending $16.3B",
+        "t0": 3.1416,
+        "t1": 4.7124,
+        "value": 16.3,
+        "fill": "#8a9a9e"
+      },
+      {
+        "label": "CCS $2.3B",
+        "t0": 4.7124,
+        "t1": 6.2832,
+        "value": 2.3,
+        "fill": "#4f8fae"
+      },
+      {
+        "label": "",
+        "t0": 4.7124,
+        "t1": 6.2832,
+        "value": 2,
+        "fill": "#a9cde0"
+      },
+      {
+        "label": "Traditional renewables $12.2B",
+        "t0": 0,
+        "t1": 1.5708,
+        "value": 12.2,
+        "fill": "#5bb36a"
+      },
+      {
+        "label": "",
+        "t0": 0,
+        "t1": 1.5708,
+        "value": 6,
+        "fill": "#9bd3a3"
+      },
+      {
+        "label": "Corn ethanol $16.8B",
+        "t0": 1.5708,
+        "t1": 3.1416,
+        "value": 16.8,
+        "fill": "#d9a81e"
+      },
+      {
+        "label": "",
+        "t0": 1.5708,
+        "t1": 3.1416,
+        "value": 5,
+        "fill": "#f2d060"
+      }
+    ]
+  },
+  "transform": [
+    {
+      "calculate": "datum.value == null ? 270 : 30 * sqrt(datum.value)",
+      "as": "r"
+    },
+    {
+      "calculate": "(datum.t0 + datum.t1) / 2",
+      "as": "tMid"
+    },
+    {
+      "calculate": "datum.r + 14",
+      "as": "rLabel"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "arc",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "theta": {
+          "field": "t0",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              6.2832
+            ],
+            "range": [
+              0,
+              6.2832
+            ]
+          },
+          "stack": null
+        },
+        "theta2": {
+          "field": "t1"
+        },
+        "radius": {
+          "field": "r",
+          "type": "quantitative",
+          "scale": null
+        },
+        "color": {
+          "field": "fill",
+          "type": "nominal",
+          "scale": null
+        },
+        "order": {
+          "field": "r",
+          "sort": "descending"
+        },
+        "tooltip": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "white",
+        "strokeWidth": 12
+      },
+      "encoding": {
+        "x": {
+          "value": 280
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": 560
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#e3632b",
+        "strokeWidth": 4
+      },
+      "encoding": {
+        "x": {
+          "value": 280
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": 560
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "name": "Fossil Fuels",
+            "amount": "$72.5 billion",
+            "x": 190,
+            "y": 115,
+            "align": "center",
+            "color": "#333",
+            "size": 15
+          },
+          {
+            "name": "Renewable Energy",
+            "amount": "$29 billion",
+            "x": 375,
+            "y": 115,
+            "align": "center",
+            "color": "#333",
+            "size": 15
+          },
+          {
+            "name": "Carbon Capture\nand Storage",
+            "amount": "$2.3 billion",
+            "x": 200,
+            "y": 175,
+            "align": "center",
+            "color": "#333",
+            "size": 13
+          },
+          {
+            "name": "Traditional\nRenewables",
+            "amount": "$12.2 billion",
+            "x": 470,
+            "y": 195,
+            "align": "center",
+            "color": "#333",
+            "size": 13
+          },
+          {
+            "name": "Corn Ethanol",
+            "amount": "$16.8 billion",
+            "x": 445,
+            "y": 395,
+            "align": "center",
+            "color": "#333",
+            "size": 13
+          },
+          {
+            "name": "Tax Breaks",
+            "amount": "$53.9 billion",
+            "x": 105,
+            "y": 325,
+            "align": "center",
+            "color": "white",
+            "size": 11
+          },
+          {
+            "name": "Direct Spending",
+            "amount": "$16.3 billion",
+            "x": 225,
+            "y": 325,
+            "align": "center",
+            "color": "white",
+            "size": 11
+          },
+          {
+            "name": "Traditional\nFossil Fuels",
+            "amount": "$70.2 billion",
+            "x": 160,
+            "y": 430,
+            "align": "center",
+            "color": "white",
+            "size": 14
+          },
+          {
+            "name": "",
+            "amount": "$0.3\nbillion",
+            "x": 218,
+            "y": 250,
+            "align": "center",
+            "color": "#333",
+            "size": 10
+          },
+          {
+            "name": "",
+            "amount": "$2\nbillion",
+            "x": 258,
+            "y": 252,
+            "align": "center",
+            "color": "#333",
+            "size": 10
+          },
+          {
+            "name": "",
+            "amount": "$6\nbillion",
+            "x": 305,
+            "y": 239,
+            "align": "center",
+            "color": "#333",
+            "size": 10
+          },
+          {
+            "name": "",
+            "amount": "$6.2\nbillion",
+            "x": 355,
+            "y": 229,
+            "align": "center",
+            "color": "#333",
+            "size": 10
+          },
+          {
+            "name": "",
+            "amount": "$5\nbillion",
+            "x": 302,
+            "y": 296,
+            "align": "center",
+            "color": "#333",
+            "size": 10
+          },
+          {
+            "name": "",
+            "amount": "$11.8\nbillion",
+            "x": 315,
+            "y": 369,
+            "align": "center",
+            "color": "#333",
+            "size": 10
+          }
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "datum.name == '' ? 0 : length(split(datum.name, '\\n'))",
+          "as": "nLines"
+        },
+        {
+          "calculate": "datum.y + datum.nLines * (datum.size + 2)",
+          "as": "yAmount"
+        }
+      ],
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.name != ''"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontWeight": "bold",
+            "baseline": "top",
+            "lineBreak": "\n"
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative",
+              "scale": null
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative",
+              "scale": null
+            },
+            "text": {
+              "field": "name"
+            },
+            "color": {
+              "field": "color",
+              "type": "nominal",
+              "scale": null
+            },
+            "size": {
+              "field": "size",
+              "type": "quantitative",
+              "scale": null
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "baseline": "top",
+            "lineBreak": "\n",
+            "lineHeight": 11
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative",
+              "scale": null
+            },
+            "y": {
+              "field": "yAmount",
+              "type": "quantitative",
+              "scale": null
+            },
+            "text": {
+              "field": "amount"
+            },
+            "color": {
+              "field": "color",
+              "type": "nominal",
+              "scale": null
+            },
+            "size": {
+              "field": "size",
+              "type": "quantitative",
+              "scale": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#333",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "x": {
+          "value": 231
+        },
+        "y": {
+          "value": 262
+        },
+        "x2": {
+          "value": 242
+        },
+        "y2": {
+          "value": 260
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rect",
+        "fill": "white",
+        "stroke": "white",
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "x": {
+          "value": 166
+        },
+        "x2": {
+          "value": 394
+        },
+        "y": {
+          "value": 52
+        },
+        "y2": {
+          "value": 92
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "text": "Federal Subsidies",
+        "color": "#e3632b",
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "baseline": "middle"
+      },
+      "encoding": {
+        "x": {
+          "value": 280
+        },
+        "y": {
+          "value": 72
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "text": "FIGURES FROM 2002 TO 2008",
+        "color": "#e3632b",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "align": "right",
+        "baseline": "bottom"
+      },
+      "encoding": {
+        "x": {
+          "value": 560
+        },
+        "y": {
+          "value": 560
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  },
+  "resolve": {
+    "scale": {
+      "x": "independent",
+      "y": "independent"
+    }
+  }
+}

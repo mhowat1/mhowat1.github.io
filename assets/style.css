@@ -160,4 +160,6 @@ table.simple .meta { margin-top: 4px; }
   border: 2px solid var(--ink); border-bottom-width: 6px;
 }
 .chart-section figure + figure { margin-top: 24px; }
+.chart-section figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.chart-section figure .chart-placeholder { margin-top: 0; }
 .page-intro { margin-bottom: 8px; }

@@ -60,23 +60,38 @@
   </section>
 
   <h2>Challenge 3: Visualizing a Policy Debate</h2>
-  <p class="section-sub">Should the EU rapidly expand data centre capacity to compete in AI? Supporters cite competitiveness; Ireland's experience shows the strain on electricity grids.</p>
+  <p class="section-sub">Should the EU expand its data centre capacity to compete with the U.S. and China? Ireland's experience of rapid expansion shows the possible strain on electricity grids.</p>
   
   <section class="chart-section">
     <h3>Europe's Capacity Grows Slower than the U.S. and China in the Data Centre Market</h3>
-    <p>This chart shows the dominance of the U.S. in data centre capacity, the slower growth of Europe relative to the U.S. and China, and highlights the growth of Irish data centres  in</p>
+    <p>This chart shows the dominance of the U.S. in data centre capacity as well as the slower growth of Europe relative to the U.S. and China.</p>
     <figure id="Location5"></figure>
   </section>
 
   <section class="chart-section">
     <h3>Data Centres in Ireland: A Case Study</h3>
-    <p>This chart shows the growth of data centres in Ireland, and the strain on electricity grids. This highlights the need for preparedness and planning to implement a sustainable growth plan at the national level alongside EU data centre development goals.</p>
+    <p>Rapid expansion of data centres in Ireland has led to increased demand for electricity and strain on the grid. This highlights the need for preparedness and planning to implement a sustainable growth plan at the national level alongside EU data centre development goals.</p>
     <figure id="Location6"></figure>
   </section>
 
     
   <h2>Challenge 4: Replicating and Improving a Chart</h2>
-  <section class="chart-section"></section>
+  <section class="chart-section">
+    <h3>Original Chart</h3>
+    <figure><img src="federal%20subsidies%20434.jpg" alt="Nested circle chart of US federal subsidies, 2002 to 2008: fossil fuels $72.5 billion and renewable energy $29 billion, each split into tax breaks and direct spending"></figure>
+  </section>
+
+  <section class="chart-section">
+    <h3>Recreation with Vega-Lite</h3>
+    <!-- The chart replaces this placeholder once recreation.json is in the main folder -->
+    <figure id="Location7"><div class="chart-placeholder">Chart coming soon</div></figure>
+  </section>
+
+  <section class="chart-section">
+    <h3>Improving the Chart</h3>
+    <p>The original chart was difficult to read and interpret. I switched to a bar graph with one bar for each quadrant, and clarified the distinction between tax breaks and direct spending in the legend.</p>
+    <figure id="Location8"></figure>
+  </section>
 
   <h2>Challenge 5: Accessing Data using an API and Scraper</h2>
   <section class="chart-section"></section>
@@ -119,6 +134,10 @@
   vegaEmbed('#Location4', "renewables.json");
   vegaEmbed('#Location5', "datacentres_twh.json");
   vegaEmbed('#Location6', "ireland_datacentres.json");
+  vegaEmbed('#Location7', "recreation.json").catch(() => {
+    document.querySelector('#Location7').innerHTML = '<div class="chart-placeholder">Chart coming soon</div>';
+  });
+  vegaEmbed('#Location8', "subsidies_stacked_bar.json");
 </script>
 
 </body>
