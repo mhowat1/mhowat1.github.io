@@ -1,0 +1,71 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Most Everest Attempts Now Succeed. In the 1980s, Fewer Than 1 in 10 Did",
+    "subtitle": ["Climbing attempts (approximate) and success rate by year, 1980 to 2025", "Source: The Himalayan Database, via High Adventure Expeditions"],
+    "anchor": "start", "color": "#333333", "fontSize": 17, "subtitleColor": "#6b6b6b", "subtitleFontSize": 12, "offset": 14
+  },
+  "width": 555,
+  "height": 340,
+  "data": {"url": "everest_tidy.csv"},
+  "transform": [{"filter": "datum.year >= 1980"}],
+  "encoding": {
+    "x": {
+      "field": "year", "type": "ordinal", "title": null,
+      "axis": {"labelAngle": 0, "labelExpr": "datum.value % 10 == 0 ? datum.value : ''", "labelOverlap": false, "ticks": false, "domainColor": "#cccccc"}
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {"joinaggregate": [{"op": "sum", "field": "climbers", "as": "total"}], "groupby": ["year"]},
+        {"calculate": "datum.outcome == 'Successful' ? 0 : 1", "as": "stack_order"}
+      ],
+      "mark": {"type": "bar"},
+      "encoding": {
+        "y": {"field": "climbers", "type": "quantitative", "stack": "zero", "title": "Attempts", "scale": {"domain": [0, 1200]}, "axis": {"gridColor": "#ececec", "domain": false, "ticks": false, "tickCount": 6}},
+        "color": {
+          "field": "outcome", "type": "nominal", "title": null,
+          "scale": {"domain": ["Successful", "Unsuccessful", "Success rate"], "range": ["#2f6b4f", "#b7d8c5", "#0d2419"]},
+          "legend": {"orient": "top", "symbolType": "square"}
+        },
+        "order": {"field": "stack_order"},
+        "tooltip": [
+          {"field": "year", "title": "Year"},
+          {"field": "outcome", "title": "Outcome"},
+          {"field": "climbers", "title": "Attempts", "format": ","},
+          {"field": "total", "title": "All attempts that year", "format": ","}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"pivot": "outcome", "value": "climbers", "groupby": ["year"]},
+        {"calculate": "datum.Successful / (datum.Successful + datum.Unsuccessful)", "as": "rate"},
+        {"impute": "rate", "key": "year", "keyvals": {"start": 1980, "stop": 2026}, "value": null}
+      ],
+      "encoding": {
+        "y": {"field": "rate", "type": "quantitative", "title": "Success rate", "scale": {"domain": [0, 1]}, "axis": {"orient": "right", "format": ".0%", "grid": false, "domain": false, "ticks": false, "tickCount": 5}}
+      },
+      "layer": [
+        {"mark": {"type": "line", "color": "white", "strokeWidth": 4, "strokeJoin": "round"}},
+        {"mark": {"type": "line", "strokeWidth": 2, "strokeJoin": "round"}, "encoding": {"color": {"datum": "Success rate"}}},
+        {
+          "transform": [{"filter": "isValid(datum.rate)"}],
+          "mark": {"type": "circle", "size": 26, "stroke": "white", "strokeWidth": 0.8, "opacity": 1},
+          "encoding": {
+            "color": {"datum": "Success rate"},
+            "tooltip": [{"field": "year", "title": "Year"}, {"field": "rate", "title": "Success rate", "format": ".0%"}]
+          }
+        }
+      ]
+    }
+  ],
+  "resolve": {"scale": {"y": "independent"}},
+  "config": {
+    "font": "EB Garamond, Garamond, Georgia, serif",
+    "view": {"stroke": null},
+    "axis": {"labelColor": "#6b6b6b", "titleColor": "#6b6b6b", "titleFontWeight": "normal", "labelFontSize": 12, "titleFontSize": 12},
+    "legend": {"labelFontSize": 12, "labelColor": "#333333"}
+  }
+}

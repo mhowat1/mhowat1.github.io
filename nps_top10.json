@@ -130,9 +130,9 @@
         "color": {
           "condition": {
             "test": "datum.rank === 1",
-            "value": "#1757ac"
+            "value": "#1b4332"
           },
-          "value": "#84b9f3"
+          "value": "#b7e4c7"
         }
       }
     },

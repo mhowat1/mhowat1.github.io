@@ -94,7 +94,7 @@
   </section>
 
   <h2>Challenge 5: Accessing Data using an API and Scraper</h2>
-  <p class="section-sub">This chart is drawn from a live call to the US National Park Service's visitor statistics API each time the page loads.</p>
+  <p class="section-sub">The first chart is drawn from a live call to the US National Park Service's visitor statistics API each time the page loads. The second uses data collected with a web scraper.</p>
 
   <section class="chart-section">
     <h3>America's Most Visited National Parks</h3>
@@ -139,6 +139,13 @@
     <p class="api-url"><code id="npsUrl"></code></p>
   </section>
 
+  <section class="chart-section">
+    <h3>Everest Attempts and Summits: Web Scraper</h3>
+    <p>I scraped Everest attempts and summits from a PDF table on High Adventure Expeditions' site, split rows into columns by delimiter, and charted 1980 onwards.</p>
+    <figure id="Location10"></figure>
+    <p>See the scraper code in this <a href="https://colab.research.google.com/drive/1LKUw76M_YB0lWMTImctECrsFgOJK8NNY?usp=sharing">Google Colab notebook</a>.</p>
+  </section>
+
   <h2>Challenge 6: Creating a UK Devolution Dashboard</h2>
   <section class="chart-section">
     <p>Access the UK Devolution Dashboard <a href="DevolutionDashboard.html">here</a>.</p>
@@ -181,6 +188,7 @@
     document.querySelector('#Location7').innerHTML = '<div class="chart-placeholder">Chart coming soon</div>';
   });
   vegaEmbed('#Location8', "subsidies_stacked_bar.json");
+  vegaEmbed('#Location10', "everest_chart.json");
 
   // Challenge 5: live data from the NPS Visitor Use Statistics API.
   // The API doesn't allow cross-origin fetches (no CORS headers), so the data is
