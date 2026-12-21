@@ -1,0 +1,156 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Top 10 most visited US national parks in 2025. The rows are inserted live from the NPS Visitor Use Statistics API by class-portfolio.html.",
+  "config": {
+    "font": "EB Garamond, Garamond, Georgia, serif",
+    "view": {
+      "stroke": null
+    }
+  },
+  "title": {
+    "text": "Great Smoky Mountains Has Twice the Visitors of Any Other Park",
+    "subtitle": "Recreation visits to the 10 most visited US national parks, 2025 | NPS Visitor Use Statistics API",
+    "anchor": "start",
+    "color": "#333333",
+    "fontSize": 17,
+    "subtitleColor": "#6b6b6b",
+    "subtitleFontSize": 12,
+    "offset": 14
+  },
+  "width": 470,
+  "height": 340,
+  "data": {
+    "name": "visits",
+    "values": []
+  },
+  "transform": [
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "RecreationVisitors",
+          "as": "visits"
+        }
+      ],
+      "groupby": [
+        "UnitCode",
+        "UnitName"
+      ]
+    },
+    {
+      "calculate": "replace(datum.UnitName, regexp(' NP.*$'), '')",
+      "as": "park"
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "rank"
+        }
+      ],
+      "sort": [
+        {
+          "field": "visits",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "filter": "datum.rank <= 10"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "park",
+      "type": "nominal",
+      "sort": {
+        "field": "visits",
+        "order": "descending"
+      },
+      "title": null,
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelColor": "#333333",
+        "labelFontSize": 13,
+        "labelPadding": 8,
+        "labelLimit": 200
+      }
+    },
+    "x": {
+      "field": "visits",
+      "type": "quantitative",
+      "title": "Recreation visits",
+      "axis": {
+        "format": "~s",
+        "labelExpr": "datum.value === 0 ? '0' : datum.label",
+        "domain": false,
+        "ticks": false,
+        "grid": true,
+        "gridColor": "#ececec",
+        "labelColor": "#6b6b6b",
+        "titleColor": "#6b6b6b",
+        "titleFontWeight": "normal",
+        "tickCount": 6
+      }
+    },
+    "tooltip": [
+      {
+        "field": "rank",
+        "type": "quantitative",
+        "title": "Rank"
+      },
+      {
+        "field": "UnitName",
+        "type": "nominal",
+        "title": "Park"
+      },
+      {
+        "field": "UnitCode",
+        "type": "nominal",
+        "title": "Park code"
+      },
+      {
+        "field": "visits",
+        "type": "quantitative",
+        "format": ",",
+        "title": "Recreation visits, 2025"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.7
+        }
+      },
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "datum.rank === 1",
+            "value": "#1757ac"
+          },
+          "value": "#84b9f3"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "color": "#333333",
+        "fontSize": 12
+      },
+      "encoding": {
+        "text": {
+          "field": "visits",
+          "type": "quantitative",
+          "format": ".3s"
+        }
+      }
+    }
+  ]
+}
