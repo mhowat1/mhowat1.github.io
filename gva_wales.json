@@ -1,0 +1,342 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Choropleth of 2024 GVA per head for the 22 Welsh local authorities.",
+  "title": {
+    "text": "Cardiff and Flintshire Beat the UK Average GVA per Head. Most of Wales Lags Behind.",
+    "subtitle": [
+      "Gross value added (GVA) per head, 2024 (provisional). UK average: £37,189. Wales: £27,438.",
+      "Source: StatsWales"
+    ],
+    "anchor": "start",
+    "fontSize": 22,
+    "subtitleFontSize": 13,
+    "subtitleColor": "#555",
+    "subtitlePadding": 6,
+    "offset": 16
+  },
+  "config": {
+    "font": "EB Garamond, Garamond, Georgia, serif",
+    "legend": {
+      "labelFontSize": 12,
+      "titleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "width": 500,
+  "height": 600,
+  "projection": {
+    "type": "mercator"
+  },
+  "data": {
+    "url": "GVAWales.csv"
+  },
+  "transform": [
+    {
+      "fold": [
+        "Isle of Anglesey",
+        "Gwynedd",
+        "Conwy",
+        "Denbighshire",
+        "Flintshire",
+        "Wrexham",
+        "Powys",
+        "Ceredigion",
+        "Pembrokeshire",
+        "Carmarthenshire",
+        "Swansea",
+        "Neath Port Talbot",
+        "Bridgend",
+        "Vale of Glamorgan",
+        "Cardiff",
+        "Rhondda Cynon Taf",
+        "Merthyr Tydfil",
+        "Caerphilly",
+        "Blaenau Gwent",
+        "Torfaen",
+        "Monmouthshire",
+        "Newport"
+      ],
+      "as": [
+        "council",
+        "gva"
+      ]
+    },
+    {
+      "calculate": "toNumber(datum.gva)",
+      "as": "gva"
+    },
+    {
+      "lookup": "council",
+      "from": {
+        "data": {
+          "url": "https://raw.githubusercontent.com/martinjc/UK-GeoJSON/master/json/administrative/wal/lad.json",
+          "format": {
+            "type": "json",
+            "property": "features"
+          }
+        },
+        "key": "properties.LAD13NM"
+      },
+      "as": "geo"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "color": {
+          "field": "gva",
+          "type": "quantitative",
+          "title": "GVA per head (£)",
+          "scale": {
+            "domain": [
+              15000,
+              30000,
+              45000
+            ],
+            "range": [
+              "#e3effc",
+              "#84b9f3",
+              "#1757ac"
+            ]
+          },
+          "legend": {
+            "orient": "top-left", "direction": "vertical",
+            "format": ",.0f",
+            "values": [
+              15000,
+              20000,
+              25000,
+              30000,
+              35000,
+              40000,
+              45000
+            ],
+            "gradientLength": 180
+          }
+        },
+        "tooltip": [
+          {
+            "field": "council",
+            "title": "Council"
+          },
+          {
+            "field": "gva",
+            "type": "quantitative",
+            "format": ",",
+            "title": "GVA per head (£)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "not": {
+              "field": "council",
+              "oneOf": [
+                "Blaenau Gwent",
+                "Torfaen",
+                "Merthyr Tydfil",
+                "Caerphilly",
+                "Rhondda Cynon Taf",
+                "Bridgend",
+                "Neath Port Talbot",
+                "Vale of Glamorgan",
+                "Newport",
+                "Flintshire",
+                "Wrexham",
+                "Cardiff"
+              ]
+            }
+          }
+        },
+        {
+          "calculate": "geoCentroid(null, datum.geo)",
+          "as": "centre"
+        },
+        {
+          "calculate": "datum.centre[0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.centre[1]",
+          "as": "lat"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "council",
+          "type": "nominal"
+        },
+        "color": {
+          "value": "#222"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "field": "council",
+            "equal": "Flintshire"
+          }
+        },
+        {
+          "calculate": "geoCentroid(null, datum.geo)",
+          "as": "centre"
+        },
+        {
+          "calculate": "datum.centre[0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.centre[1]",
+          "as": "lat"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "align": "left",
+        "baseline": "middle",
+        "dx": 42,
+        "dy": -11
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "council",
+          "type": "nominal"
+        },
+        "color": {
+          "value": "#222"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "field": "council",
+            "equal": "Wrexham"
+          }
+        },
+        {
+          "calculate": "geoCentroid(null, datum.geo)",
+          "as": "centre"
+        },
+        {
+          "calculate": "datum.centre[0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.centre[1]",
+          "as": "lat"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "align": "left",
+        "baseline": "middle",
+        "dx": 51,
+        "dy": 2
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "council",
+          "type": "nominal"
+        },
+        "color": {
+          "value": "#222"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "field": "council",
+            "equal": "Cardiff"
+          }
+        },
+        {
+          "calculate": "geoCentroid(null, datum.geo)",
+          "as": "centre"
+        },
+        {
+          "calculate": "datum.centre[0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.centre[1]",
+          "as": "lat"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "align": "left",
+        "baseline": "middle",
+        "dx": 24,
+        "dy": 12
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "council",
+          "type": "nominal"
+        },
+        "color": {
+          "value": "#222"
+        }
+      }
+    }
+  ]
+}

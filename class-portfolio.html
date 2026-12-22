@@ -148,7 +148,17 @@
   </section>
 
   <h2>Challenge 7: Mapping</h2>
-  <section class="chart-section"></section>
+  <section class="chart-section">
+    <h3>Wales's Most Visited Castles</h3>
+    <p>This map shows the 20 most visited castles in Wales. Larger circles mean more annual visits.</p>
+    <figure id="Location11"></figure>
+  </section>
+
+  <section class="chart-section">
+    <h3>Economic Output per Head in Wales</h3>
+    <p>This choropleth shows gross value added (GVA) per head in each of Wales's 22 local authorities in 2024. Darker blue means higher output per head. Hover over an area to see its figure.</p>
+    <figure id="Location12"></figure>
+  </section>
 
   <h2>Challenge 8: Working with Big Data</h2>
   <section class="chart-section"></section>
@@ -185,6 +195,8 @@
   });
   vegaEmbed('#Location8', "subsidies_stacked_bar.json");
   vegaEmbed('#Location10', "everest_chart.json");
+  vegaEmbed('#Location11', "castles.json");
+  vegaEmbed('#Location12', "gva_wales.json");
 
   // Challenge 5: live data from the NPS Visitor Use Statistics API.
   // The API doesn't allow cross-origin fetches (no CORS headers), so the data is

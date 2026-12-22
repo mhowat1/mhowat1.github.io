@@ -1,0 +1,241 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "The 20 most visited castles in Wales",
+    "subtitle": [
+      "Annual visits, 2019 or nearest available year. Pembroke is an approximate figure from press reports.",
+      "Source: Welsh Government, Visits to Tourist Attractions in Wales"
+    ],
+    "anchor": "start",
+    "fontSize": 22,
+    "subtitleFontSize": 13,
+    "subtitleColor": "#555",
+    "subtitlePadding": 6,
+    "offset": 16
+  },
+  "config": {
+    "font": "EB Garamond, Garamond, Georgia, serif",
+    "legend": {
+      "labelFontSize": 12,
+      "titleFontSize": 13
+    }
+  },
+  "width": 500,
+  "height": 600,
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/martinjc/UK-GeoJSON/master/json/administrative/wal/lad.json",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#eee",
+        "stroke": "white"
+      }
+    },
+    {
+      "data": {
+        "url": "wales_castles_with_visits.csv"
+      },
+      "transform": [
+        {
+          "filter": "toNumber(datum.visits_rank) > 0 && toNumber(datum.visits_rank) <= 20"
+        },
+        {
+          "calculate": "replace(datum.name, ' Castle', '')",
+          "as": "label"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "circle",
+            "opacity": 0.7
+          },
+          "encoding": {
+            "longitude": {
+              "field": "longitude",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "latitude",
+              "type": "quantitative"
+            },
+            "size": {
+              "field": "visits",
+              "type": "quantitative",
+              "title": "Annual visits"
+            },
+            "tooltip": [
+              {
+                "field": "name",
+                "title": "Castle"
+              },
+              {
+                "field": "visits",
+                "type": "quantitative",
+                "format": ","
+              },
+              {
+                "field": "visits_year",
+                "type": "nominal",
+                "title": "Year"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "not": {
+                  "field": "name",
+                  "oneOf": [
+                    "Beaumaris Castle",
+                    "Castell Coch",
+                    "Pembroke Castle",
+                    "Conwy Castle",
+                    "Cardiff Castle"
+                  ]
+                }
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 14,
+            "color": "#222",
+            "align": "left",
+            "baseline": "middle",
+            "dx": 9
+          },
+          "encoding": {
+            "longitude": {
+              "field": "longitude",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "latitude",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "label",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "field": "name",
+                "oneOf": [
+                  "Beaumaris Castle",
+                  "Castell Coch",
+                  "Pembroke Castle"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 14,
+            "color": "#222",
+            "align": "right",
+            "baseline": "middle",
+            "dx": -9
+          },
+          "encoding": {
+            "longitude": {
+              "field": "longitude",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "latitude",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "label",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "field": "name",
+                "oneOf": [
+                  "Conwy Castle"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 14,
+            "color": "#222",
+            "align": "center",
+            "baseline": "bottom",
+            "dy": -9
+          },
+          "encoding": {
+            "longitude": {
+              "field": "longitude",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "latitude",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "label",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "field": "name",
+                "oneOf": [
+                  "Cardiff Castle"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 14,
+            "color": "#222",
+            "align": "left",
+            "baseline": "middle",
+            "dx": 13
+          },
+          "encoding": {
+            "longitude": {
+              "field": "longitude",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "latitude",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "label",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
