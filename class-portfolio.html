@@ -120,16 +120,8 @@
     </table>
 
     <h4>c. Data Returned</h4>
-    <p>The response is a JSON array, with one object per park per month. With a <code>callback</code>, the same array comes wrapped in a function call. Each object looks like this:</p>
-    <pre><code>{"Month": 1, "NonRecreationVisitors": 300, "RecreationVisitors": 5520,
- "UnitCode": "CHIR", "UnitName": "Chiricahua NP", "Year": 2025}</code></pre>
-    <ul>
-      <li><strong>Mostly tidy.</strong> The data is in long format: each row is one observation (a park in a month), and each field is one variable. It needs no reshaping, and the counts are plain integers.</li>
-      <li><strong>Monthly, not annual.</strong> To rank the parks, the chart adds up each park's 12 monthly <code>RecreationVisitors</code> figures, sorts them and keeps the top 10. All of this happens in Vega-Lite transforms.</li>
-      <li><strong>Two variables in one field.</strong> <code>UnitName</code> holds the park's name and its designation together, as in "Zion NP". The chart strips the abbreviation for its labels.</li>
-      <li><strong>Two kinds of visitor.</strong> <code>RecreationVisitors</code> counts people visiting the park for leisure, which is the official figure for ranking parks. <code>NonRecreationVisitors</code> counts through-traffic, commuters and staff, so the chart leaves it out.</li>
-    </ul>
-
+    <p>The response is a JSON array, with one object per park per month. The data is mostly tidy and in long format. The monthly totals need to be added up for annual numbers, and the park names needed to be stripped for chart labels. The chart uses only the <code>RecreationVisitors</code> field, which counts people visiting the park for leisure, rather than the total visitor count, which includes commuters and staff.</p>
+     
     <h4>Full URL used in the chart</h4>
     <p>The URL calls all parks registered as National Parks. The chart is limited to the top 10 parks based on visits.</p>
     <p class="api-url"><code id="npsUrl"></code></p>
@@ -150,7 +142,7 @@
   <h2>Challenge 7: Mapping</h2>
   <section class="chart-section">
     <h3>Wales's Most Visited Castles</h3>
-    <p>This map shows the 20 most visited castles in Wales. Larger circles mean more annual visits.</p>
+    <p>Wales has over 600 castles. This map shows the 20 most visited.</p>
     <figure id="Location11"></figure>
   </section>
 

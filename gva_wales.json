@@ -2,7 +2,7 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "description": "Choropleth of 2024 GVA per head for the 22 Welsh local authorities.",
   "title": {
-    "text": "Cardiff and Flintshire Beat the UK Average GVA per Head. Most of Wales Lags Behind.",
+    "text": "Only Cardiff and Flintshire Beat the UK Average.",
     "subtitle": [
       "Gross value added (GVA) per head, 2024 (provisional). UK average: £37,189. Wales: £27,438.",
       "Source: StatsWales"
