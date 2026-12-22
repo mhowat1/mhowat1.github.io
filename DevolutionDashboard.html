@@ -10,6 +10,24 @@
   <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+
+  <style>
+    /* Grid: 2 columns x 3 rows, wider than the text column on large screens */
+    .dashboard {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+      width: min(1040px, calc(100vw - 48px)); margin: 32px 0 0 50%; transform: translateX(-50%);
+    }
+    .panel { display: flex; flex-direction: column; margin: 0; padding: 18px 20px 14px;
+      border: 2px solid var(--ink); border-bottom-width: 6px; min-width: 0; }
+    .panel h2 { font-size: 1.1rem; margin: 0 0 4px; padding: 0; border: 0; }
+    .panel .unit { color: var(--muted); font-size: 0.88rem; line-height: 1.45; margin: 0 0 10px; }
+    .panel .key { display: flex; gap: 16px; font-size: 0.82rem; margin: 0 0 8px; }
+    .panel .key span::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--line); }
+    .panel .chart { width: 100%; min-height: 230px; margin-top: auto; }
+    .panel .source { color: var(--muted); font-size: 0.8rem; margin: 8px 0 0; }
+    .notes { margin-top: 48px; }
+    @media (max-width: 720px) { .dashboard { grid-template-columns: minmax(0, 1fr); } }
+  </style>
 </head>
 <body>
 
@@ -32,8 +50,18 @@
 
   <p><a href="class-portfolio.html">← Back to PP434 Class Portfolio</a></p>
 
-  <h1>UK Devolution Dashboard</h1>
+  <h1>UK Devolution Dashboard: Scotland</h1>
   <p class="lede">Challenge 6 of the PP434 Class Portfolio.</p>
+
+  <p>The Scottish Parliament took up its powers in 1999, with control over areas including health and education. The Scotland Acts of 2012 and 2016 later added tax and benefit powers. These six charts follow what has changed since then, in funding and in people's lives, with the UK alongside for comparison where there is one. The dashed lines mark 1999 and 2016.</p>
+
+  <!-- The six panels are added here by the loop at the bottom of the page -->
+  <div class="dashboard" id="dashboard"></div>
+
+  <section class="notes">
+    <h2>Data and Method</h2>
+    <p> See the code and notes on the method at the Google collab notebook <a href="https://colab.research.google.com/drive/1lB8bpSMi45PCXxaBp2xA5lHNlZr7WK42?usp=sharing"> here </a></p>
+  </section>
 
 </main>
 
@@ -47,6 +75,102 @@
     <span class="muted">© 2026 Meghan Howat</span>
   </div>
 </footer>
+
+<script>
+  // The data files are read as raw files from GitHub.
+  const dataFolder = "https://raw.githubusercontent.com/mhowat1/mhowat1.github.io/main/devolution/";
+  const gers = ["Scottish Government, GERS 2025-26", "https://www.gov.scot/publications/government-expenditure-revenue-scotland-2025-26/"];
+
+  const blue = "#257de0", grey = "#767676";   // Scotland, comparison
+
+  // One entry per chart: everything that differs between the six.
+  const charts = [
+    { file: "health_spending", title: "Scotland's Health Spending Lead Has Narrowed", compare: "UK",
+      unit: "Public spending on health per person, 2025-26 prices", format: "£,.0f", domain: [0, 5000], sources: [gers] },
+    { file: "education_spending", title: "Education Spending Held Up as the UK's Fell", compare: "UK",
+      unit: "Public spending on education per person, 2025-26 prices", format: "£,.0f", domain: [0, 5000], sources: [gers] },
+    { file: "tax_share", title: "Devolved Taxes Jumped in 2016-17",
+      unit: "Devolved tax revenue as a percentage of devolved spending", format: ".0f", suffix: "%", domain: [0, 40], sources: [gers] },
+    { file: "life_expectancy", title: "Life Expectancy Still Trails the UK", compare: "UK",
+      unit: "Life expectancy at birth in years (axis starts at 70)", format: ".0f", tooltipFormat: ".1f", domain: [70, 86],
+      sources: [["Office for National Statistics", "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/periodexpectationoflifeexbysingleyearofage"]] },
+    { file: "child_poverty", title: "Child Poverty Is Now Well below the UK Rate", compare: "UK",
+      unit: "Percentage of children in relative poverty after housing costs", format: ".0f", suffix: "%", domain: [0, 40],
+      sources: [["StatsWales, from DWP data", "https://stats.gov.wales/en-GB/dfb7cdb7-43e2-430b-87a2-c33ef5e09a50"]] },
+    { file: "drug_deaths", title: "Drug Death Rate Is Far above England and Wales", compare: "England and Wales",
+      unit: "Drug deaths per 100,000 people (age-standardised)", format: ".0f", tooltipFormat: ".1f", domain: [0, 30],
+      sources: [["National Records of Scotland", "https://www.nrscotland.gov.uk/publications/drug-related-deaths-in-scotland-2025/"],
+                ["ONS", "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/datasets/deathsrelatedtodrugpoisoningenglandandwalesreferencetable"]] }
+  ];
+
+  // Builds the Vega-Lite spec for one chart. All six share this design.
+  function makeSpec(chart) {
+    const pound = chart.format.startsWith("£") ? "£" : "";
+    const label = (field, f) => `'${pound}' + format(${field}, '${f.replace("£", "")}') + '${chart.suffix || ""}'`;
+    const x = { field: "year", type: "quantitative", title: null,
+      scale: { domain: [1994, 2026], nice: false },
+      axis: { format: "d", values: [1995, 2000, 2005, 2010, 2015, 2020, 2025], grid: false } };
+    const y = { field: "value", type: "quantitative", title: null,
+      scale: { domain: chart.domain, zero: false },
+      axis: { labelExpr: label("datum.value", chart.format), tickCount: 4 } };
+    const color = { field: "area", type: "nominal", legend: null,
+      scale: { domain: ["Scotland", "UK", "England and Wales"], range: [blue, grey, grey] } };
+    const detail = { field: "sex" };   // separate lines for women and men on the life expectancy chart
+
+    return {
+      $schema: "https://vega.github.io/schema/vega-lite/v6.json",
+      description: chart.title + ". " + chart.unit + ".",
+      width: "container", height: 210,
+      data: { url: dataFolder + chart.file + ".json" },
+      transform: [{ calculate: label("datum.value", chart.tooltipFormat || chart.format), as: "shown" }],
+      layer: [
+        { data: { values: [{ year: 1999, text: "Parliament opens" }, { year: 2016, text: "2016 Act" }] },
+          layer: [
+            { mark: { type: "rule", color: "#666", strokeDash: [4, 3] }, encoding: { x: x } },
+            { mark: { type: "text", align: "left", dx: 4, y: -7, color: "#666", fontSize: 11 }, encoding: { x: x, text: { field: "text" } } }
+          ] },
+        { mark: { type: "line", strokeWidth: 2 }, encoding: { x: x, y: y, color: color, detail: detail } },
+        { transform: [
+            { filter: "datum.sex != 'All' && datum.area == 'UK'" },
+            { window: [{ op: "row_number", as: "rank" }], sort: [{ field: "year", order: "ascending" }], groupby: ["sex"] },
+            { filter: "datum.rank == 1" },
+            { calculate: "datum.sex == 'Females' ? 'Women' : 'Men'", as: "label" }],
+          mark: { type: "text", align: "left", dy: -15, fontSize: 12, fontWeight: 600, color: "#111" },
+          encoding: { x: x, y: y, text: { field: "label" } } },
+        { params: [{ name: "hover", select: { type: "point", on: "pointerover", nearest: true, clear: "pointerout" } }],
+          mark: { type: "point", filled: true, size: 70 },
+          encoding: { x: x, y: y, color: color,
+            detail: detail,
+            opacity: { condition: { param: "hover", empty: false, value: 1 }, value: 0 },
+            tooltip: [{ field: "period", title: "Period" }, { field: "area", title: "Area" }, { field: "shown", title: "Value" }] } }
+      ],
+      config: { font: "Helvetica Neue, Arial, sans-serif", view: { stroke: null },
+        axis: { labelColor: "#555", labelFontSize: 11, gridColor: "#e5e5e5", domainColor: "#999", tickColor: "#999" } }
+    };
+  }
+
+  // The loop: adds a panel to the grid and embeds its chart, once for each entry above.
+  const dashboard = document.querySelector("#dashboard");
+  for (const chart of charts) {
+    const links = chart.sources.map(([name, url]) => `<a href="${url}">${name}</a>`).join(", ");
+    const key = `<span style="--line: ${blue}">Scotland</span>`
+      + (chart.compare ? `<span style="--line: ${grey}">${chart.compare}</span>` : "");
+
+    const panel = document.createElement("figure");
+    panel.className = "panel";
+    panel.innerHTML = `
+      <h2>${chart.title}</h2>
+      <p class="unit">${chart.unit}</p>
+      <div class="key">${key}</div>
+      <div class="chart" id="${chart.file}"></div>
+      <p class="source">Source: ${links} · <a href="${dataFolder + chart.file}.json">Data</a></p>`;
+    dashboard.appendChild(panel);
+
+    vegaEmbed("#" + chart.file, makeSpec(chart), { actions: false }).catch(() => {
+      document.querySelector("#" + chart.file).innerHTML = '<div class="chart-placeholder">Chart could not be loaded</div>';
+    });
+  }
+</script>
 
 </body>
 </html>
