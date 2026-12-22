@@ -103,28 +103,23 @@
   </section>
 
   <section class="chart-section api-notes">
-    <h3>How the API Works</h3>
-    <p>The data comes from the National Park Service's Visitor Use Statistics service, run by its Integrated Resource Management Applications (IRMA) team. This is a different service from the main NPS Developer API at developer.nps.gov, which has information about each park but no visitor counts.</p>
+    <h3>API Description</h3>
+    <p>The data comes from the National Park Service's Visitor Use Statistics service, run by its Integrated Resource Management Applications (IRMA) team.</p>
 
     <h4>a. Base URL</h4>
     <p><code>https://irmaservices.nps.gov/v3/rest/stats/</code></p>
-    <p>The service is public and needs no API key or account. It has two endpoints:</p>
-    <ul>
-      <li><code>visitation</code> returns monthly visits for the parks you name. This chart uses it.</li>
-      <li><code>total/{year}</code> returns monthly totals for the whole park system in one year.</li>
-    </ul>
+    <p>There are two endpoints available: <code>visitation</code> for monthly visits by park, and <code>total/{year}</code> for total visits for the full park system in a year. This visualisation uses the <code>visitation</code> endpoint. </p>
 
-    <h4>b. Elements needed to call the data</h4>
-    <p>The <code>visitation</code> endpoint takes query parameters after a <code>?</code>, joined with <code>&amp;</code>:</p>
+    <h4>b. API call parameters</h4>
     <table class="simple">
-      <tr><td><code>unitCodes</code></td><td>A comma-separated list of four-letter park codes, such as <code>GRSM</code> for Great Smoky Mountains or <code>YELL</code> for Yellowstone. This chart lists every unit designated a National Park. Left blank, it returns all of the roughly 400 NPS sites, including parkways, recreation areas and memorials.</td></tr>
+      <tr><td><code>unitCodes</code></td><td>A comma-separated list of four-letter park codes (e.g. <code>GRSM</code> for Great Smoky Mountains, <code>YELL</code> for Yellowstone)</td></tr>
       <tr><td><code>startMonth</code>, <code>startYear</code></td><td>The first month of the period, here <code>1</code> and <code>2025</code>.</td></tr>
       <tr><td><code>endMonth</code>, <code>endYear</code></td><td>The last month of the period, here <code>12</code> and <code>2025</code>.</td></tr>
-      <tr><td><code>format=json</code></td><td>Asks for JSON. Without it, the service returns XML.</td></tr>
-      <tr><td><code>callback</code></td><td>The name of a JavaScript function to wrap the data in (JSONP). The service doesn't send the cross-origin (CORS) headers a browser needs to fetch data from another site, so this page loads the data as a script instead. The function <code>drawParksChart</code> then passes it to Vega-Lite.</td></tr>
+      <tr><td><code>format=json</code></td><td>Sets the return format to JSON instead of the default, XML.</td></tr>
+      <tr><td><code>callback</code></td><td>The name of the JavaScript function to wrap the data in (JSONP).</td></tr>
     </table>
 
-    <h4>c. The data that is returned</h4>
+    <h4>c. Data Returned</h4>
     <p>The response is a JSON array, with one object per park per month. With a <code>callback</code>, the same array comes wrapped in a function call. Each object looks like this:</p>
     <pre><code>{"Month": 1, "NonRecreationVisitors": 300, "RecreationVisitors": 5520,
  "UnitCode": "CHIR", "UnitName": "Chiricahua NP", "Year": 2025}</code></pre>
@@ -136,6 +131,7 @@
     </ul>
 
     <h4>Full URL used in the chart</h4>
+    <p>The URL calls all parks registered as National Parks. The chart is limited to the top 10 parks based on visits.</p>
     <p class="api-url"><code id="npsUrl"></code></p>
   </section>
 
