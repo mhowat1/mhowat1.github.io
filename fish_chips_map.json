@@ -1,0 +1,351 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Choropleth of the percentage change in the median menu price of fish and chips by UK region, 2019 to 2026. London had the smallest rise.",
+  "title": {
+    "text": "Fish & Chips Prices Are Rising Faster Outside London",
+    "subtitle": [
+      "Change in median menu price by region, 2019 to 2026 (January to August).",
+      "Grey: no 2019 or 2026 prices. Source: LSE Growth Lab, AutoCPI (menu photos)"
+    ],
+    "anchor": "start",
+    "fontSize": 20,
+    "subtitleFontSize": 13,
+    "subtitleColor": "#555",
+    "subtitlePadding": 6,
+    "offset": 16,
+    "frame": "bounds"
+  },
+  "config": {
+    "font": "EB Garamond, Garamond, Georgia, serif",
+    "legend": {
+      "labelFontSize": 12,
+      "titleFontSize": 13
+    },
+    "view": {
+      "stroke": null
+    }
+  },
+  "width": 460,
+  "height": 600,
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/ITL1_UK_2025.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "transform": [
+        {
+          "calculate": "'No 2019 or 2026 prices'",
+          "as": "note"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#d9d9d9",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "title": "Region"
+          },
+          {
+            "field": "note",
+            "title": "Change"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/LSE-PP434/main/weeks/week08/data/menu_iconic_by_year_region.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "median_price": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.item == 'fish & chips' && datum.itl1_id != 'UK' && (datum.year == 2019 || datum.year == 2026)"
+        },
+        {
+          "calculate": "datum.year == 2019 ? datum.median_price : null",
+          "as": "m19"
+        },
+        {
+          "calculate": "datum.year == 2026 ? datum.median_price : null",
+          "as": "m26"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "m19",
+              "as": "p19"
+            },
+            {
+              "op": "max",
+              "field": "m26",
+              "as": "p26"
+            },
+            {
+              "op": "valid",
+              "field": "m19",
+              "as": "n19"
+            },
+            {
+              "op": "valid",
+              "field": "m26",
+              "as": "n26"
+            }
+          ],
+          "groupby": [
+            "itl1_id",
+            "itl1"
+          ]
+        },
+        {
+          "filter": "datum.n19 > 0 && datum.n26 > 0"
+        },
+        {
+          "calculate": "datum.p26 / datum.p19 - 1",
+          "as": "change"
+        },
+        {
+          "lookup": "itl1_id",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/ITL1_UK_2025.json",
+              "format": {
+                "type": "topojson",
+                "feature": "geog"
+              }
+            },
+            "key": "properties.id"
+          },
+          "as": "geo"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "geoshape",
+            "stroke": "white",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "shape": {
+              "field": "geo",
+              "type": "geojson"
+            },
+            "color": {
+              "field": "change",
+              "type": "quantitative",
+              "title": "Change in price",
+              "scale": {
+                "domain": [
+                  0.4,
+                  0.65,
+                  0.9
+                ],
+                "range": [
+                  "#e3effc",
+                  "#84b9f3",
+                  "#1757ac"
+                ]
+              },
+              "legend": {
+                "format": ".0%",
+                "values": [
+                  0.4,
+                  0.5,
+                  0.6,
+                  0.7,
+                  0.8,
+                  0.9
+                ]
+              }
+            },
+            "tooltip": [
+              {
+                "field": "itl1",
+                "title": "Region"
+              },
+              {
+                "field": "p19",
+                "type": "quantitative",
+                "format": ".2f",
+                "title": "Median price 2019 (£)"
+              },
+              {
+                "field": "p26",
+                "type": "quantitative",
+                "format": ".2f",
+                "title": "Median price 2026 (£)"
+              },
+              {
+                "field": "change",
+                "type": "quantitative",
+                "format": ".0%",
+                "title": "Change"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.itl1_id == 'TLI'"
+            }
+          ],
+          "mark": {
+            "type": "geoshape",
+            "filled": false,
+            "stroke": "#111",
+            "strokeWidth": 1.3,
+            "tooltip": null
+          },
+          "encoding": {
+            "shape": {
+              "field": "geo",
+              "type": "geojson"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.itl1_id == 'TLI'"
+            }
+          ],
+          "mark": {
+            "type": "rule",
+            "color": "#111",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "longitude": {
+              "datum": 0
+            },
+            "latitude": {
+              "datum": 51.7
+            },
+            "longitude2": {
+              "datum": 1.2
+            },
+            "latitude2": {
+              "datum": 54.15
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.itl1_id != 'TLI'"
+            },
+            {
+              "calculate": "{TLC: -2.0, TLD: -2.9, TLE: -1.2, TLF: -0.7, TLG: -2.2, TLH: 1.0, TLJ: -0.65, TLK: -2.32, TLL: -3.7, TLM: -4.2}[datum.itl1_id]",
+              "as": "lon"
+            },
+            {
+              "calculate": "{TLC: 55.0, TLD: 54.62, TLE: 54.0, TLF: 52.95, TLG: 52.5, TLH: 52.35, TLJ: 51.1, TLK: 51.2, TLL: 51.98, TLM: 56.8}[datum.itl1_id]",
+              "as": "lat"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "tooltip": null
+          },
+          "encoding": {
+            "longitude": {
+              "field": "lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "change",
+              "type": "quantitative",
+              "format": ".0%"
+            },
+            "color": {
+              "condition": {
+                "test": "datum.change > 0.7",
+                "value": "#fff"
+              },
+              "value": "#111"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.itl1_id == 'TLI'"
+            },
+            {
+              "calculate": "'London +' + format(datum.change, '.0%')",
+              "as": "label"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 15,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "longitude": {
+              "datum": 2.2
+            },
+            "latitude": {
+              "datum": 54.75
+            },
+            "text": {
+              "field": "label"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.itl1_id == 'TLI'"
+            },
+            {
+              "calculate": "'London +' + format(datum.change, '.0%')",
+              "as": "label"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 13
+          },
+          "encoding": {
+            "longitude": {
+              "datum": 2.2
+            },
+            "latitude": {
+              "datum": 54.38
+            },
+            "text": {
+              "value": "smallest rise of 11 regions"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

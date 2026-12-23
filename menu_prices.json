@@ -1,0 +1,231 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Bar chart of the total percentage change in menu prices by item, 2019 to 2026, with a switch to include or exclude London.",
+  "title": {
+    "text": "Fish & Chips Rose the Most, With or Without London",
+    "subtitle": [
+      "Change in average menu price by item, 2019 to 2026 (January to August).",
+      "Simple average of regional medians. Source: LSE Growth Lab, AutoCPI (menu photos)"
+    ],
+    "anchor": "start",
+    "frame": "bounds",
+    "fontSize": 20,
+    "subtitleFontSize": 13,
+    "subtitleColor": "#555",
+    "subtitlePadding": 6,
+    "offset": 16
+  },
+  "config": {
+    "font": "EB Garamond, Garamond, Georgia, serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "titleFontWeight": "normal"
+    }
+  },
+  "width": 450,
+  "height": {
+    "step": 30
+  },
+  "params": [
+    {
+      "name": "london",
+      "value": "Includes London",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "Includes London",
+          "Excludes London"
+        ],
+        "name": " "
+      }
+    }
+  ],
+  "data": {
+    "url": "https://raw.githubusercontent.com/jhellingsdata/LSE-PP434/main/weeks/week08/data/menu_iconic_by_year_region.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "median_price": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.itl1_id != 'UK' && (datum.year == 2019 || datum.year == 2026)"
+    },
+    {
+      "calculate": "datum.year == 2019 ? datum.median_price : null",
+      "as": "all19"
+    },
+    {
+      "calculate": "datum.year == 2026 ? datum.median_price : null",
+      "as": "all26"
+    },
+    {
+      "calculate": "datum.year == 2019 && datum.itl1_id != 'TLI' ? datum.median_price : null",
+      "as": "ex19"
+    },
+    {
+      "calculate": "datum.year == 2026 && datum.itl1_id != 'TLI' ? datum.median_price : null",
+      "as": "ex26"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "mean",
+          "field": "all19",
+          "as": "all19"
+        },
+        {
+          "op": "mean",
+          "field": "all26",
+          "as": "all26"
+        },
+        {
+          "op": "mean",
+          "field": "ex19",
+          "as": "ex19"
+        },
+        {
+          "op": "mean",
+          "field": "ex26",
+          "as": "ex26"
+        },
+        {
+          "op": "valid",
+          "field": "ex19",
+          "as": "n_ex19"
+        }
+      ],
+      "groupby": [
+        "item"
+      ]
+    },
+    {
+      "calculate": "datum.all26 / datum.all19 - 1",
+      "as": "change_all"
+    },
+    {
+      "calculate": "london == 'Includes London' ? datum.all19 : (datum.n_ex19 > 0 ? datum.ex19 : null)",
+      "as": "p19"
+    },
+    {
+      "calculate": "london == 'Includes London' ? datum.all26 : datum.ex26",
+      "as": "p26"
+    },
+    {
+      "calculate": "datum.p19 == null ? null : datum.p26 / datum.p19 - 1",
+      "as": "change"
+    },
+    {
+      "calculate": "datum.change == null ? 'No 2019 prices outside London' : format(datum.change, '.0%')",
+      "as": "label"
+    },
+    {
+      "calculate": "datum.change == null ? 0 : datum.change",
+      "as": "label_x"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "item",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "change_all",
+        "op": "max",
+        "order": "descending"
+      },
+      "axis": {
+        "labelFontSize": 13,
+        "ticks": false,
+        "domain": false,
+        "labelPadding": 8
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "color": "#1757ac",
+        "height": 20,
+        "cornerRadiusEnd": 4,
+        "invalid": "filter"
+      },
+      "encoding": {
+        "x": {
+          "field": "change",
+          "type": "quantitative",
+          "title": "Total change in price, 2019 to 2026",
+          "scale": {
+            "domain": [
+              0,
+              0.75
+            ]
+          },
+          "axis": {
+            "format": ".0%",
+            "tickCount": 5,
+            "gridColor": "#e6e6e6",
+            "domain": false,
+            "ticks": false
+          }
+        },
+        "tooltip": [
+          {
+            "field": "item",
+            "title": "Item"
+          },
+          {
+            "field": "p19",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Average price 2019 (£)"
+          },
+          {
+            "field": "p26",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Average price 2026 (£)"
+          },
+          {
+            "field": "change",
+            "type": "quantitative",
+            "format": ".1%",
+            "title": "Total change"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 13
+      },
+      "encoding": {
+        "x": {
+          "field": "label_x",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.change == null",
+            "value": "#666"
+          },
+          "value": "#111"
+        }
+      }
+    }
+  ]
+}

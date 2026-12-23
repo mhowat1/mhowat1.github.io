@@ -153,7 +153,20 @@
   </section>
 
   <h2>Challenge 8: Working with Big Data</h2>
-  <section class="chart-section"></section>
+  <p class="section-sub">I used the summarised data to calculate the total % change in price from 2019 to 2026, as 2017 and 2018 coverage was spotty for some items. I separated London to see how much it drove the increases, then broke down the fish and chips change by region.</p>
+
+  <section class="chart-section">
+    <h3>Which Menu Prices Rose Most?</h3>
+    <p>This chart shows the total change in average menu prices by item between 2019 and 2026. Use the switch to include or exclude London.</p>
+    <figure id="Location13" class="switch-chart"></figure>
+    <p class="meta">Note: croissant, English breakfast, guinness, pad thai and sausage roll have 2019 prices for only 2 to 5 of the 12 UK regions, so their changes partly reflect which regions are covered.</p>
+  </section>
+
+  <section class="chart-section">
+    <h3>Fish &amp; Chips Price Changes by Region</h3>
+    <p>Fish and chips prices rose faster in every other region with data than in London. They rose by more than 80% in the North East, South West, North West and Wales, compared with 44% in London. London is still the most expensive region, but the gap has narrowed in percentage terms. Hover over a region to see its prices.</p>
+    <figure id="Location14"></figure>
+  </section>
 
   <h2>Challenge 9: Creating Interactive Charts</h2>
   <section class="chart-section"></section>
@@ -189,6 +202,8 @@
   vegaEmbed('#Location10', "everest_chart.json");
   vegaEmbed('#Location11', "castles.json");
   vegaEmbed('#Location12', "gva_wales.json");
+  vegaEmbed('#Location13', "menu_prices.json");
+  vegaEmbed('#Location14', "fish_chips_map.json");
 
   // Challenge 5: live data from the NPS Visitor Use Statistics API.
   // The API doesn't allow cross-origin fetches (no CORS headers), so the data is
