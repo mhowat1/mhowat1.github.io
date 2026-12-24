@@ -243,6 +243,7 @@
       "mark": {
         "type": "geoshape",
         "filled": false,
+        "fill": null,
         "stroke": "black",
         "strokeWidth": 1.5,
         "tooltip": null
@@ -253,6 +254,6 @@
     "view": {
       "stroke": null
     },
-    "font": "Helvetica Neue, Arial, sans-serif"
+    "font": "'EB Garamond', Garamond, Georgia, serif"
   }
 }
