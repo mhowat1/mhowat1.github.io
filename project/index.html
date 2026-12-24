@@ -1,26 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PP434 Project · Meghan Howat</title>
+  <link rel="stylesheet" href="../assets/style.css">
+
+  <!-- Vega libraries: these must come before your own scripts -->
   <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
   <style>
-    #chart1 { width: 100%; max-width: 960px; }
+    /* Below this width the map collapses, so on phones it scrolls sideways inside its frame */
+    #chart1 { width: 100%; min-width: 660px; }
     .vega-bind { display: inline-block; margin: 8px 16px 0 0; font-size: 14px; }
-    figcaption { font-size: 12px; color: #555; max-width: 960px; }
   </style>
 </head>
-
 <body>
-  <figure>
-    <div id="chart1"></div>
-    <figcaption>
-      Source: <a href="https://climateknowledgeportal.worldbank.org/">World Bank Climate Change Knowledge Portal</a>,
-      CMIP6 ensemble. Boundaries: Natural Earth; they imply no position on disputed territory.
-      Code: <a href="https://github.com/mhowat1/mhowat1.github.io/tree/main/project">GitHub repository</a>.
-    </figcaption>
-  </figure>
 
-  <script>
-    vegaEmbed('#chart1', 'specs/chart1.json', { actions: { export: true, source: true, compiled: false, editor: false } });
-  </script>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="../index.html">Meghan Howat</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="./" aria-current="page">Project</a></li>
+        <li><a href="../class-portfolio.html">Portfolio</a></li>
+        <li><a href="../research.html">Projects &amp; Publications</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>PP434 Project</h1>
+
+  <section class="chart-section">
+    <figure>
+      <div id="chart1"></div>
+      <figcaption>
+        Source: <a href="https://climateknowledgeportal.worldbank.org/">World Bank Climate Change Knowledge Portal</a>,
+        CMIP6 ensemble. Boundaries: Natural Earth; they imply no position on disputed territory.
+        Code: <a href="https://github.com/mhowat1/mhowat1.github.io/tree/main/project">GitHub repository</a>.
+      </figcaption>
+    </figure>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/mhowat1">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/your-profile">LinkedIn</a></li>
+      <li><a href="mailto:m.l.howat@lse.ac.uk">Email</a></li>
+    </ul>
+    <span class="muted">© 2026 Meghan Howat</span>
+  </div>
+</footer>
+
+<script>
+  vegaEmbed('#chart1', 'specs/chart1.json', { actions: { export: true, source: true, compiled: false, editor: false } });
+</script>
+
 </body>
+</html>
