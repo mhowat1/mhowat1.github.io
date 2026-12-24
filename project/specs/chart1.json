@@ -1,0 +1,258 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "World map of projected warming by country. Every country warms under every scenario, and warming is greatest at high northern latitudes and in continental interiors. Use the dropdowns to change the emissions scenario and time period. India is outlined in black.",
+  "title": {
+    "text": "Every country warms, but how much depends on emissions",
+    "subtitle": [
+      "Projected change in annual mean temperature (°C) compared with 1995–2014, median of CMIP6 climate models.",
+      "Countries warm faster than the global average because land heats up faster than the ocean."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "height": 400,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "projection": {
+    "type": "equalEarth"
+  },
+  "params": [
+    {
+      "name": "scenario",
+      "value": "ssp245",
+      "bind": {
+        "input": "select",
+        "name": "Emissions scenario: ",
+        "options": [
+          "ssp126",
+          "ssp245",
+          "ssp370",
+          "ssp585"
+        ],
+        "labels": [
+          "Low (SSP1-2.6)",
+          "Middle of the road (SSP2-4.5)",
+          "High (SSP3-7.0)",
+          "Very high (SSP5-8.5)"
+        ]
+      }
+    },
+    {
+      "name": "period",
+      "value": "2040-2059",
+      "bind": {
+        "input": "select",
+        "name": "Period: ",
+        "options": [
+          "2040-2059",
+          "2080-2099"
+        ],
+        "labels": [
+          "2040–2059",
+          "2080–2099"
+        ]
+      }
+    }
+  ],
+  "layer": [
+    {
+      "description": "Base layer: every country in grey, so countries without data still show",
+      "data": {
+        "url": "data/raw/countries-50m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.id !== '010'"
+        },
+        {
+          "calculate": "'No data'",
+          "as": "no_data"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e0e0e0",
+        "stroke": "white",
+        "strokeWidth": 0.3
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "title": "Country"
+          },
+          {
+            "field": "no_data",
+            "title": "Projected warming"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Warming layer: map shapes joined to the CCKP data for the selected scenario and period",
+      "data": {
+        "url": "data/raw/countries-50m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.id !== '010'"
+        },
+        {
+          "calculate": "datum.id + '|' + scenario + '|' + period",
+          "as": "join_key"
+        },
+        {
+          "lookup": "join_key",
+          "from": {
+            "data": {
+              "url": "data/clean/chart1_warming.csv",
+              "format": {
+                "type": "csv",
+                "parse": {
+                  "iso_num": "string"
+                }
+              }
+            },
+            "key": "join_key",
+            "fields": [
+              "iso3",
+              "name",
+              "anomaly_p10",
+              "anomaly_median",
+              "anomaly_p90"
+            ]
+          }
+        },
+        {
+          "filter": "isValid(datum.anomaly_median)"
+        },
+        {
+          "calculate": "'+' + format(datum.anomaly_median, '.1f') + '°C'",
+          "as": "warming_label"
+        },
+        {
+          "calculate": "format(datum.anomaly_p10, '.1f') + ' to ' + format(datum.anomaly_p90, '.1f') + '°C'",
+          "as": "range_label"
+        }
+      ],
+      "params": [
+        {
+          "name": "hover",
+          "select": {
+            "type": "point",
+            "on": "pointerover",
+            "clear": "pointerout",
+            "fields": [
+              "iso3"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white"
+      },
+      "encoding": {
+        "color": {
+          "field": "anomaly_median",
+          "type": "quantitative",
+          "title": "Warming (°C)",
+          "scale": {
+            "scheme": "orangered",
+            "domain": [
+              0,
+              10
+            ],
+            "clamp": true
+          },
+          "legend": {
+            "orient": "bottom-left",
+            "direction": "horizontal",
+            "gradientLength": 180,
+            "titleFontWeight": "normal",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10
+            ]
+          }
+        },
+        "strokeWidth": {
+          "condition": {
+            "param": "hover",
+            "empty": false,
+            "value": 1.5
+          },
+          "value": 0.3
+        },
+        "stroke": {
+          "condition": {
+            "param": "hover",
+            "empty": false,
+            "value": "#222"
+          },
+          "value": "white"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Country"
+          },
+          {
+            "field": "warming_label",
+            "title": "Projected warming (median)"
+          },
+          {
+            "field": "range_label",
+            "title": "Range across models (10th–90th percentile)"
+          }
+        ]
+      }
+    },
+    {
+      "description": "India outline",
+      "data": {
+        "url": "data/raw/countries-50m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.id === '356'"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "filled": false,
+        "stroke": "black",
+        "strokeWidth": 1.5,
+        "tooltip": null
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Helvetica Neue, Arial, sans-serif"
+  }
+}

@@ -1,0 +1,26 @@
+<head>
+  <meta charset="utf-8">
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <style>
+    #chart1 { width: 100%; max-width: 960px; }
+    .vega-bind { display: inline-block; margin: 8px 16px 0 0; font-size: 14px; }
+    figcaption { font-size: 12px; color: #555; max-width: 960px; }
+  </style>
+</head>
+
+<body>
+  <figure>
+    <div id="chart1"></div>
+    <figcaption>
+      Source: <a href="https://climateknowledgeportal.worldbank.org/">World Bank Climate Change Knowledge Portal</a>,
+      CMIP6 ensemble. Boundaries: Natural Earth; they imply no position on disputed territory.
+      Code: <a href="https://github.com/mhowat1/mhowat1.github.io/tree/main/project">GitHub repository</a>.
+    </figcaption>
+  </figure>
+
+  <script>
+    vegaEmbed('#chart1', 'specs/chart1.json', { actions: { export: true, source: true, compiled: false, editor: false } });
+  </script>
+</body>
