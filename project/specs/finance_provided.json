@@ -1,0 +1,361 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Scatter plot of donor countries. The horizontal axis shows each country's share of the cumulative CO2 emitted by all donors in the chart; the vertical axis shows its share of the bilateral adaptation finance they provide. Countries above the diagonal line give more than their share of past emissions; countries below it give less.",
+  "title": {
+    "text": "Who gives their share?",
+    "subtitle": [
+      "Each donor's share of bilateral adaptation finance (2022–2024 average) vs its share of donors' CO₂ emitted since 1750.",
+      "Above the line: gives more than its share of past emissions. Below: gives less. Both axes on a log scale."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "height": 460,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "layer": [
+    {
+      "description": "Fair-share line: share of finance = share of emissions",
+      "data": {
+        "values": [
+          {
+            "v": 0.001
+          },
+          {
+            "v": 100
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "color": "#888",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "strokeWidth": 1,
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "v",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "description": "Label for the fair-share line",
+      "data": {
+        "values": [
+          {
+            "v": 20,
+            "label": "Fair share"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -8,
+        "dy": -8,
+        "fontSize": 11,
+        "color": "#666",
+        "angle": 0
+      },
+      "encoding": {
+        "x": {
+          "field": "v",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "data/clean/finance_provided.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "finance_usd_avg": "number",
+            "finance_usd_per_capita": "number",
+            "share_of_finance_pct": "number",
+            "share_of_responsibility_pct": "number",
+            "fair_share_ratio": "number",
+            "cumulative_co2_gt": "number",
+            "population": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.share_of_finance_pct > 0 && datum.share_of_responsibility_pct > 0"
+        },
+        {
+          "calculate": "datum.fair_share_ratio >= 1 ? 'Gives more than its share' : 'Gives less than its share'",
+          "as": "group"
+        },
+        {
+          "calculate": "format(datum.finance_usd_avg / 1e6, ',.0f') + ' million a year'",
+          "as": "finance_label"
+        },
+        {
+          "calculate": "format(datum.finance_usd_per_capita, ',.2f')",
+          "as": "per_person_label"
+        },
+        {
+          "calculate": "datum.fair_share_ratio >= 1 ? format(datum.fair_share_ratio, '.1f') + '× its share' : format(datum.fair_share_ratio, '.2f') + '× its share'",
+          "as": "ratio_label"
+        }
+      ],
+      "layer": [
+        {
+          "params": [
+            {
+              "name": "hover",
+              "select": {
+                "type": "point",
+                "on": "pointerover",
+                "clear": "pointerout",
+                "fields": [
+                  "iso3"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "circle",
+            "opacity": 0.8,
+            "stroke": "white",
+            "strokeWidth": 0.5
+          },
+          "encoding": {
+            "size": {
+              "field": "finance_usd_avg",
+              "type": "quantitative",
+              "title": "Finance a year",
+              "scale": {
+                "range": [
+                  30,
+                  900
+                ]
+              },
+              "legend": {
+                "values": [
+                  100000000.0,
+                  1000000000.0
+                ],
+                "labelExpr": "datum.value >= 1e9 ? '$' + format(datum.value / 1e9, '~g') + ' billion' : '$' + format(datum.value / 1e6, '~g') + ' million'",
+                "symbolFillColor": "#bbb",
+                "symbolStrokeWidth": 0
+              }
+            },
+            "color": {
+              "field": "group",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": [
+                  "Gives more than its share",
+                  "Gives less than its share"
+                ],
+                "range": [
+                  "#0072B2",
+                  "#D55E00"
+                ]
+              }
+            },
+            "stroke": {
+              "condition": {
+                "param": "hover",
+                "empty": false,
+                "value": "#222"
+              },
+              "value": "white"
+            },
+            "strokeWidth": {
+              "condition": {
+                "param": "hover",
+                "empty": false,
+                "value": 1.5
+              },
+              "value": 0.5
+            },
+            "tooltip": [
+              {
+                "field": "name",
+                "title": "Country"
+              },
+              {
+                "field": "finance_label",
+                "title": "Adaptation finance (USD)"
+              },
+              {
+                "field": "per_person_label",
+                "title": "Per person (USD a year)"
+              },
+              {
+                "field": "share_of_finance_pct",
+                "title": "Share of donors' finance (%)",
+                "format": ".2f"
+              },
+              {
+                "field": "share_of_responsibility_pct",
+                "title": "Share of donors' CO₂ since 1750 (%)",
+                "format": ".2f"
+              },
+              {
+                "field": "ratio_label",
+                "title": "Gives"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Labels for the largest donors and emitters",
+          "transform": [
+            {
+              "window": [
+                {
+                  "op": "rank",
+                  "as": "finance_rank"
+                }
+              ],
+              "sort": [
+                {
+                  "field": "finance_usd_avg",
+                  "order": "descending"
+                }
+              ]
+            },
+            {
+              "window": [
+                {
+                  "op": "rank",
+                  "as": "emissions_rank"
+                }
+              ],
+              "sort": [
+                {
+                  "field": "cumulative_co2_gt",
+                  "order": "descending"
+                }
+              ]
+            },
+            {
+              "filter": "datum.finance_rank <= 6 || datum.emissions_rank <= 4"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -10,
+            "dy": -8,
+            "fontSize": 11,
+            "fontWeight": "bold",
+            "color": "#222"
+          },
+          "encoding": {
+            "text": {
+              "field": "name"
+            }
+          }
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "share_of_responsibility_pct",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "share_of_finance_pct",
+          "type": "quantitative"
+        }
+      }
+    }
+  ],
+  "encoding": {
+    "x": {
+      "type": "quantitative",
+      "scale": {
+        "type": "log",
+        "domain": [
+          0.02,
+          60
+        ]
+      },
+      "axis": {
+        "title": "Share of donors' CO₂ emitted since 1750 (%)",
+        "labelExpr": "format(datum.value, '~g') + '%'",
+        "gridOpacity": 0.4,
+        "values": [
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5,
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ]
+      }
+    },
+    "y": {
+      "type": "quantitative",
+      "scale": {
+        "type": "log",
+        "domain": [
+          0.02,
+          60
+        ]
+      },
+      "axis": {
+        "title": "Share of donors' bilateral adaptation finance (%)",
+        "labelExpr": "format(datum.value, '~g') + '%'",
+        "gridOpacity": 0.4,
+        "values": [
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5,
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ]
+      }
+    }
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "EB Garamond, Garamond, Georgia, serif",
+    "legend": {
+      "orient": "right",
+      "titleFontWeight": "normal",
+      "labelLimit": 220
+    }
+  }
+}

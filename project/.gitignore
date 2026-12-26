@@ -1,3 +1,9 @@
 .venv/
 .DStore
 __pycache__/
+
+# Large source downloads: kept locally, not published (no chart reads them directly)
+# owid: re-downloaded by scripts/fetch_chart2.py
+# ndgain: download by hand from https://gain.nd.edu/our-work/country-index/download-data/
+data/raw/owid/
+data/raw/ndgain/

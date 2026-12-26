@@ -1,11 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "World map of projected warming by country. Every country warms under every scenario, and warming is greatest at high northern latitudes and in continental interiors. Use the dropdowns to change the emissions scenario and time period. India is outlined in black.",
+  "description": "World map of projected warming by country. Every country warms under every scenario, and the largest increases are at high northern latitudes, in Canada, Russia and Scandinavia. Use the dropdowns to change the emissions scenario and time period. India is outlined in black.",
   "title": {
-    "text": "Every country warms, but how much depends on emissions",
+    "text": "The far north warms fastest",
     "subtitle": [
-      "Projected change in annual mean temperature (°C) compared with 1995–2014, median of CMIP6 climate models.",
-      "Countries warm faster than the global average because land heats up faster than the ocean."
+      "Projected change in annual mean temperature (°C) vs 1995–2014, median of CMIP6 models.",
+      "Land warms faster than the ocean, so most countries warm more than the global average."
     ],
     "anchor": "start",
     "fontSize": 18,
@@ -20,7 +20,13 @@
     "contains": "padding"
   },
   "projection": {
-    "type": "equalEarth"
+    "type": "equalEarth",
+    "scale": {
+      "expr": "width / 5.3"
+    },
+    "translate": {
+      "expr": "[width / 2, height / 2 + 30]"
+    }
   },
   "params": [
     {
@@ -83,7 +89,8 @@
         "type": "geoshape",
         "fill": "#e0e0e0",
         "stroke": "white",
-        "strokeWidth": 0.3
+        "strokeWidth": 0.3,
+        "clip": true
       },
       "encoding": {
         "tooltip": [
@@ -119,7 +126,7 @@
           "lookup": "join_key",
           "from": {
             "data": {
-              "url": "data/clean/chart1_warming.csv",
+              "url": "data/clean/map_warming.csv",
               "format": {
                 "type": "csv",
                 "parse": {
@@ -164,7 +171,8 @@
       ],
       "mark": {
         "type": "geoshape",
-        "stroke": "white"
+        "stroke": "white",
+        "clip": true
       },
       "encoding": {
         "color": {
@@ -243,10 +251,10 @@
       "mark": {
         "type": "geoshape",
         "filled": false,
-        "fill": null,
         "stroke": "black",
         "strokeWidth": 1.5,
-        "tooltip": null
+        "tooltip": null,
+        "clip": true
       }
     }
   ],
@@ -254,6 +262,6 @@
     "view": {
       "stroke": null
     },
-    "font": "'EB Garamond', Garamond, Georgia, serif"
+    "font": "EB Garamond, Garamond, Georgia, serif"
   }
 }

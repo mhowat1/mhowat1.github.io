@@ -1,15 +1,17 @@
 """
-Prepare the data for chart 1: projected warming by country, joined to world map shapes.
+Prepare the data for the two world maps: projected warming, and climate vulnerability.
 
 Inputs:
   data/clean/cckp_tas_anomaly_countries.csv   made by scripts/fetch_cckp.py (World Bank CCKP)
   data/raw/countries-50m.json                 world-atlas v2 TopoJSON (downloaded here if missing)
 
 Output:
-  data/clean/chart1_warming.csv               one row per country x scenario x period, with the
+  data/clean/map_warming.csv                  one row per country x scenario x period, with the
                                               numeric ISO code the map file uses (iso_num), a
                                               country name for tooltips, and join_key
                                               (iso_num|scenario|period) for the Vega-Lite lookup
+  data/clean/map_vulnerability.csv            one row per country: ND-GAIN vulnerability and, where
+                                              the ND-GAIN download has them, its three parts
 
 Why this step is needed:
   CCKP identifies countries by ISO 3166 alpha-3 codes (IND). The world-atlas map identifies them by
@@ -21,7 +23,7 @@ Map source: world-atlas v2, built from Natural Earth 1:50m boundaries (ISC licen
   Natural Earth draws de facto boundaries, including in disputed areas such as Kashmir.
 
 Usage:
-  python scripts/prep_chart1.py
+  python scripts/prep_maps.py
 """
 
 import json
@@ -32,12 +34,15 @@ import pandas as pd
 import pycountry
 import requests
 
+from sources import load_ndgain_parts
+
 TOPO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"
 
 ROOT = Path(__file__).resolve().parent.parent
 TOPO_FILE = ROOT / "data" / "raw" / "countries-50m.json"
 CCKP_FILE = ROOT / "data" / "clean" / "cckp_tas_anomaly_countries.csv"
-OUT_FILE = ROOT / "data" / "clean" / "chart1_warming.csv"
+OUT_FILE = ROOT / "data" / "clean" / "map_warming.csv"
+VULN_FILE = ROOT / "data" / "clean" / "map_vulnerability.csv"
 
 
 def get_topojson():
@@ -118,6 +123,21 @@ def main():
     )
     print(f"Map shapes with no id (always grey): {map_no_id}")
     print(f"Map countries with no CCKP data (grey): {map_without_data or 'none'}")
+
+    # --- Vulnerability map: one row per ND-GAIN country
+    vuln = load_ndgain_parts(skip=True)
+    vuln["iso_num"] = vuln["iso3"].map(iso3_to_numeric)
+    vuln["name"] = vuln["iso_num"].map(map_names)
+    vuln["name"] = vuln.apply(
+        lambda r: r["name"] if pd.notna(r["name"])
+        else (pycountry.countries.get(alpha_3=r["iso3"]).name if pycountry.countries.get(alpha_3=r["iso3"]) else r["iso3"]),
+        axis=1,
+    )
+    parts = [c for c in ["exposure", "sensitivity", "capacity"] if c in vuln.columns]
+    vuln = vuln[vuln["iso_num"].notna()][["iso3", "iso_num", "name", "vulnerability"] + parts + ["vulnerability_year"]]
+    vuln.sort_values("iso3").to_csv(VULN_FILE, index=False)
+    print(f"\nSaved {len(vuln)} countries to {VULN_FILE} (parts included: {parts or 'none'})")
+    print(f"Vulnerability range: {vuln['vulnerability'].min():.2f} to {vuln['vulnerability'].max():.2f}")
 
 
 if __name__ == "__main__":

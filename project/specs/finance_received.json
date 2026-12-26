@@ -1,0 +1,288 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Scatter plot of countries that receive international adaptation finance. The horizontal axis is climate vulnerability (ND-GAIN) and the vertical axis is adaptation finance received per person per year, on a log scale. Bubbles are sized by population and coloured by region. Finance per person varies by a factor of a thousand between countries with similar vulnerability, and many small island states receive far more per person than large, highly vulnerable countries such as India.",
+  "title": {
+    "text": "Adaptation finance doesn't follow vulnerability",
+    "subtitle": [
+      "International public adaptation finance committed per person per year (2022–2024 average, log scale),",
+      "against climate vulnerability. Bilateral and multilateral finance, as reported to the OECD."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "height": 460,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/clean/finance_received.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "vulnerability": "number",
+        "pop": "number",
+        "adapt_usd_avg": "number",
+        "adapt_usd_per_capita": "number",
+        "crdf_recipient": "boolean"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.crdf_recipient === true"
+    },
+    {
+      "filter": "datum.adapt_usd_per_capita > 0 && isValid(datum.vulnerability)"
+    },
+    {
+      "calculate": "toNumber(datum.adapt_usd_avg) >= 1e9 ? '$' + format(datum.adapt_usd_avg / 1e9, '.2f') + ' billion a year' : '$' + format(datum.adapt_usd_avg / 1e6, ',.0f') + ' million a year'",
+      "as": "total_label"
+    },
+    {
+      "calculate": "'$' + format(datum.adapt_usd_per_capita, datum.adapt_usd_per_capita < 1 ? '.2f' : ',.0f')",
+      "as": "per_person_label"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "vulnerability",
+      "type": "quantitative",
+      "scale": {
+        "zero": false,
+        "nice": true
+      },
+      "axis": {
+        "title": "Climate vulnerability (ND-GAIN, higher = more vulnerable)",
+        "format": ".2f",
+        "gridOpacity": 0.4
+      }
+    },
+    "y": {
+      "field": "adapt_usd_per_capita",
+      "type": "quantitative",
+      "scale": {
+        "type": "log",
+        "nice": true
+      },
+      "axis": {
+        "title": "Adaptation finance received per person (USD a year)",
+        "labelExpr": "'$' + format(datum.value, '~g')",
+        "gridOpacity": 0.4,
+        "values": [
+          0.01,
+          0.03,
+          0.1,
+          0.3,
+          1,
+          3,
+          10,
+          30,
+          100,
+          300,
+          1000,
+          3000
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "params": [
+        {
+          "name": "hover",
+          "select": {
+            "type": "point",
+            "on": "pointerover",
+            "clear": "pointerout",
+            "fields": [
+              "iso3"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 0.75,
+        "stroke": "white",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "size": {
+          "field": "pop",
+          "type": "quantitative",
+          "title": "Population",
+          "scale": {
+            "range": [
+              15,
+              1800
+            ]
+          },
+          "legend": {
+            "values": [
+              10000000.0,
+              100000000.0,
+              1000000000.0
+            ],
+            "symbolFillColor": "#bbb",
+            "symbolStrokeWidth": 0,
+            "labelExpr": "datum.value >= 1e9 ? '1 billion' : datum.value >= 1e8 ? '100 million' : '10 million'"
+          }
+        },
+        "color": {
+          "field": "region",
+          "type": "nominal",
+          "title": "Region",
+          "scale": {
+            "domain": [
+              "East Asia & Pacific",
+              "Europe & Central Asia",
+              "Latin America & Caribbean",
+              "Middle East, North Africa, Afghanistan & Pakistan",
+              "North America",
+              "South Asia",
+              "Sub-Saharan Africa"
+            ],
+            "range": [
+              "#0072B2",
+              "#56B4E9",
+              "#009E73",
+              "#E69F00",
+              "#CC79A7",
+              "#D55E00",
+              "#7A5C00"
+            ],
+            "unknown": "#999"
+          }
+        },
+        "stroke": {
+          "condition": [
+            {
+              "test": "datum.iso3 === 'IND'",
+              "value": "black"
+            },
+            {
+              "param": "hover",
+              "empty": false,
+              "value": "#222"
+            }
+          ],
+          "value": "white"
+        },
+        "strokeWidth": {
+          "condition": [
+            {
+              "test": "datum.iso3 === 'IND'",
+              "value": 2
+            },
+            {
+              "param": "hover",
+              "empty": false,
+              "value": 1.5
+            }
+          ],
+          "value": 0.5
+        },
+        "order": {
+          "field": "pop",
+          "sort": "descending"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Country"
+          },
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "vulnerability",
+            "title": "Vulnerability",
+            "format": ".2f"
+          },
+          {
+            "field": "per_person_label",
+            "title": "Adaptation finance per person"
+          },
+          {
+            "field": "total_label",
+            "title": "Total"
+          },
+          {
+            "field": "pop",
+            "title": "Population",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Labels for India and a few reference countries",
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "rank",
+              "as": "pop_rank"
+            }
+          ],
+          "sort": [
+            {
+              "field": "pop",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "window": [
+            {
+              "op": "rank",
+              "as": "pp_rank"
+            }
+          ],
+          "sort": [
+            {
+              "field": "adapt_usd_per_capita",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.iso3 === 'IND' || datum.pop_rank <= 4 || datum.pp_rank <= 3"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": -8,
+        "fontSize": 11,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "name"
+        },
+        "color": {
+          "value": "#222"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "EB Garamond, Garamond, Georgia, serif",
+    "legend": {
+      "orient": "right",
+      "titleFontWeight": "normal",
+      "labelLimit": 220
+    }
+  }
+}
