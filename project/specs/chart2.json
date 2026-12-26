@@ -1,0 +1,304 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Scatter plot of greenhouse gas emissions against climate vulnerability, one bubble per country, sized by population and coloured by region. Use the buttons to switch between four ways of measuring emissions, including each country's share of global warming caused so far. High emitters tend to be among the least vulnerable countries, while many of the most vulnerable countries have emitted very little. India is outlined in black.",
+  "title": {
+    "text": "The countries that emit most are among the least vulnerable",
+    "subtitle": {
+      "expr": "measure === 'co2_per_capita' ? 'CO₂ from fossil fuels and industry per person, 2024 (log scale), against climate vulnerability' : measure === 'cumulative_co2_gt' ? 'Total CO₂ from fossil fuels and industry since 1750 (log scale), against climate vulnerability' : measure === 'cumulative_co2_per_capita' ? 'Total CO₂ since 1750 divided by today’s population (log scale), against climate vulnerability' : 'Share of global warming caused so far, from CO₂, methane and nitrous oxide (log scale), against climate vulnerability'"
+    },
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "height": 460,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/clean/chart2_emissions_vulnerability.csv",
+    "format": {
+      "type": "csv"
+    }
+  },
+  "params": [
+    {
+      "name": "measure",
+      "value": "cumulative_co2_per_capita",
+      "bind": {
+        "input": "radio",
+        "name": "Measure emissions by: ",
+        "options": [
+          "co2_per_capita",
+          "cumulative_co2_gt",
+          "cumulative_co2_per_capita",
+          "warming_share_pct"
+        ],
+        "labels": [
+          "Per person today",
+          "Total since 1750",
+          "Total since 1750, per person",
+          "Share of warming caused (all gases)"
+        ]
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "toNumber(datum[measure])",
+      "as": "x"
+    },
+    {
+      "filter": "isValid(datum.x) && datum.x > 0 && isValid(datum.vulnerability)"
+    },
+    {
+      "calculate": "measure === 'co2_per_capita' ? 'Tonnes of CO₂ per person per year' : measure === 'cumulative_co2_gt' ? 'Billion tonnes of CO₂ since 1750' : measure === 'cumulative_co2_per_capita' ? 'Tonnes of CO₂ per person since 1750' : 'Share of global warming caused so far (%)'",
+      "as": "x_title"
+    },
+    {
+      "calculate": "measure === 'co2_per_capita' ? format(datum.x, '.1f') + ' t per person' : measure === 'cumulative_co2_gt' ? format(datum.x, ',.1f') + ' billion t' : measure === 'cumulative_co2_per_capita' ? format(datum.x, ',.0f') + ' t per person' : format(datum.x, '.2~f') + '% of global warming (' + format(datum.warming_contribution_c, '.3f') + '°C)'",
+      "as": "x_label"
+    },
+    {
+      "calculate": "isValid(datum.warming_from_ch4_c) && datum.warming_contribution_c > 0 ? format(datum.warming_from_ch4_c / datum.warming_contribution_c, '.0%') : 'n/a'",
+      "as": "ch4_share"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "x",
+      "type": "quantitative",
+      "scale": {
+        "type": "log",
+        "nice": true
+      },
+      "axis": {
+        "title": null,
+        "grid": true,
+        "gridOpacity": 0.4,
+        "labelFlush": true,
+        "labelExpr": "measure === 'warming_share_pct' ? format(datum.value, '~g') + '%' : format(datum.value, datum.value >= 1000 ? '~s' : '~g')"
+      }
+    },
+    "y": {
+      "field": "vulnerability",
+      "type": "quantitative",
+      "scale": {
+        "zero": false,
+        "nice": true
+      },
+      "axis": {
+        "title": "Climate vulnerability (ND-GAIN, higher = more vulnerable)",
+        "gridOpacity": 0.4,
+        "format": ".2f"
+      }
+    }
+  },
+  "layer": [
+    {
+      "params": [
+        {
+          "name": "hover",
+          "select": {
+            "type": "point",
+            "on": "pointerover",
+            "clear": "pointerout",
+            "fields": [
+              "iso3"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 0.75,
+        "stroke": "white",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "size": {
+          "field": "population",
+          "type": "quantitative",
+          "title": "Population",
+          "scale": {
+            "range": [
+              15,
+              1800
+            ]
+          },
+          "legend": {
+            "values": [
+              10000000.0,
+              100000000.0,
+              1000000000.0
+            ],
+            "symbolFillColor": "#bbb",
+            "symbolStrokeWidth": 0,
+            "labelExpr": "datum.value >= 1e9 ? '1 billion' : datum.value >= 1e8 ? '100 million' : '10 million'"
+          }
+        },
+        "color": {
+          "field": "region",
+          "type": "nominal",
+          "title": "Region",
+          "scale": {
+            "domain": [
+              "East Asia & Pacific",
+              "Europe & Central Asia",
+              "Latin America & Caribbean",
+              "Middle East, North Africa, Afghanistan & Pakistan",
+              "North America",
+              "South Asia",
+              "Sub-Saharan Africa"
+            ],
+            "range": [
+              "#0072B2",
+              "#56B4E9",
+              "#009E73",
+              "#E69F00",
+              "#CC79A7",
+              "#D55E00",
+              "#7A5C00"
+            ],
+            "unknown": "#999"
+          }
+        },
+        "stroke": {
+          "condition": [
+            {
+              "test": "datum.iso3 === 'IND'",
+              "value": "black"
+            },
+            {
+              "param": "hover",
+              "empty": false,
+              "value": "#222"
+            }
+          ],
+          "value": "white"
+        },
+        "strokeWidth": {
+          "condition": [
+            {
+              "test": "datum.iso3 === 'IND'",
+              "value": 2
+            },
+            {
+              "param": "hover",
+              "empty": false,
+              "value": 1.5
+            }
+          ],
+          "value": 0.5
+        },
+        "order": {
+          "field": "population",
+          "sort": "descending"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Country"
+          },
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "x_label",
+            "title": "Emissions"
+          },
+          {
+            "field": "vulnerability",
+            "title": "Vulnerability",
+            "format": ".2f"
+          },
+          {
+            "field": "population",
+            "title": "Population",
+            "format": ",.0f"
+          },
+          {
+            "field": "ch4_share",
+            "title": "Share of its warming from methane"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Labels for a few reference countries",
+      "transform": [
+        {
+          "filter": "indexof(['IND', 'USA', 'CHN', 'GBR', 'QAT', 'TCD'], datum.iso3) >= 0"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": -8,
+        "fontSize": 11,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "name"
+        },
+        "color": {
+          "value": "#222"
+        }
+      }
+    },
+    {
+      "description": "x-axis title that changes with the toggle",
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "x_title",
+              "as": "x_title"
+            }
+          ]
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "top",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#333"
+      },
+      "encoding": {
+        "text": {
+          "field": "x_title"
+        },
+        "x": {
+          "value": {
+            "expr": "width / 2"
+          }
+        },
+        "y": {
+          "value": {
+            "expr": "height + 32"
+          }
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Helvetica Neue, Arial, sans-serif",
+    "legend": {
+      "orient": "right",
+      "titleFontWeight": "normal",
+      "labelLimit": 220
+    }
+  }
+}

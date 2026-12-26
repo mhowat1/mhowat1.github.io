@@ -55,6 +55,20 @@
         Code: <a href="https://github.com/mhowat1/mhowat1.github.io/tree/main/project">GitHub repository</a>.
       </figcaption>
     </figure>
+
+
+     <figure>
+    <div id="chart2"></div>
+     <figcaption>
+        Sources: <a href="https://github.com/owid/co2-data">Our World in Data</a> (Global Carbon Project; Jones et al.),
+        <a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a>, World Bank.
+        CO₂ measures cover fossil fuels and industry; the warming share also includes methane, nitrous oxide and land-use CO₂.
+    </figcaption>
+        </figure>
+    <script>
+    vegaEmbed('#chart2', 'specs/chart2.json', { actions: { export: true, source: true, compiled: false, editor: false } });
+    </script>
+
   </section>
 
 </main>
