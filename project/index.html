@@ -1,361 +1,147 @@
-{
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Scatter plot of donor countries. The horizontal axis shows each country's share of the cumulative CO2 emitted by all donors in the chart; the vertical axis shows its share of the bilateral adaptation finance they provide. Countries above the diagonal line give more than their share of past emissions; countries below it give less.",
-  "title": {
-    "text": "Who gives their share?",
-    "subtitle": [
-      "Each donor's share of bilateral adaptation finance (2022–2024 average) vs its share of donors' CO₂ emitted since 1750.",
-      "Above the line: gives more than its share of past emissions. Below: gives less. Both axes on a log scale."
-    ],
-    "anchor": "start",
-    "fontSize": 18,
-    "subtitleFontSize": 12,
-    "subtitleColor": "#555",
-    "offset": 12
-  },
-  "width": "container",
-  "height": 460,
-  "autosize": {
-    "type": "fit-x",
-    "contains": "padding"
-  },
-  "layer": [
-    {
-      "description": "Fair-share line: share of finance = share of emissions",
-      "data": {
-        "values": [
-          {
-            "v": 0.001
-          },
-          {
-            "v": 100
-          }
-        ]
-      },
-      "mark": {
-        "type": "line",
-        "color": "#888",
-        "strokeDash": [
-          4,
-          4
-        ],
-        "strokeWidth": 1,
-        "clip": true
-      },
-      "encoding": {
-        "x": {
-          "field": "v",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "v",
-          "type": "quantitative"
-        }
-      }
-    },
-    {
-      "description": "Label for the fair-share line",
-      "data": {
-        "values": [
-          {
-            "v": 20,
-            "label": "Fair share"
-          }
-        ]
-      },
-      "mark": {
-        "type": "text",
-        "align": "right",
-        "dx": -8,
-        "dy": -8,
-        "fontSize": 11,
-        "color": "#666",
-        "angle": 0
-      },
-      "encoding": {
-        "x": {
-          "field": "v",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "v",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "label"
-        }
-      }
-    },
-    {
-      "data": {
-        "url": "data/clean/finance_provided.csv",
-        "format": {
-          "type": "csv",
-          "parse": {
-            "finance_usd_avg": "number",
-            "finance_usd_per_capita": "number",
-            "share_of_finance_pct": "number",
-            "share_of_responsibility_pct": "number",
-            "fair_share_ratio": "number",
-            "cumulative_co2_gt": "number",
-            "population": "number"
-          }
-        }
-      },
-      "transform": [
-        {
-          "filter": "datum.share_of_finance_pct > 0 && datum.share_of_responsibility_pct > 0"
-        },
-        {
-          "calculate": "datum.fair_share_ratio >= 1 ? 'Gives more than its share' : 'Gives less than its share'",
-          "as": "group"
-        },
-        {
-          "calculate": "format(datum.finance_usd_avg / 1e6, ',.0f') + ' million a year'",
-          "as": "finance_label"
-        },
-        {
-          "calculate": "format(datum.finance_usd_per_capita, ',.2f')",
-          "as": "per_person_label"
-        },
-        {
-          "calculate": "datum.fair_share_ratio >= 1 ? format(datum.fair_share_ratio, '.1f') + '× its share' : format(datum.fair_share_ratio, '.2f') + '× its share'",
-          "as": "ratio_label"
-        }
-      ],
-      "layer": [
-        {
-          "params": [
-            {
-              "name": "hover",
-              "select": {
-                "type": "point",
-                "on": "pointerover",
-                "clear": "pointerout",
-                "fields": [
-                  "iso3"
-                ]
-              }
-            }
-          ],
-          "mark": {
-            "type": "circle",
-            "opacity": 0.8,
-            "stroke": "white",
-            "strokeWidth": 0.5
-          },
-          "encoding": {
-            "size": {
-              "field": "finance_usd_avg",
-              "type": "quantitative",
-              "title": "Finance a year",
-              "scale": {
-                "range": [
-                  30,
-                  900
-                ]
-              },
-              "legend": {
-                "values": [
-                  100000000.0,
-                  1000000000.0
-                ],
-                "labelExpr": "datum.value >= 1e9 ? '$' + format(datum.value / 1e9, '~g') + ' billion' : '$' + format(datum.value / 1e6, '~g') + ' million'",
-                "symbolFillColor": "#bbb",
-                "symbolStrokeWidth": 0
-              }
-            },
-            "color": {
-              "field": "group",
-              "type": "nominal",
-              "title": null,
-              "scale": {
-                "domain": [
-                  "Gives more than its share",
-                  "Gives less than its share"
-                ],
-                "range": [
-                  "#0072B2",
-                  "#D55E00"
-                ]
-              }
-            },
-            "stroke": {
-              "condition": {
-                "param": "hover",
-                "empty": false,
-                "value": "#222"
-              },
-              "value": "white"
-            },
-            "strokeWidth": {
-              "condition": {
-                "param": "hover",
-                "empty": false,
-                "value": 1.5
-              },
-              "value": 0.5
-            },
-            "tooltip": [
-              {
-                "field": "name",
-                "title": "Country"
-              },
-              {
-                "field": "finance_label",
-                "title": "Adaptation finance (USD)"
-              },
-              {
-                "field": "per_person_label",
-                "title": "Per person (USD a year)"
-              },
-              {
-                "field": "share_of_finance_pct",
-                "title": "Share of donors' finance (%)",
-                "format": ".2f"
-              },
-              {
-                "field": "share_of_responsibility_pct",
-                "title": "Share of donors' CO₂ since 1750 (%)",
-                "format": ".2f"
-              },
-              {
-                "field": "ratio_label",
-                "title": "Gives"
-              }
-            ]
-          }
-        },
-        {
-          "description": "Labels for the largest donors and emitters",
-          "transform": [
-            {
-              "window": [
-                {
-                  "op": "rank",
-                  "as": "finance_rank"
-                }
-              ],
-              "sort": [
-                {
-                  "field": "finance_usd_avg",
-                  "order": "descending"
-                }
-              ]
-            },
-            {
-              "window": [
-                {
-                  "op": "rank",
-                  "as": "emissions_rank"
-                }
-              ],
-              "sort": [
-                {
-                  "field": "cumulative_co2_gt",
-                  "order": "descending"
-                }
-              ]
-            },
-            {
-              "filter": "datum.finance_rank <= 6 || datum.emissions_rank <= 4"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "align": "right",
-            "dx": -10,
-            "dy": -8,
-            "fontSize": 11,
-            "fontWeight": "bold",
-            "color": "#222"
-          },
-          "encoding": {
-            "text": {
-              "field": "name"
-            }
-          }
-        }
-      ],
-      "encoding": {
-        "x": {
-          "field": "share_of_responsibility_pct",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "share_of_finance_pct",
-          "type": "quantitative"
-        }
-      }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PP434 Project · Meghan Howat</title>
+  <link rel="stylesheet" href="../assets/style.css">
+
+  <!-- Web fonts: Garamond for the charts and subtitle, Playfair Display for the title -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&display=swap">
+
+  <!-- Vega libraries: these must come before your own scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <style>
+    .project-title { font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.3rem, 8vw, 3.8rem); line-height: 1.1; margin-bottom: 14px; }
+    .project-subtitle { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 1.5rem; line-height: 1.35; margin-bottom: 32px; }
+    .chart-section figure, .chart-section figure select, #vg-tooltip-element { font-family: "EB Garamond", Garamond, Georgia, serif; }
+    .chart-section figure { margin: 0 0 56px; }
+    .chart-intro { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 1.15rem; line-height: 1.5; max-width: 720px; margin: 0 0 16px; }
+    /* Below this width the charts collapse, so on phones they scroll sideways */
+    .chart { width: 100%; min-width: 660px; }
+    .vega-bind { display: inline-block; margin: 8px 16px 0 0; font-size: 14px; }
+    /* The emissions chart has four long radio-button labels, so they sit on their own line */
+    #emissions_vulnerability .vega-bind { display: block; }
+  </style>
+</head>
+<body class="no-chart-frames">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="../index.html">Meghan Howat</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="./" aria-current="page">Project</a></li>
+        <li><a href="../class-portfolio.html">Portfolio</a></li>
+        <li><a href="../research.html">Projects &amp; Publications</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1 class="project-title">Who pays to keep cool?</h1>
+  <p class="project-subtitle">Breaking down climate adaptation funding from global to local, with a case study in Delhi</p>
+
+  <section class="chart-section">
+
+    <!-- 1. Who heats up -->
+    <figure>
+      <div id="warming_map" class="chart"></div>
+      <figcaption>
+        Source: <a href="https://climateknowledgeportal.worldbank.org/">World Bank Climate Change Knowledge Portal</a> (CMIP6 ensemble).
+        Boundaries: Natural Earth; they imply no position on disputed territory.
+      </figcaption>
+    </figure>
+
+    <!-- 2. Who is vulnerable -->
+    <p class="chart-intro">
+      Vulnerability is not the same as warming. The IPCC defines it as a predisposition to be harmed: how sensitive
+      people are to climate hazards, and how able they are to cope. The ND-GAIN index used here combines exposure to
+      projected climate change with sensitivity (such as dependence on farming or the share of people in slums) and
+      adaptive capacity (such as access to clean water, doctors and electricity). Most of its indicators describe
+      development, not climate, which is why vulnerability can be reduced, and why who pays for adaptation matters.
+    </p>
+    <figure>
+      <div id="vulnerability_map" class="chart"></div>
+      <figcaption>
+        Source: <a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a> (University of Notre Dame), 2026 release.
+        Boundaries: Natural Earth; they imply no position on disputed territory.
+      </figcaption>
+    </figure>
+
+    <!-- 3. Who emits vs who is vulnerable -->
+    <figure>
+      <div id="emissions_vulnerability" class="chart"></div>
+      <figcaption>
+        Sources: <a href="https://github.com/owid/co2-data">Our World in Data</a> (Global Carbon Project; Jones et al.),
+        <a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a>, World Bank.
+        CO₂ measures cover fossil fuels and industry; the warming share also includes methane, nitrous oxide and land-use CO₂.
+      </figcaption>
+    </figure>
+
+    <!-- 4. Who receives -->
+    <figure>
+      <div id="finance_received" class="chart"></div>
+      <figcaption>
+        Sources: <a href="https://webfs.oecd.org/climate/RecipientPerspective/">OECD Climate-related Development Finance</a>
+        (recipient perspective), <a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a>, World Bank population.
+        Commitments in constant US dollars, 2022–2024 average. Regional and unallocated finance, which can't be assigned to a country, is not shown.
+      </figcaption>
+    </figure>
+
+    <!-- 5. Who gives -->
+    <figure>
+      <div id="finance_provided" class="chart"></div>
+      <figcaption>
+        Sources: <a href="https://webfs.oecd.org/climate/ProviderPerspective/">OECD Climate-related Development Finance</a>
+        (provider perspective), <a href="https://github.com/owid/co2-data">Our World in Data</a>.
+        Bilateral finance only: money from development banks and climate funds is reported under the institution, not the countries that fund it.
+        Large emitters that don't report to the OECD as donors, including China, India and Russia, are not shown.
+      </figcaption>
+    </figure>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/mhowat1">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/your-profile">LinkedIn</a></li>
+      <li><a href="mailto:m.l.howat@lse.ac.uk">Email</a></li>
+    </ul>
+    <span class="muted">© 2026 Meghan Howat</span>
+  </div>
+</footer>
+
+<script>
+  // Charts are drawn on a canvas, so the font has to be loaded before they are drawn.
+  // If it can't be loaded, the charts still draw in a fallback font.
+  const fontsReady = Promise.all([
+    document.fonts.load('400 12px "EB Garamond"'),
+    document.fonts.load('700 18px "EB Garamond"')
+  ]).catch(() => {});
+
+  // Each id matches both a <div> above and a spec file in specs/
+  const charts = ['warming_map', 'vulnerability_map', 'emissions_vulnerability', 'finance_received', 'finance_provided'];
+  const opts = { actions: { export: true, source: true, compiled: false, editor: false } };
+
+  fontsReady.then(() => {
+    for (const id of charts) {
+      vegaEmbed('#' + id, 'specs/' + id + '.json', opts)
+        .catch(err => console.error('Chart ' + id + ' failed to load:', err));
     }
-  ],
-  "encoding": {
-    "x": {
-      "type": "quantitative",
-      "scale": {
-        "type": "log",
-        "domain": [
-          0.02,
-          60
-        ]
-      },
-      "axis": {
-        "title": "Share of donors' CO₂ emitted since 1750 (%)",
-        "labelExpr": "format(datum.value, '~g') + '%'",
-        "gridOpacity": 0.4,
-        "values": [
-          0.02,
-          0.05,
-          0.1,
-          0.2,
-          0.5,
-          1,
-          2,
-          5,
-          10,
-          20,
-          50
-        ]
-      }
-    },
-    "y": {
-      "type": "quantitative",
-      "scale": {
-        "type": "log",
-        "domain": [
-          0.02,
-          60
-        ]
-      },
-      "axis": {
-        "title": "Share of donors' bilateral adaptation finance (%)",
-        "labelExpr": "format(datum.value, '~g') + '%'",
-        "gridOpacity": 0.4,
-        "values": [
-          0.02,
-          0.05,
-          0.1,
-          0.2,
-          0.5,
-          1,
-          2,
-          5,
-          10,
-          20,
-          50
-        ]
-      }
-    }
-  },
-  "config": {
-    "view": {
-      "stroke": null
-    },
-    "font": "EB Garamond, Garamond, Georgia, serif",
-    "legend": {
-      "orient": "right",
-      "titleFontWeight": "normal",
-      "labelLimit": 220
-    }
-  }
-}
+  });
+</script>
+
+</body>
+</html>
