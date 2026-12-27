@@ -34,17 +34,17 @@
   "params": [
     {
       "name": "split_by",
-      "value": "type",
+      "value": "provider",
       "bind": {
         "input": "radio",
         "name": "Split by: ",
         "options": [
-          "type",
-          "provider"
+          "provider",
+          "type"
         ],
         "labels": [
-          "Loans or grants",
-          "Who provides it"
+          "Who provides it",
+          "Loans or grants"
         ]
       }
     }

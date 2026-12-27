@@ -19,13 +19,24 @@
     .project-title { font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.3rem, 8vw, 3.8rem); line-height: 1.1; margin-bottom: 14px; }
     .project-subtitle { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 1.5rem; line-height: 1.35; margin-bottom: 32px; }
     .chart-section figure, .chart-section figure select, #vg-tooltip-element { font-family: "EB Garamond", Garamond, Georgia, serif; }
-    .chart-section figure { margin: 0 0 56px; }
+    /* No black frames around the charts on this page */
+    .chart-section figure { margin: 0 0 56px; border: 0; padding: 0; }
     .chart-intro { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 1.15rem; line-height: 1.5; max-width: 720px; margin: 0 0 16px; }
     /* Below this width the charts collapse, so on phones they scroll sideways */
     .chart { width: 100%; min-width: 660px; }
     .vega-bind { display: inline-block; margin: 8px 16px 0 0; font-size: 14px; }
     /* The emissions chart has four long radio-button labels, so they sit on their own line */
     #emissions_vulnerability .vega-bind { display: block; }
+    /* Its Countries / Regional averages switch sits above the chart, as a two-part button */
+    #emissions_vulnerability .chart-wrapper { display: flex; flex-direction: column; }
+    #emissions_vulnerability .vega-bindings { display: contents; }
+    #emissions_vulnerability .vega-bind:has(input[name="show"]) { order: -1; margin: 0 0 16px; }
+    #emissions_vulnerability .vega-bind:has(input[name="show"]) .vega-bind-name { display: none; }
+    #emissions_vulnerability .vega-bind-radio:has(input[name="show"]) { display: inline-flex; border: 2px solid #111; }
+    #emissions_vulnerability label:has(input[name="show"]) { position: relative; margin: 0; padding: 8px 20px; font-size: 1.1rem; cursor: pointer; }
+    #emissions_vulnerability input[name="show"] { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+    #emissions_vulnerability label:has(input[name="show"]:checked) { background: #111; color: #fff; }
+    #emissions_vulnerability label:has(input[name="show"]:focus-visible) { outline: 2px solid #111; outline-offset: 3px; }
     #financing_gap .vega-bind, #india_projects .vega-bind, #delhi_heat .vega-bind { display: block; }
     /* World map: the view buttons get their own line, and the scenario and period dropdowns
        only show for the temperature view, the only one they affect */
@@ -159,7 +170,9 @@
 
   // Each id matches both a <div> above and a spec file in specs/
   const charts = ['climate_map', 'emissions_vulnerability', 'finance_provided', 'financing_gap', 'india_projects', 'delhi_heat'];
-  const opts = { actions: { export: true, source: true, compiled: false, editor: false } };
+  // 'no-cache' makes the browser check for a newer version of every spec and data file, so a chart
+  // never mixes a new spec with an old saved copy of its data after an update.
+  const opts = { loader: { http: { cache: 'no-cache' } }, actions: { export: true, source: true, compiled: false, editor: false } };
 
   fontsReady.then(() => {
     for (const id of charts) {

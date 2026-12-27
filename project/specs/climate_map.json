@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "World map with three views. Projected warming is greatest at high northern latitudes, in Canada, Russia and Scandinavia. Projected extra warm-spell days are greatest near the equator. Climate vulnerability (ND-GAIN) is highest in sub-Saharan Africa, South Asia and small island states. Use the buttons to change the view; the emissions scenario and period dropdowns apply to the temperature view only. India is outlined in black.",
+  "description": "World map with three views. Projected warming is greatest at high northern latitudes, in Canada, Russia and Scandinavia. Projected extra warm-spell days are greatest near the equator. Climate vulnerability (ND-GAIN) is highest in sub-Saharan Africa, South Asia and small island states. Use the buttons to change the view; the emissions scenario and period dropdowns apply to the temperature view only.",
   "title": {
     "text": "The far north warms most, but the tropics face more of the harm",
     "subtitle": {
@@ -522,29 +522,6 @@
             "title": "Capacity score (higher = less able to adapt)"
           }
         ]
-      }
-    },
-    {
-      "description": "India outline. The null fill lets the pointer reach the country underneath",
-      "data": {
-        "url": "data/raw/countries-50m.json",
-        "format": {
-          "type": "topojson",
-          "feature": "countries"
-        }
-      },
-      "transform": [
-        {
-          "filter": "datum.id === '356'"
-        }
-      ],
-      "mark": {
-        "type": "geoshape",
-        "stroke": "black",
-        "strokeWidth": 1.5,
-        "tooltip": null,
-        "clip": true,
-        "fill": null
       }
     }
   ],
