@@ -38,6 +38,8 @@
     #emissions_vulnerability label:has(input[name="show"]:checked) { background: #111; color: #fff; }
     #emissions_vulnerability label:has(input[name="show"]:focus-visible) { outline: 2px solid #111; outline-offset: 3px; }
     #financing_gap .vega-bind, #india_projects .vega-bind, #delhi_heat .vega-bind { display: block; }
+    /* Lists of actions in the heat plan tooltip go on separate lines */
+    #vg-tooltip-element td.value { white-space: pre-line; }
     /* World map: the view buttons get their own line, and the scenario and period dropdowns
        only show for the temperature view, the only one they affect */
     #climate_map .vega-bind:has(input) { display: block; }
@@ -143,7 +145,21 @@
 
     <p class="chart-intro"><strong>Sleep and health.</strong> Hot nights stop the body recovering from hot days. People sleep about 14 minutes less on nights above 30°C, and the effect is larger in lower-income countries (<a href="https://www.eurekalert.org/news-releases/952517">Minor et al., 2022</a>). In Ahmedabad, on days when the temperature reached 42°C and the night stayed above 28°C, each extra degree at night was linked to about 10% more deaths (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8169607/">Wei et al., 2021</a>).</p>
 
-    <p class="chart-intro"><strong>What Delhi plans.</strong> The city's 2026 heat plan includes a cool roof policy, misting at bus stops, cool rooms in more than 30 hospitals and rehydration salts for schoolchildren. Construction workers could be told to stop outdoor work from noon to 3pm (<a href="https://www.businesstoday.in/india/story/cool-roofs-misting-systems-ors-for-kids-all-about-delhi-cms-heat-wave-action-plan-2026-527509-2026-04-27">Business Today</a>). Many of these measures help during the day. The city's 2026–27 budget has no dedicated line for heat (<a href="https://csiglobal.co/the-missing-link-in-heat-action-planning-financing-for-implementation/">Climate and Sustainability Initiative</a>).</p>
+    <!-- 7. Delhi: what the heat plan covers -->
+    <figure>
+      <div id="delhi_heat_plan" class="chart"></div>
+      <figcaption>
+        Sources: <a href="https://cdn.s3waas.gov.in/s35b8add2a5d98b1a652ea7fd72d942dac/uploads/2026/05/17794449973740.pdf">Delhi Heat Action Plan 2026</a> (Delhi Disaster Management Authority), chapters 4 to 6;
+        losses from the <a href="https://lancetcountdown.org/wp-content/uploads/2026/10/INDIA-Data-sheet-2026.pdf">Lancet Countdown India data sheet 2026</a>
+        and <a href="https://www.unicef.org/reports/learning-interrupted-global-snapshot-2024">UNICEF</a> (schooling, all extreme weather).
+        Each action was sorted by judgement and counted once, under its main risk: <a href="data/manual/delhi_heat_actions.csv">see every action, with quotes and pages</a>.
+        Meetings, reporting, animal care and pollution controls are left out. A count shows attention, not whether an action works or was carried out.
+      </figcaption>
+    </figure>
+
+    <p class="chart-intro"><strong>Where the gaps are.</strong> The plan itself says many heat illnesses are triggered by "persistently high nighttime temperatures" (page 43), yet none of the actions it assigns is about sleep or cooling homes at night. Night shelters appear only as places to cool down during heat alerts. Outdoor work, medical care and school have only warnings and yearly relief. The city's 2026–27 budget has no dedicated line for heat (<a href="https://csiglobal.co/the-missing-link-in-heat-action-planning-financing-for-implementation/">Climate and Sustainability Initiative</a>).</p>
+
+    <p class="chart-intro"><strong>What could come first.</strong> Cool roofs are the closest thing in the plan to an answer for hot homes. It says they can lower indoor temperatures by 2 to 5°C at relatively low cost. When charities fitted them in Delhi slums, residents reported sleeping better (page 133). But the city's own action for slum roofs is still a pilot. The long-term Delhi Cooling Action Plan is part of BeCool, the Swiss-funded project that makes up most of India's international heat money in the chart above.</p>
 
   </section>
 
@@ -169,7 +185,7 @@
   ]).catch(() => {});
 
   // Each id matches both a <div> above and a spec file in specs/
-  const charts = ['climate_map', 'emissions_vulnerability', 'finance_provided', 'financing_gap', 'india_projects', 'delhi_heat'];
+  const charts = ['climate_map', 'emissions_vulnerability', 'finance_provided', 'financing_gap', 'india_projects', 'delhi_heat', 'delhi_heat_plan'];
   // 'no-cache' makes the browser check for a newer version of every spec and data file, so a chart
   // never mixes a new spec with an old saved copy of its data after an update.
   const opts = { loader: { http: { cache: 'no-cache' } }, actions: { export: true, source: true, compiled: false, editor: false } };

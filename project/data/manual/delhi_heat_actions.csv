@@ -1,0 +1,101 @@
+risk,stage,action,quote,page
+work,warn,Train employers and outdoor workers,"Organise training for employers, outdoor laborer's and workers",50
+work,warn,Find high-risk outdoor workers and focus outreach on them,Identify high-risk outdoor workers and give them focused attention,78
+work,warn,Teach factory doctors about heat,Organize orientation for factory medical officers,78
+work,warn,"Workshops for traffic police, street vendors and builders",Awareness workshops for occupationally exposed,70
+work,relief,Move outdoor shifts away from peak hours,Change the shift of outdoor workers Schedule from peak hours,50
+work,relief,Give construction workers ice packs,Provide emergency ice packs and heat illness prevention material to construction worker,50
+work,relief,"Shade, water and rehydration salts at work sites","Ensure provision of shelters/ cooling areas, water and supply of emergency medicines like ORS, etc. at work sites",50
+work,relief,Regular health checks for workers,regular health- checkup of the workers,50
+work,relief,Regular rest breaks,and periodic breaks to prevent heat- related illnesses,50
+work,relief,Inspect work sites,shall be inspected regularly for robust implementation,50
+work,relief,Cool jackets for traffic police,distribution of cool jackets for Traffic police personnel,49
+work,relief,Longer hours at worker health centres,Extend work hours of occupational Health Centre,81
+health,warn,Train hospital and clinic staff,"Enhance targeted training programmes, capacity building efforts",77
+health,warn,Adopt heat illness treatment rules,Ensure adoption of Heat illness treatment and prevention protocols,53
+health,warn,Check patients for heat illness in summer,Adopt heat-focused examination procedures at local hospitals,78
+health,warn,Train hospitals to record heat deaths,train them in recording heat stroke/ heat wave as the,77
+health,warn,Train community health workers,Sensitize and train link workers,78
+health,warn,Plan where ambulances wait,Establishes Dynamic Strategic Deployment Plan for ambulances,78
+health,relief,Stockpile rehydration salts,Stockpiling of ORS in Hospitals and Dispensaries,52
+health,relief,Medical posts in vulnerable places,Creating Medical Posts at vulnerable places,52
+health,relief,Set aside wards and beds,Dedicating the ward and the bed in the hospital,52
+health,relief,Cool rooms for heatstroke,Dedicated 'cool rooms and heatstroke management facilities,53
+health,relief,Extra staff during heatwaves,deploy additional staff to attend to the influx of patients,52
+health,relief,Rapid response medical teams,Deployment of Rapid Medical Response Team,53
+health,relief,Better equipped ambulances,Enable better emergency support system/ ambulance,52
+health,relief,Ice pack dispensaries,Explore creation of ice pack dispensaries,78
+health,relief,Visit people at risk,Visit at-risk populations for monitoring and prevention,80
+health,relief,Mobile medical vans,Ensure access to Medical Mobile Van in the Red Zone,81
+health,relief,Medical camps in hotspots,Medical camps during red alerts at hotspots,71
+health,relief,Ice packs and IV fluids in ambulances,Ensure adequate supply of ice packs and IV fluids,81
+health,relief,Health teams at bus terminals,Establish Health teams at major bus stands,51
+water,warn,Store enough water,Delhi Jal Board to arrange enough storage of water,58
+water,relief,Drinking water at major public points,Ensuring Drinking Water at all identified major points,49
+water,relief,Water coolers and trolleys,installation and functionality of water coolers,49
+water,relief,Rehydration salts at water points,ORS packets should also be made available along with water facilities,49
+water,relief,Open public water stands (piaau),Increase efforts to distribute fresh drinking water to the public by opening,47
+water,relief,Water tankers for slums on alert days,Tankers to be made available on call in slums,70
+water,relief,Water pouches in poor areas,organizes water pouch handouts to the poor,80
+water,relief,Pause non-essential water use in shortages,Communicates suspension of all non-essential uses of water,80
+water,relief,Mobile heat relief units,The Mobile Heat Relief Units deployed by the Revenue Department,82
+water,lasting,Harvest rainwater,Water harvesting – there have been multiple water harvesting techniques,74
+home,warn,Teach residents about roof cooling,For residential communities and other concerned stakeholders regarding roof cooling solutions,70
+home,warn,Train engineers and architects,Ensure capacity building of structural engineers,72
+home,relief,Open cooling centres,"Activate cooling centres, such as temples, public buildings, malls",47
+home,relief,Keep night shelters open all day,confirm that night shelters stay open all day,47
+home,relief,Check on vulnerable neighbours,"Check on vulnerable neighbours, particularly during a heat alert",56
+home,lasting,Paint slum roofs white (pilot),Pilot project on roof painting with white colour,70
+home,lasting,Promote cool roofs across the city,should be asked to promote Cool Roof,49
+home,lasting,Add ventilation and cool roofs to building rules,Building bye-laws can have components of passive ventilation,71
+home,lasting,Build to green and energy-saving codes,"Ensure to construction of green building, Energy Conservation Building Code",72
+home,lasting,Roof and vertical gardens,"Greening infrastructure by vertical garden, roof garden",71
+home,lasting,Build shelters for slum residents,Shelter locations for the urban poor and slum dwellers must be identified and constructed,71
+school,warn,Train teachers,to conduct Training of school teachers,53
+school,warn,School health programmes,Develop and execute school health programs,78
+school,warn,Teach children to avoid heat,Provide child-relevant educative and preventative training at schools,79
+school,relief,No school at peak hours in heatwaves,Ensure that schools do not run during pick hours,51
+school,relief,No outdoor classes or sport,No open-air classes to be conducted,51
+school,relief,Water for students and teachers,Ensure supply of water for students,51
+school,relief,'Water bell' breaks,mandatory 'Water Bell System' in all schools,52
+school,relief,Rehydration salts before going home,give drinking water with ORS to student before they are leaving school,53
+school,relief,Use closed schools as day shelters,permit use of school premises as shelter,52
+school,relief,Change school hours and holidays,Rescheduling of school timing and vacation,52
+school,relief,A cool place in every school,Ensuring cool places at all education Institutes,52
+school,relief,Heat protection materials for schools,Equip schools with materials for heat protection,79
+city,warn,Pick places for heat shelters,Identification of areas to provide shelters during heat alert period,49
+city,relief,Working fans and cooling on buses,including fan and cooling system in buses,51
+city,relief,Shade and water at bus stands,"Ensure availability of shade / shelters, drinking water, ORS packets etc., at bus stands",51
+city,relief,Water on long-distance buses,Ensure availability of water and ORS packets in long distance buses,51
+city,relief,Shaded areas for vulnerable people,"Provide access to shaded areas for outdoor workers, slum communities",47
+city,relief,Keep parks and cooling shelters open,"Keeping gardens, cooling shelters and other possible cooling centers open",70
+city,lasting,Bus stands and shelters with cool roofs,"To construct Shelters/ Sheds, Bus Stands with cool roof",49
+city,lasting,Cool roofs on the main bus terminal and government buildings,Cool roof project at ISBT shall be expedited,52
+city,lasting,More public transport,Augment use of public transport,50
+city,lasting,Tree planting drives,Extensive plantation drive during pre- monsoon,59
+city,lasting,"City forests, parks and gardens","Development of city forest, parks and gardens",59
+city,lasting,Green vacant land,Development of green spaces at barren/ vacant lands,59
+city,lasting,Free plants for the public,provide plants free of cost to the public,56
+city,lasting,Trees along roads,plantation of trees at road side and central verges,72
+city,lasting,Restore lakes and ponds,Restoration of water bodies in Delhi,59
+city,lasting,Cool resting centres in high-risk areas,Establishing cool resting centers in high-risk areas,82
+city,lasting,Plan streets for natural shade,improving urban planning to enhance natural shading,72
+power,warn,Plan supply for peak demand,ensure that sufficient power is available even during the peak demand period,58
+power,warn,Ask people to set air conditioning to 25°C,run the AC at 25degree centigrade,57
+power,warn,Check fire engines are ready,To check the readiness of vehicles and firefighting equipments,55
+power,warn,Add fire engines,augment the fire fighting Tenders,55
+power,relief,Keep the power on,To Provide uninterrupted power supply,57
+power,relief,Put hospitals first for power,prioritize maintaining power to critical facilities,47
+power,lasting,Replace damaged transformers and wires,Replace and upgrade all the damaged transformers,57
+everyone,warn,Issue heatwave alerts,Issue Heat wave alerts warnings,49
+everyone,warn,Text and WhatsApp warnings,Send Heat wave warning through Text,54
+everyone,warn,TV and radio campaigns,Create awareness through TV and Radio,54
+everyone,warn,Radio alerts during heatwaves,Utilizing the local radio FM to alert public,54
+everyone,warn,Billboards,Display hoarding at important places,54
+everyone,warn,Screens showing the forecast,Installed LED screens with rolling updated temperature forecast,54
+everyone,warn,Posters and leaflets,distribution of pamphlets,70
+everyone,warn,Map high-risk areas and groups,High Risk Area mapping and Identification of vulnerable groups,49
+everyone,warn,Community training and outreach,"Conduct training programmes, workshops and outreach sessions",55
+everyone,warn,Heat dashboard and risk map,prepare a Dash board to monitor heat wave scenario,55
+everyone,warn,Set local temperature thresholds,region specific temperature thresholds,74
+everyone,lasting,Write a long-term Delhi Cooling Action Plan,world-leading Delhi Cooling Action Plan,72

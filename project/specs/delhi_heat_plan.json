@@ -1,0 +1,401 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Grid of 100 actions in Delhi's 2026 heat plan, by the risk they tackle and the type of help. 48 are relief that has to be repeated each summer, 32 are warnings and preparation, and 20 are lasting fixes. No action is about sleep on hot nights. Outdoor work, medical care and school have no lasting fixes. Estimated yearly losses for all of India include 64 hours of sleep per person and 193 billion work hours.",
+  "title": {
+    "text": "Delhi's heat plan has 100 actions. None is about sleeping through hot nights",
+    "subtitle": [
+      "Number of actions in the 2026 plan, by the risk they tackle and the type of help. Red rings mark gaps. Hover to read the actions.",
+      "48 are relief that has to be repeated each summer. Only 20 are lasting changes, such as cool roofs and trees."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 14
+  },
+  "width": "container",
+  "height": 500,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/clean/delhi_heat_plan.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "n": "number",
+        "order": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.stage",
+      "as": "col"
+    }
+  ],
+  "layer": [
+    {
+      "description": "Number of actions",
+      "transform": [
+        {
+          "filter": "datum.n > 0"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "risk",
+          "type": "nominal",
+          "sort": {
+            "field": "order",
+            "op": "min"
+          },
+          "title": null,
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "grid": true,
+            "gridOpacity": 0.5,
+            "labelFontSize": 14,
+            "labelPadding": 10,
+            "labelLimit": 200,
+            "labelFontWeight": {
+              "condition": {
+                "test": "datum.value === 'Sleep on hot nights'",
+                "value": "bold"
+              },
+              "value": "normal"
+            }
+          }
+        },
+        "x": {
+          "field": "col",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Warn and prepare",
+              "Relief each summer",
+              "Lasting fixes",
+              "Estimated losses, all India"
+            ]
+          },
+          "axis": {
+            "orient": "top",
+            "ticks": false,
+            "domain": false,
+            "labelAngle": 0,
+            "labelFontSize": 13,
+            "labelFontWeight": "bold",
+            "labelPadding": 10,
+            "labelLimit": 170
+          }
+        },
+        "size": {
+          "field": "n",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              13
+            ],
+            "range": [
+              150,
+              1900
+            ]
+          },
+          "legend": null
+        },
+        "color": {
+          "field": "stage",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Warn and prepare",
+              "Relief each summer",
+              "Lasting fixes"
+            ],
+            "range": [
+              "#9CCBE8",
+              "#F0B94D",
+              "#4DB592"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "risk",
+            "title": "Risk"
+          },
+          {
+            "field": "stage",
+            "title": "Type of action"
+          },
+          {
+            "field": "actions",
+            "title": "In the plan"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Gaps",
+      "transform": [
+        {
+          "filter": "datum.n === 0 && datum.risk !== 'General warnings'"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "shape": "circle",
+        "size": 420,
+        "stroke": "#C0392B",
+        "strokeWidth": 2,
+        "strokeDash": [
+          4,
+          3
+        ],
+        "fill": "white",
+        "opacity": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "risk",
+          "type": "nominal",
+          "sort": {
+            "field": "order",
+            "op": "min"
+          },
+          "title": null,
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "grid": true,
+            "gridOpacity": 0.5,
+            "labelFontSize": 14,
+            "labelPadding": 10,
+            "labelLimit": 200,
+            "labelFontWeight": {
+              "condition": {
+                "test": "datum.value === 'Sleep on hot nights'",
+                "value": "bold"
+              },
+              "value": "normal"
+            }
+          }
+        },
+        "x": {
+          "field": "col",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Warn and prepare",
+              "Relief each summer",
+              "Lasting fixes",
+              "Estimated losses, all India"
+            ]
+          },
+          "axis": {
+            "orient": "top",
+            "ticks": false,
+            "domain": false,
+            "labelAngle": 0,
+            "labelFontSize": 13,
+            "labelFontWeight": "bold",
+            "labelPadding": 10,
+            "labelLimit": 170
+          }
+        },
+        "tooltip": [
+          {
+            "field": "risk",
+            "title": "Risk"
+          },
+          {
+            "field": "stage",
+            "title": "Type of action"
+          },
+          {
+            "field": "actions",
+            "title": "In the plan"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Numbers",
+      "mark": {
+        "type": "text",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "baseline": "middle"
+      },
+      "encoding": {
+        "y": {
+          "field": "risk",
+          "type": "nominal",
+          "sort": {
+            "field": "order",
+            "op": "min"
+          },
+          "title": null,
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "grid": true,
+            "gridOpacity": 0.5,
+            "labelFontSize": 14,
+            "labelPadding": 10,
+            "labelLimit": 200,
+            "labelFontWeight": {
+              "condition": {
+                "test": "datum.value === 'Sleep on hot nights'",
+                "value": "bold"
+              },
+              "value": "normal"
+            }
+          }
+        },
+        "x": {
+          "field": "col",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Warn and prepare",
+              "Relief each summer",
+              "Lasting fixes",
+              "Estimated losses, all India"
+            ]
+          },
+          "axis": {
+            "orient": "top",
+            "ticks": false,
+            "domain": false,
+            "labelAngle": 0,
+            "labelFontSize": 13,
+            "labelFontWeight": "bold",
+            "labelPadding": 10,
+            "labelLimit": 170
+          }
+        },
+        "text": {
+          "field": "n"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.n === 0",
+            "value": "#C0392B"
+          },
+          "value": "#111"
+        },
+        "tooltip": [
+          {
+            "field": "risk",
+            "title": "Risk"
+          },
+          {
+            "field": "stage",
+            "title": "Type of action"
+          },
+          {
+            "field": "actions",
+            "title": "In the plan"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.n > 0 || datum.risk !== 'General warnings'"
+        }
+      ]
+    },
+    {
+      "description": "Estimated losses",
+      "transform": [
+        {
+          "filter": "datum.stage === 'Lasting fixes' && isValid(datum.loss) && datum.loss !== ''"
+        },
+        {
+          "calculate": "'Estimated losses, all India'",
+          "as": "col"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 13,
+        "lineBreak": "\n",
+        "lineHeight": 15,
+        "baseline": "middle",
+        "dy": -7,
+        "color": "#333"
+      },
+      "encoding": {
+        "y": {
+          "field": "risk",
+          "type": "nominal",
+          "sort": {
+            "field": "order",
+            "op": "min"
+          },
+          "title": null,
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "grid": true,
+            "gridOpacity": 0.5,
+            "labelFontSize": 14,
+            "labelPadding": 10,
+            "labelLimit": 200,
+            "labelFontWeight": {
+              "condition": {
+                "test": "datum.value === 'Sleep on hot nights'",
+                "value": "bold"
+              },
+              "value": "normal"
+            }
+          }
+        },
+        "x": {
+          "field": "col",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Warn and prepare",
+              "Relief each summer",
+              "Lasting fixes",
+              "Estimated losses, all India"
+            ]
+          },
+          "axis": {
+            "orient": "top",
+            "ticks": false,
+            "domain": false,
+            "labelAngle": 0,
+            "labelFontSize": 13,
+            "labelFontWeight": "bold",
+            "labelPadding": 10,
+            "labelLimit": 170
+          }
+        },
+        "text": {
+          "field": "loss"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "EB Garamond, Garamond, Georgia, serif"
+  }
+}

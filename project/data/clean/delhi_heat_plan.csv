@@ -1,0 +1,120 @@
+risk,order,loss,stage,n,actions
+Sleep on hot nights,0,"64 hours of sleep lost
+per person a year",Warn and prepare,0,None
+Sleep on hot nights,0,"64 hours of sleep lost
+per person a year",Relief each summer,0,None
+Sleep on hot nights,0,"64 hours of sleep lost
+per person a year",Lasting fixes,0,None
+Hot homes,1,,Warn and prepare,2,"• Teach residents about roof cooling
+• Train engineers and architects"
+Hot homes,1,,Relief each summer,3,"• Open cooling centres
+• Keep night shelters open all day
+• Check on vulnerable neighbours"
+Hot homes,1,,Lasting fixes,6,"• Paint slum roofs white (pilot)
+• Promote cool roofs across the city
+• Add ventilation and cool roofs to building rules
+• Build to green and energy-saving codes
+• Roof and vertical gardens
+• Build shelters for slum residents"
+Outdoor work,2,"193 billion work hours
+lost a year",Warn and prepare,4,"• Train employers and outdoor workers
+• Find high-risk outdoor workers and focus outreach on them
+• Teach factory doctors about heat
+• Workshops for traffic police, street vendors and builders"
+Outdoor work,2,"193 billion work hours
+lost a year",Relief each summer,8,"• Move outdoor shifts away from peak hours
+• Give construction workers ice packs
+• Shade, water and rehydration salts at work sites
+• Regular health checks for workers
+• Regular rest breaks
+• Inspect work sites
+• Cool jackets for traffic police
+• Longer hours at worker health centres"
+Outdoor work,2,"193 billion work hours
+lost a year",Lasting fixes,0,None
+Illness and medical care,3,"Heat deaths over 65, valued
+at $34 billion a year",Warn and prepare,6,"• Train hospital and clinic staff
+• Adopt heat illness treatment rules
+• Check patients for heat illness in summer
+• Train hospitals to record heat deaths
+• Train community health workers
+• Plan where ambulances wait"
+Illness and medical care,3,"Heat deaths over 65, valued
+at $34 billion a year",Relief each summer,13,"• Stockpile rehydration salts
+• Medical posts in vulnerable places
+• Set aside wards and beds
+• Cool rooms for heatstroke
+• Extra staff during heatwaves
+• Rapid response medical teams
+• Better equipped ambulances
+• Ice pack dispensaries
+• Visit people at risk
+• Mobile medical vans
+• Medical camps in hotspots
+• Ice packs and IV fluids in ambulances
+• Health teams at bus terminals"
+Illness and medical care,3,"Heat deaths over 65, valued
+at $34 billion a year",Lasting fixes,0,None
+School,4,"54 million students
+disrupted in 2024",Warn and prepare,3,"• Train teachers
+• School health programmes
+• Teach children to avoid heat"
+School,4,"54 million students
+disrupted in 2024",Relief each summer,9,"• No school at peak hours in heatwaves
+• No outdoor classes or sport
+• Water for students and teachers
+• 'Water bell' breaks
+• Rehydration salts before going home
+• Use closed schools as day shelters
+• Change school hours and holidays
+• A cool place in every school
+• Heat protection materials for schools"
+School,4,"54 million students
+disrupted in 2024",Lasting fixes,0,None
+Drinking water,5,,Warn and prepare,1,• Store enough water
+Drinking water,5,,Relief each summer,8,"• Drinking water at major public points
+• Water coolers and trolleys
+• Rehydration salts at water points
+• Open public water stands (piaau)
+• Water tankers for slums on alert days
+• Water pouches in poor areas
+• Pause non-essential water use in shortages
+• Mobile heat relief units"
+Drinking water,5,,Lasting fixes,1,• Harvest rainwater
+"Streets, buses and parks",6,,Warn and prepare,1,• Pick places for heat shelters
+"Streets, buses and parks",6,,Relief each summer,5,"• Working fans and cooling on buses
+• Shade and water at bus stands
+• Water on long-distance buses
+• Shaded areas for vulnerable people
+• Keep parks and cooling shelters open"
+"Streets, buses and parks",6,,Lasting fixes,11,"• Bus stands and shelters with cool roofs
+• Cool roofs on the main bus terminal and government buildings
+• More public transport
+• Tree planting drives
+• City forests, parks and gardens
+• Green vacant land
+• Free plants for the public
+• Trees along roads
+• Restore lakes and ponds
+• Cool resting centres in high-risk areas
+• Plan streets for natural shade"
+Power cuts and fires,7,,Warn and prepare,4,"• Plan supply for peak demand
+• Ask people to set air conditioning to 25°C
+• Check fire engines are ready
+• Add fire engines"
+Power cuts and fires,7,,Relief each summer,2,"• Keep the power on
+• Put hospitals first for power"
+Power cuts and fires,7,,Lasting fixes,1,• Replace damaged transformers and wires
+General warnings,8,,Warn and prepare,11,"• Issue heatwave alerts
+• Text and WhatsApp warnings
+• TV and radio campaigns
+• Radio alerts during heatwaves
+• Billboards
+• Screens showing the forecast
+• Posters and leaflets
+• Map high-risk areas and groups
+• Community training and outreach
+• Heat dashboard and risk map
+• Set local temperature thresholds"
+General warnings,8,,Relief each summer,0,None
+General warnings,8,,Lasting fixes,1,• Write a long-term Delhi Cooling Action Plan

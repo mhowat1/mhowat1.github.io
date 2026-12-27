@@ -32,6 +32,7 @@ STEPS = [
     ("fetch_financing_gap.py", "flag"),        # financing gap: OECD CRDF recipient files, UNEP need estimates
     ("fetch_india_projects.py", "flag"),       # India's projects: OECD CRDF recipient files
     ("fetch_delhi_heat.py", "flag"),           # Delhi hot days and nights: Open-Meteo
+    ("prep_heat_plan.py", None),               # Delhi heat plan: counts the hand-coded actions
     ("fetch_finance_provided.py", "flag"),     # finance provided: OECD CRDF provider files, OWID
 ]
 
