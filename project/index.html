@@ -26,6 +26,11 @@
     .vega-bind { display: inline-block; margin: 8px 16px 0 0; font-size: 14px; }
     /* The emissions chart has four long radio-button labels, so they sit on their own line */
     #emissions_vulnerability .vega-bind { display: block; }
+    #financing_gap .vega-bind, #india_projects .vega-bind, #delhi_heat .vega-bind { display: block; }
+    /* World map: the view buttons get their own line, and the scenario and period dropdowns
+       only show for the temperature view, the only one they affect */
+    #climate_map .vega-bind:has(input) { display: block; }
+    #climate_map:has(input[name="view"]:checked:not([value="warming"])) .vega-bind:has(select) { display: none; }
   </style>
 </head>
 <body class="no-chart-frames">
@@ -52,16 +57,16 @@
 
   <section class="chart-section">
 
-    <!-- 1. Who heats up -->
+    <!-- 1. Who heats up, and who is vulnerable: one map, three views -->
     <figure>
-      <div id="warming_map" class="chart"></div>
+      <div id="climate_map" class="chart"></div>
       <figcaption>
-        Source: <a href="https://climateknowledgeportal.worldbank.org/">World Bank Climate Change Knowledge Portal</a> (CMIP6 ensemble).
+        Sources: temperature, <a href="https://climateknowledgeportal.worldbank.org/">World Bank Climate Change Knowledge Portal</a> (CMIP6 ensemble);
+        warm spells and vulnerability, <a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a> (University of Notre Dame), 2026 release.
+        Warm-spell projections use older (CMIP5) models and an earlier baseline than the temperature projections.
         Boundaries: Natural Earth; they imply no position on disputed territory.
       </figcaption>
     </figure>
-
-    <!-- 2. Who is vulnerable -->
     <p class="chart-intro">
       Vulnerability is not the same as warming. The IPCC defines it as a predisposition to be harmed: how sensitive
       people are to climate hazards, and how able they are to cope. The ND-GAIN index used here combines exposure to
@@ -69,15 +74,8 @@
       adaptive capacity (such as access to clean water, doctors and electricity). Most of its indicators describe
       development, not climate, which is why vulnerability can be reduced, and why who pays for adaptation matters.
     </p>
-    <figure>
-      <div id="vulnerability_map" class="chart"></div>
-      <figcaption>
-        Source: <a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a> (University of Notre Dame), 2026 release.
-        Boundaries: Natural Earth; they imply no position on disputed territory.
-      </figcaption>
-    </figure>
 
-    <!-- 3. Who emits vs who is vulnerable -->
+    <!-- 2. Who emits vs who is vulnerable -->
     <figure>
       <div id="emissions_vulnerability" class="chart"></div>
       <figcaption>
@@ -87,17 +85,7 @@
       </figcaption>
     </figure>
 
-    <!-- 4. Who receives -->
-    <figure>
-      <div id="finance_received" class="chart"></div>
-      <figcaption>
-        Sources: <a href="https://webfs.oecd.org/climate/RecipientPerspective/">OECD Climate-related Development Finance</a>
-        (recipient perspective), <a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a>, World Bank population.
-        Commitments in constant US dollars, 2022–2024 average. Regional and unallocated finance, which can't be assigned to a country, is not shown.
-      </figcaption>
-    </figure>
-
-    <!-- 5. Who gives -->
+    <!-- 3. Who gives -->
     <figure>
       <div id="finance_provided" class="chart"></div>
       <figcaption>
@@ -107,6 +95,44 @@
         Large emitters that don't report to the OECD as donors, including China, India and Russia, are not shown.
       </figcaption>
     </figure>
+
+    <!-- 4. The financing gap -->
+    <figure>
+      <div id="financing_gap" class="chart"></div>
+      <figcaption>
+        Sources: <a href="https://webfs.oecd.org/climate/RecipientPerspective/">OECD Climate-related Development Finance</a> (recipient perspective),
+        <a href="https://www.unep.org/en/publications/report/adaptation-gap-report-2025">UNEP Adaptation Gap Report 2025</a>,
+        <a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a>, World Bank population and income groups.
+        Need is a benchmark, not a national costing: UNEP's average need per person for each country's income group ($31, $62 or $158 a year), multiplied by population.
+        Small-island comparison: <a href="https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026083-source-pdf.pdf">IMF Working Paper 26/83</a>, read from a chart, so approximate.
+        Finance is money committed, not necessarily paid out. Across all ten countries it comes to $1.1 billion a year, against an estimated need of $5.8 billion.
+      </figcaption>
+    </figure>
+
+    <p class="chart-intro">India shows how this plays out in one country. It ranks 73rd of 190 for overall vulnerability, but 26th for exposure to climate hazards. It is the second-largest recipient of international adaptation finance, yet that comes to about $1.80 per person a year.</p>
+
+    <!-- 5. India: what the money pays for -->
+    <figure>
+      <div id="india_projects" class="chart"></div>
+      <figcaption>
+        Source: <a href="https://webfs.oecd.org/climate/RecipientPerspective/">OECD Climate-related Development Finance</a> (recipient perspective), sectors grouped by the author.
+        Money committed, not necessarily paid out, in 2024 US dollars. India's own spending is not included.
+        Heat projects were found by searching titles and descriptions, then reading each match; projects that only mention heat as background are left out.
+      </figcaption>
+    </figure>
+
+    <!-- 6. Delhi: hot days and nights through the year -->
+    <figure>
+      <div id="delhi_heat" class="chart"></div>
+      <figcaption>
+        Source: <a href="https://open-meteo.com/en/docs/climate-api">Open-Meteo Climate API</a>, seven CMIP6 HighResMIP models under a high-emissions path, adjusted with ERA5-Land, for central Delhi.
+        Both periods are modelled, so compare the change rather than the exact counts. Weather records (ERA5) show no rise in any of these three measures so far.
+      </figcaption>
+    </figure>
+
+    <p class="chart-intro"><strong>Sleep and health.</strong> Hot nights stop the body recovering from hot days. People sleep about 14 minutes less on nights above 30°C, and the effect is larger in lower-income countries (<a href="https://www.eurekalert.org/news-releases/952517">Minor et al., 2022</a>). In Ahmedabad, on days when the temperature reached 42°C and the night stayed above 28°C, each extra degree at night was linked to about 10% more deaths (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8169607/">Wei et al., 2021</a>).</p>
+
+    <p class="chart-intro"><strong>What Delhi plans.</strong> The city's 2026 heat plan includes a cool roof policy, misting at bus stops, cool rooms in more than 30 hospitals and rehydration salts for schoolchildren. Construction workers could be told to stop outdoor work from noon to 3pm (<a href="https://www.businesstoday.in/india/story/cool-roofs-misting-systems-ors-for-kids-all-about-delhi-cms-heat-wave-action-plan-2026-527509-2026-04-27">Business Today</a>). Many of these measures help during the day. The city's 2026–27 budget has no dedicated line for heat (<a href="https://csiglobal.co/the-missing-link-in-heat-action-planning-financing-for-implementation/">Climate and Sustainability Initiative</a>).</p>
 
   </section>
 
@@ -132,7 +158,7 @@
   ]).catch(() => {});
 
   // Each id matches both a <div> above and a spec file in specs/
-  const charts = ['warming_map', 'vulnerability_map', 'emissions_vulnerability', 'finance_received', 'finance_provided'];
+  const charts = ['climate_map', 'emissions_vulnerability', 'finance_provided', 'financing_gap', 'india_projects', 'delhi_heat'];
   const opts = { actions: { export: true, source: true, compiled: false, editor: false } };
 
   fontsReady.then(() => {

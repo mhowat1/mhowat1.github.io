@@ -1,0 +1,192 @@
+iso3,iso_num,name,warm_spell_days
+AFG,004,Afghanistan,44.8
+AGO,024,Angola,78.8
+ALB,008,Albania,51.8
+AND,020,Andorra,53.2
+ARE,784,United Arab Emirates,88.1
+ARG,032,Argentina,39.7
+ARM,051,Armenia,42.5
+ATG,028,Antigua and Barb.,100.2
+AUS,036,Ashmore and Cartier Is.,51.8
+AUT,040,Austria,41.8
+AZE,031,Azerbaijan,49.2
+BDI,108,Burundi,118.3
+BEL,056,Belgium,46.6
+BEN,204,Benin,74.4
+BFA,854,Burkina Faso,74.3
+BGD,050,Bangladesh,35.3
+BGR,100,Bulgaria,49.9
+BHR,048,Bahrain,103.1
+BHS,044,Bahamas,100.4
+BIH,070,Bosnia and Herz.,45.1
+BLR,112,Belarus,43.9
+BLZ,084,Belize,86.7
+BOL,068,Bolivia,83.4
+BRA,076,Brazil,85.5
+BRB,052,Barbados,107.3
+BRN,096,Brunei,158.5
+BTN,064,Bhutan,41.5
+BWA,072,Botswana,52.8
+CAF,140,Central African Rep.,137.2
+CAN,124,Canada,42.7
+CHE,756,Switzerland,45.8
+CHL,152,Chile,68.6
+CHN,156,China,45.0
+CIV,384,Côte d'Ivoire,47.4
+CMR,120,Cameroon,98.4
+COD,180,Dem. Rep. Congo,149.3
+COG,178,Congo,233.1
+COL,170,Colombia,107.3
+COM,174,Comoros,95.5
+CPV,132,Cabo Verde,107.6
+CRI,188,Costa Rica,94.3
+CUB,192,Cuba,91.0
+CYP,196,Cyprus,49.4
+CZE,203,Czechia,38.9
+DEU,276,Germany,39.7
+DJI,262,Djibouti,105.9
+DMA,212,Dominica,98.5
+DNK,208,Denmark,91.5
+DOM,214,Dominican Rep.,135.3
+DZA,012,Algeria,50.8
+ECU,218,Ecuador,170.9
+EGY,818,Egypt,45.3
+ERI,232,Eritrea,100.9
+ESP,724,Spain,47.1
+EST,233,Estonia,63.0
+ETH,231,Ethiopia,93.5
+FIN,246,Finland,60.0
+FJI,242,Fiji,74.4
+FRA,250,France,53.0
+FSM,583,Micronesia,107.5
+GAB,266,Gabon,144.4
+GBR,826,United Kingdom,53.2
+GEO,268,Georgia,43.2
+GHA,288,Ghana,114.4
+GIN,324,Guinea,97.3
+GMB,270,Gambia,94.8
+GNB,624,Guinea-Bissau,97.2
+GNQ,226,Eq. Guinea,69.5
+GRC,300,Greece,87.3
+GRD,308,Grenada,108.0
+GTM,320,Guatemala,81.0
+GUY,328,Guyana,105.0
+HND,340,Honduras,98.4
+HRV,191,Croatia,90.5
+HTI,332,Haiti,135.1
+HUN,348,Hungary,43.7
+IDN,360,Indonesia,140.7
+IND,356,India,49.9
+IRL,372,Ireland,52.9
+IRN,364,Iran,54.5
+IRQ,368,Iraq,57.2
+ISL,352,Iceland,43.5
+ISR,376,Israel,45.6
+ITA,380,Italy,65.3
+JAM,388,Jamaica,112.5
+JOR,400,Jordan,45.8
+JPN,392,Japan,104.2
+KAZ,398,Kazakhstan,36.8
+KEN,404,Kenya,86.6
+KGZ,417,Kyrgyzstan,47.2
+KHM,116,Cambodia,65.8
+KIR,296,Kiribati,52.3
+KNA,659,St. Kitts and Nevis,104.9
+KOR,410,South Korea,65.7
+KWT,414,Kuwait,83.2
+LAO,418,Laos,39.9
+LBN,422,Lebanon,46.7
+LBR,430,Liberia,103.3
+LBY,434,Libya,40.4
+LCA,662,Saint Lucia,99.4
+LIE,438,Liechtenstein,45.7
+LKA,144,Sri Lanka,101.7
+LSO,426,Lesotho,51.8
+LTU,440,Lithuania,77.8
+LUX,442,Luxembourg,38.9
+LVA,428,Latvia,72.0
+MAR,504,Morocco,52.8
+MCO,492,Monaco,62.2
+MDA,498,Moldova,62.3
+MDG,450,Madagascar,66.8
+MDV,462,Maldives,126.4
+MEX,484,Mexico,63.8
+MHL,584,Marshall Is.,97.5
+MKD,807,Macedonia,46.6
+MLI,466,Mali,65.9
+MLT,470,Malta,98.6
+MMR,104,Myanmar,70.2
+MNE,499,Montenegro,48.9
+MNG,496,Mongolia,52.6
+MOZ,508,Mozambique,59.2
+MRT,478,Mauritania,60.4
+MUS,480,Mauritius,73.5
+MWI,454,Malawi,51.1
+MYS,458,Malaysia,144.6
+NAM,516,Namibia,59.2
+NER,562,Niger,56.0
+NGA,566,Nigeria,65.5
+NIC,558,Nicaragua,92.1
+NLD,528,Netherlands,71.7
+NOR,578,Norway,56.4
+NPL,524,Nepal,37.6
+NRU,520,Nauru,53.8
+NZL,554,New Zealand,75.5
+OMN,512,Oman,87.7
+PAK,586,Pakistan,51.1
+PAN,591,Panama,98.2
+PER,604,Peru,108.2
+PHL,608,Philippines,102.5
+PLW,585,Palau,118.5
+PNG,598,Papua New Guinea,105.6
+POL,616,Poland,44.1
+PRK,408,North Korea,51.1
+PRT,620,Portugal,45.5
+PRY,600,Paraguay,47.1
+QAT,634,Qatar,82.8
+ROU,642,Romania,50.6
+RUS,643,Russia,45.2
+RWA,646,Rwanda,117.6
+SAU,682,Saudi Arabia,90.1
+SDN,729,Sudan,71.1
+SEN,686,Senegal,95.9
+SGP,702,Singapore,159.7
+SLB,090,Solomon Is.,145.2
+SLE,694,Sierra Leone,94.0
+SLV,222,El Salvador,101.8
+SMR,674,San Marino,47.1
+SOM,706,Somalia,96.5
+SRB,688,Serbia,46.0
+STP,678,São Tomé and Principe,120.6
+SUR,740,Suriname,101.6
+SVK,703,Slovakia,44.1
+SVN,705,Slovenia,44.5
+SWE,752,Sweden,56.2
+SWZ,748,eSwatini,44.6
+SYC,690,Seychelles,111.0
+SYR,760,Syria,48.6
+TCD,148,Chad,57.4
+TGO,768,Togo,113.3
+THA,764,Thailand,77.5
+TJK,762,Tajikistan,41.8
+TKM,795,Turkmenistan,43.6
+TLS,626,Timor-Leste,113.3
+TON,776,Tonga,69.4
+TTO,780,Trinidad and Tobago,110.3
+TUN,788,Tunisia,53.7
+TUR,792,Turkey,55.1
+TZA,834,Tanzania,67.8
+UGA,800,Uganda,54.9
+UKR,804,Ukraine,49.6
+URY,858,Uruguay,30.0
+USA,840,United States of America,45.4
+UZB,860,Uzbekistan,38.6
+VCT,670,St. Vin. and Gren.,108.1
+VEN,862,Venezuela,87.0
+VNM,704,Vietnam,61.7
+VUT,548,Vanuatu,82.9
+WSM,882,Samoa,98.9
+YEM,887,Yemen,94.7
+ZAF,710,South Africa,47.6
+ZMB,894,Zambia,65.1
+ZWE,716,Zimbabwe,47.1

@@ -1,0 +1,436 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Line chart of how many hot nights or days a week Delhi has through the year, comparing 1991 to 2014 with 2031 to 2050. Nights that stay above 28 degrees rise from about 32 to about 46 a year in the median of seven climate models. Nights above 30 degrees rise from about 16 to 29. Days reaching 40 degrees change little, from about 43 to 45.",
+  "title": {
+    "text": "By mid-century, Delhi's nights change more than its days",
+    "subtitle": {
+      "expr": "[measure === 'night28' ? 'Nights a week that never cool below 28°C, by time of year. All seven climate models show an increase.' : measure === 'night30' ? 'Nights a week that never cool below 30°C, by time of year. Six of seven climate models show an increase.' : 'Days a week that reach 40°C, by time of year. Five of seven climate models show an increase, but a small one on average.', 'Lines are the middle of seven models. The shaded band is the full range of models for 2031–2050.']"
+    },
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "height": 340,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/clean/delhi_heat_calendar.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "median": "number",
+        "low": "number",
+        "high": "number",
+        "date": "date:'%Y-%m-%d'"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "measure",
+      "value": "night28",
+      "bind": {
+        "input": "radio",
+        "name": "Show: ",
+        "options": [
+          "night28",
+          "night30",
+          "day40"
+        ],
+        "labels": [
+          "Nights above 28°C",
+          "Nights above 30°C",
+          "Days reaching 40°C"
+        ]
+      }
+    }
+  ],
+  "layer": [
+    {
+      "description": "Range of models, 2031-2050",
+      "transform": [
+        {
+          "filter": "datum.measure === measure"
+        },
+        {
+          "filter": "month(datum.date) >= 2 && month(datum.date) <= 9"
+        },
+        {
+          "filter": "datum.period === 'future'"
+        }
+      ],
+      "mark": {
+        "type": "area",
+        "opacity": 0.14,
+        "color": "#D55E00"
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": null,
+          "scale": {
+            "domain": [
+              {
+                "year": 2001,
+                "month": 3,
+                "date": 1
+              },
+              {
+                "year": 2001,
+                "month": 10,
+                "date": 31
+              }
+            ]
+          },
+          "axis": {
+            "format": "%B",
+            "tickCount": "month",
+            "grid": false,
+            "labelAlign": "left",
+            "labelOffset": 4
+          }
+        },
+        "y": {
+          "field": "low",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              7
+            ]
+          },
+          "title": null,
+          "axis": {
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "gridOpacity": 0.4
+          }
+        },
+        "y2": {
+          "field": "high"
+        }
+      }
+    },
+    {
+      "description": "Median model",
+      "transform": [
+        {
+          "filter": "datum.measure === measure"
+        },
+        {
+          "filter": "month(datum.date) >= 2 && month(datum.date) <= 9"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": null,
+          "scale": {
+            "domain": [
+              {
+                "year": 2001,
+                "month": 3,
+                "date": 1
+              },
+              {
+                "year": 2001,
+                "month": 10,
+                "date": 31
+              }
+            ]
+          },
+          "axis": {
+            "format": "%B",
+            "tickCount": "month",
+            "grid": false,
+            "labelAlign": "left",
+            "labelOffset": 4
+          }
+        },
+        "y": {
+          "field": "median",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              7
+            ]
+          },
+          "title": null,
+          "axis": {
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "gridOpacity": 0.4
+          }
+        },
+        "color": {
+          "field": "period",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "past",
+              "future"
+            ],
+            "range": [
+              "#7f7f7f",
+              "#D55E00"
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "description": "Yearly count, future",
+      "data": {
+        "url": "data/clean/delhi_heat_counts.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "median": "number",
+            "low": "number",
+            "high": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.measure === measure && datum.period === 'future'"
+        },
+        {
+          "calculate": "'2031–2050: about ' + format(datum.median, '.0f') + ' ' + (measure === 'day40' ? 'days' : 'nights') + ' a year (models range from ' + format(datum.low, '.0f') + ' to ' + format(datum.high, '.0f') + ')'",
+          "as": "lab"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "x": {
+          "expr": "width"
+        },
+        "y": 2,
+        "fontSize": 13,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "lab"
+        },
+        "color": {
+          "field": "period",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "past",
+              "future"
+            ],
+            "range": [
+              "#7f7f7f",
+              "#D55E00"
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "description": "Yearly count, past",
+      "data": {
+        "url": "data/clean/delhi_heat_counts.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "median": "number",
+            "low": "number",
+            "high": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.measure === measure && datum.period === 'past'"
+        },
+        {
+          "calculate": "'1991–2014: about ' + format(datum.median, '.0f') + ' ' + (measure === 'day40' ? 'days' : 'nights') + ' a year (models range from ' + format(datum.low, '.0f') + ' to ' + format(datum.high, '.0f') + ')'",
+          "as": "lab"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "x": {
+          "expr": "width"
+        },
+        "y": 22,
+        "fontSize": 13,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "lab"
+        },
+        "color": {
+          "field": "period",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "past",
+              "future"
+            ],
+            "range": [
+              "#7f7f7f",
+              "#D55E00"
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "description": "Hover strips: one invisible full-height strip per date, which shows when pointed at",
+      "transform": [
+        {
+          "filter": "datum.measure === measure"
+        },
+        {
+          "filter": "month(datum.date) >= 2 && month(datum.date) <= 9"
+        },
+        {
+          "pivot": "period",
+          "value": "median",
+          "groupby": [
+            "date"
+          ]
+        },
+        {
+          "calculate": "format(datum.past, '.1f') + ' a week'",
+          "as": "p"
+        },
+        {
+          "calculate": "format(datum.future, '.1f') + ' a week'",
+          "as": "f"
+        },
+        {
+          "calculate": "timeOffset('date', datum.date, 1)",
+          "as": "next_date"
+        }
+      ],
+      "params": [
+        {
+          "name": "at",
+          "select": {
+            "type": "point",
+            "fields": [
+              "date"
+            ],
+            "on": "pointerover",
+            "clear": "pointerout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "color": "#888"
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": null,
+          "scale": {
+            "domain": [
+              {
+                "year": 2001,
+                "month": 3,
+                "date": 1
+              },
+              {
+                "year": 2001,
+                "month": 10,
+                "date": 31
+              }
+            ]
+          },
+          "axis": {
+            "format": "%B",
+            "tickCount": "month",
+            "grid": false,
+            "labelAlign": "left",
+            "labelOffset": 4
+          }
+        },
+        "opacity": {
+          "condition": {
+            "param": "at",
+            "empty": false,
+            "value": 0.35
+          },
+          "value": 0.001
+        },
+        "tooltip": [
+          {
+            "field": "date",
+            "type": "temporal",
+            "title": "Around",
+            "format": "%-d %B"
+          },
+          {
+            "field": "p",
+            "title": "1991–2014"
+          },
+          {
+            "field": "f",
+            "title": "2031–2050"
+          }
+        ],
+        "x2": {
+          "field": "next_date"
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": "height"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "EB Garamond, Garamond, Georgia, serif"
+  }
+}

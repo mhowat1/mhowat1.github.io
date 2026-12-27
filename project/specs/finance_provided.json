@@ -4,8 +4,9 @@
   "title": {
     "text": "Who gives their share?",
     "subtitle": [
-      "Each donor's share of bilateral adaptation finance (2022–2024 average) vs its share of donors' CO₂ emitted since 1750.",
-      "Above the line: gives more than its share of past emissions. Below: gives less. Both axes on a log scale."
+      "Each donor's share of bilateral adaptation finance (2022–2024 average) vs its share of donors' CO₂ since 1750.",
+      "Above the line: gives more than its share of past emissions. Below: gives less. Both axes on a log scale.",
+      "Shares below 0.02% are drawn at the edge of the chart; hover for exact figures."
     ],
     "anchor": "start",
     "fontSize": 18,
@@ -58,16 +59,16 @@
       "data": {
         "values": [
           {
-            "v": 20,
+            "v": 0.07,
             "label": "Fair share"
           }
         ]
       },
       "mark": {
         "type": "text",
-        "align": "right",
-        "dx": -8,
-        "dy": -8,
+        "align": "left",
+        "dx": 8,
+        "dy": 8,
         "fontSize": 11,
         "color": "#666",
         "angle": 0
@@ -111,7 +112,7 @@
           "as": "group"
         },
         {
-          "calculate": "format(datum.finance_usd_avg / 1e6, ',.0f') + ' million a year'",
+          "calculate": "datum.finance_usd_avg >= 1e6 ? format(datum.finance_usd_avg / 1e6, ',.0f') + ' million a year' : format(datum.finance_usd_avg / 1e3, ',.0f') + ' thousand a year'",
           "as": "finance_label"
         },
         {
@@ -119,7 +120,7 @@
           "as": "per_person_label"
         },
         {
-          "calculate": "datum.fair_share_ratio >= 1 ? format(datum.fair_share_ratio, '.1f') + '× its share' : format(datum.fair_share_ratio, '.2f') + '× its share'",
+          "calculate": "datum.fair_share_ratio >= 1 ? format(datum.fair_share_ratio, '.1f') + '× its share' : datum.fair_share_ratio >= 0.01 ? format(datum.fair_share_ratio, '.2f') + '× its share' : 'Less than 0.01× its share'",
           "as": "ratio_label"
         }
       ],
@@ -212,12 +213,12 @@
               {
                 "field": "share_of_finance_pct",
                 "title": "Share of donors' finance (%)",
-                "format": ".2f"
+                "format": ".3~r"
               },
               {
                 "field": "share_of_responsibility_pct",
                 "title": "Share of donors' CO₂ since 1750 (%)",
-                "format": ".2f"
+                "format": ".3~r"
               },
               {
                 "field": "ratio_label",
@@ -263,12 +264,19 @@
           ],
           "mark": {
             "type": "text",
-            "align": "right",
-            "dx": -10,
-            "dy": -8,
+            "align": {
+              "expr": "datum.iso3 === 'DEU' || datum.iso3 === 'USA' ? 'center' : datum.iso3 === 'GBR' ? 'left' : 'right'"
+            },
+            "dx": {
+              "expr": "datum.iso3 === 'DEU' || datum.iso3 === 'USA' ? 0 : datum.iso3 === 'GBR' ? 12 : datum.iso3 === 'FRA' || datum.iso3 === 'JPN' ? -16 : -12"
+            },
+            "dy": {
+              "expr": "datum.iso3 === 'DEU' ? -20 : datum.iso3 === 'USA' ? 22 : 0"
+            },
             "fontSize": 11,
             "fontWeight": "bold",
-            "color": "#222"
+            "color": "#222",
+            "baseline": "middle"
           },
           "encoding": {
             "text": {
@@ -297,7 +305,8 @@
         "domain": [
           0.02,
           60
-        ]
+        ],
+        "clamp": true
       },
       "axis": {
         "title": "Share of donors' CO₂ emitted since 1750 (%)",
@@ -325,7 +334,8 @@
         "domain": [
           0.02,
           60
-        ]
+        ],
+        "clamp": true
       },
       "axis": {
         "title": "Share of donors' bilateral adaptation finance (%)",

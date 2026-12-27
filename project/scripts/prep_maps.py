@@ -1,5 +1,6 @@
 """
-Prepare the data for the two world maps: projected warming, and climate vulnerability.
+Prepare the data for the world map's three views: projected warming, extra warm-spell days,
+and climate vulnerability.
 
 Inputs:
   data/clean/cckp_tas_anomaly_countries.csv   made by scripts/fetch_cckp.py (World Bank CCKP)
@@ -12,6 +13,8 @@ Output:
                                               (iso_num|scenario|period) for the Vega-Lite lookup
   data/clean/map_vulnerability.csv            one row per country: ND-GAIN vulnerability and, where
                                               the ND-GAIN download has them, its three parts
+  data/clean/map_warm_spells.csv              one row per country: projected extra warm-spell days
+                                              per year, 2040-2070 vs 1960-1990 (from ND-GAIN)
 
 Why this step is needed:
   CCKP identifies countries by ISO 3166 alpha-3 codes (IND). The world-atlas map identifies them by
@@ -34,7 +37,7 @@ import pandas as pd
 import pycountry
 import requests
 
-from sources import load_ndgain_parts
+from sources import load_ndgain_parts, load_ndgain_warm_spells
 
 TOPO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"
 
@@ -43,6 +46,7 @@ TOPO_FILE = ROOT / "data" / "raw" / "countries-50m.json"
 CCKP_FILE = ROOT / "data" / "clean" / "cckp_tas_anomaly_countries.csv"
 OUT_FILE = ROOT / "data" / "clean" / "map_warming.csv"
 VULN_FILE = ROOT / "data" / "clean" / "map_vulnerability.csv"
+WARM_SPELL_FILE = ROOT / "data" / "clean" / "map_warm_spells.csv"
 
 
 def get_topojson():
@@ -138,6 +142,16 @@ def main():
     vuln.sort_values("iso3").to_csv(VULN_FILE, index=False)
     print(f"\nSaved {len(vuln)} countries to {VULN_FILE} (parts included: {parts or 'none'})")
     print(f"Vulnerability range: {vuln['vulnerability'].min():.2f} to {vuln['vulnerability'].max():.2f}")
+
+    # --- Warm spells: one row per country
+    spells = load_ndgain_warm_spells(skip=True)
+    spells["iso_num"] = spells["iso3"].map(iso3_to_numeric)
+    spells["name"] = spells["iso_num"].map(map_names)
+    unmatched = spells[spells["name"].isna()]["iso3"].tolist()
+    spells = spells.dropna(subset=["name"])[["iso3", "iso_num", "name", "warm_spell_days"]]
+    spells.sort_values("iso3").to_csv(WARM_SPELL_FILE, index=False)
+    print(f"\nSaved {len(spells)} countries to {WARM_SPELL_FILE} (not on the map: {unmatched or 'none'})")
+    print(f"Extra warm-spell days: {spells['warm_spell_days'].min():.0f} to {spells['warm_spell_days'].max():.0f}")
 
 
 if __name__ == "__main__":

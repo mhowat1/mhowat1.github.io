@@ -99,6 +99,23 @@ def load_ndgain_parts(skip=False):
     return df
 
 
+def load_ndgain_warm_spells(skip=False):
+    """Projected extra warm-spell days per year: iso3, warm_spell_days.
+
+    ND-GAIN indicator id_habi_01, unscaled: change in the Warm Spell Duration Index between
+    1960-1990 and 2040-2070 under RCP4.5 (CMIP5 models, Sillmann et al. 2013). It counts days in
+    runs of 6+ days hotter than the local 90th percentile for that time of year.
+    It is a single projection, repeated in every year column, so any filled year will do.
+    """
+    download(NDGAIN_URL, NDGAIN_ZIP, skip)
+    with zipfile.ZipFile(NDGAIN_ZIP) as z:
+        path = next(n for n in z.namelist() if n.lower().endswith("indicators/id_habi_01/raw.csv"))
+        df = pd.read_csv(io.BytesIO(z.read(path)))
+    year_cols = [c for c in df.columns if re.fullmatch(r"\d{4}", str(c).strip())]
+    days = df[year_cols].apply(pd.to_numeric, errors="coerce").bfill(axis=1).iloc[:, 0]
+    return pd.DataFrame({"iso3": df["ISO3"], "warm_spell_days": days.round(1)}).dropna()
+
+
 # ---------------------------------------------------------------- World Bank
 # World Bank API, no key needed: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392
 WB_API = "https://api.worldbank.org/v2"
@@ -115,7 +132,7 @@ def load_wb_countries(skip=False):
     rows = _wb_get("country?format=json&per_page=400", WB_DIR / "countries.json", skip)
     return pd.DataFrame(
         [
-            {"iso3": c["id"], "name": c["name"], "region": c["region"]["value"],
+            {"iso3": c["id"], "name": c["name"], "region": c["region"]["value"].strip(),
              "income_group": c["incomeLevel"]["value"]}
             for c in rows
             if c["region"]["value"] != "Aggregates"
@@ -166,8 +183,12 @@ def read_oecd_excel(path, key):
             cells = [str(c).strip() for c in row if pd.notna(c)]
             hits = [c for c in cells if pattern.match(c) and len(c) < 40]
             if hits:
-                # Prefer an exact match, else the shortest header starting with key
-                col = next((c for c in hits if c.lower() == key.lower()), min(hits, key=len))
+                # Prefer an exact match, then "<key> Name" (the files also have e.g. "Provider Type"
+                # and "Provider Code"), else the shortest header starting with key
+                col = next(
+                    (c for want in (key, f"{key} name") for c in hits if c.lower() == want.lower()),
+                    min(hits, key=len),
+                )
                 df = pd.read_excel(path, sheet_name=sheet, header=i)
                 df.columns = [str(c).strip() for c in df.columns]
                 print(f"{path.name}: data on sheet '{sheet}', header row {i + 1}, using column '{col}'")

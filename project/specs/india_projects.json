@@ -1,0 +1,306 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Bar chart of international adaptation finance to India by type of project, yearly average 2022 to 2024. Cities receive the most, about $489 million a year, then roads and transport, $421 million, and water and sanitation, $350 million. Projects mainly about extreme heat receive about $2.8 million, roughly 0.1% of the total. About 89% of the money is loans.",
+  "title": {
+    "text": "India's adaptation money goes to cities, roads and water. Almost none targets heat",
+    "subtitle": [
+      "International adaptation finance to India by type of project, yearly average 2022–2024. Total: $2.6 billion a year, 89% of it loans.",
+      "* Projects whose main aim is dealing with extreme heat: $2.8 million a year. Also counted in the categories above."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "height": 420,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/clean/india_projects.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "usd": "number",
+        "category_usd": "number",
+        "category_pct": "number",
+        "order": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "split_by",
+      "value": "type",
+      "bind": {
+        "input": "radio",
+        "name": "Split by: ",
+        "options": [
+          "type",
+          "provider"
+        ],
+        "labels": [
+          "Loans or grants",
+          "Who provides it"
+        ]
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.split === split_by"
+    }
+  ],
+  "layer": [
+    {
+      "description": "Money in each category, stacked",
+      "transform": [
+        {
+          "calculate": "datum.usd / 1e6",
+          "as": "v"
+        },
+        {
+          "calculate": "indexof(['Loans', 'Grants', 'Shares and other', 'Other countries', 'World Bank', 'Regional development banks', 'Climate funds', 'Others'], datum.group)",
+          "as": "go"
+        },
+        {
+          "stack": "v",
+          "groupby": [
+            "category"
+          ],
+          "sort": [
+            {
+              "field": "go"
+            }
+          ],
+          "as": [
+            "v0",
+            "v1"
+          ]
+        },
+        {
+          "calculate": "'$' + format(datum.v, ',.1f') + ' million a year'",
+          "as": "amount"
+        },
+        {
+          "calculate": "'$' + format(datum.category_usd / 1e6, ',.1f') + ' million a year (' + format(datum.category_pct, '.1f') + '% of all)'",
+          "as": "cat"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.72
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "category",
+          "type": "nominal",
+          "sort": {
+            "field": "order",
+            "op": "min"
+          },
+          "title": null,
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "labelFontSize": 13,
+            "labelPadding": 8,
+            "labelLimit": 240,
+            "labelFontWeight": {
+              "condition": {
+                "test": "datum.value === 'Extreme heat*'",
+                "value": "bold"
+              },
+              "value": "normal"
+            }
+          }
+        },
+        "x": {
+          "type": "quantitative",
+          "title": null,
+          "stack": null,
+          "scale": {
+            "domain": [
+              0,
+              540
+            ],
+            "nice": false
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "tickCount": 5,
+            "labelExpr": "'$' + datum.value + 'm'"
+          },
+          "field": "v0"
+        },
+        "x2": {
+          "field": "v1"
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Loans",
+              "Grants",
+              "Shares and other",
+              "Other countries",
+              "World Bank",
+              "Regional development banks",
+              "Climate funds",
+              "Others"
+            ],
+            "range": [
+              "#D55E00",
+              "#009E73",
+              "#999999",
+              "#56B4E9",
+              "#0072B2",
+              "#009E73",
+              "#CC79A7",
+              "#999999"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "symbolType": "square",
+            "values": {
+              "expr": "split_by === 'type' ? ['Loans', 'Grants', 'Shares and other'] : ['Other countries', 'World Bank', 'Regional development banks', 'Climate funds', 'Others']"
+            }
+          }
+        },
+        "tooltip": [
+          {
+            "field": "category",
+            "title": "Type of project"
+          },
+          {
+            "field": "cat",
+            "title": "Total"
+          },
+          {
+            "field": "group",
+            "title": "This part"
+          },
+          {
+            "field": "amount",
+            "title": "Amount"
+          },
+          {
+            "field": "example_1",
+            "title": "Largest project, 2022–24 total"
+          },
+          {
+            "field": "example_2",
+            "title": "Second largest"
+          },
+          {
+            "field": "example_3",
+            "title": "Third largest"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Category totals",
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "category_usd",
+              "as": "t"
+            },
+            {
+              "op": "min",
+              "field": "order",
+              "as": "order"
+            }
+          ],
+          "groupby": [
+            "category"
+          ]
+        },
+        {
+          "calculate": "datum.t / 1e6",
+          "as": "tm"
+        },
+        {
+          "calculate": "'$' + format(datum.tm, datum.tm < 10 ? '.1f' : '.0f') + 'm'",
+          "as": "lab"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#222"
+      },
+      "encoding": {
+        "y": {
+          "field": "category",
+          "type": "nominal",
+          "sort": {
+            "field": "order",
+            "op": "min"
+          },
+          "title": null,
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "labelFontSize": 13,
+            "labelPadding": 8,
+            "labelLimit": 240,
+            "labelFontWeight": {
+              "condition": {
+                "test": "datum.value === 'Extreme heat*'",
+                "value": "bold"
+              },
+              "value": "normal"
+            }
+          }
+        },
+        "x": {
+          "type": "quantitative",
+          "title": null,
+          "stack": null,
+          "scale": {
+            "domain": [
+              0,
+              540
+            ],
+            "nice": false
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "tickCount": 5,
+            "labelExpr": "'$' + datum.value + 'm'"
+          },
+          "field": "tm"
+        },
+        "text": {
+          "field": "lab"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "EB Garamond, Garamond, Georgia, serif",
+    "legend": {
+      "labelLimit": 220,
+      "labelFontSize": 12
+    }
+  }
+}

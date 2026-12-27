@@ -1,0 +1,399 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Bar chart of the 10 countries most vulnerable to climate change. Grey bars show each country's estimated yearly adaptation need; coloured bars show the multilateral adaptation finance it receives, by source. Together the 10 receive about 19% of their estimated need. Sudan, Eritrea, Yemen and Afghanistan receive about a tenth or less. The estimate understates need in the two small island states, Solomon Islands and Micronesia, which are marked with an asterisk.",
+  "title": {
+    "text": "Multilateral finance covers about a fifth of what the most vulnerable countries need",
+    "subtitle": [
+      "Adaptation finance from multilateral sources, 2022–2024 average, against estimated yearly need (grey). Most vulnerable country at the top.",
+      "* This estimate is too low for small islands. On the IMF's figures, the Solomon Islands gets about 8% of its need, and Micronesia about 25%."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "height": 400,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/clean/financing_gap.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "need_usd": "number",
+        "need_per_person": "number",
+        "multilateral_usd": "number",
+        "multilateral_pct": "number",
+        "all_finance_usd": "number",
+        "all_finance_pct": "number",
+        "imf_need_usd": "number",
+        "imf_pct": "number",
+        "vulnerability": "number",
+        "finance_usd": "number",
+        "pct_of_need": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "gap_view",
+      "value": "share",
+      "bind": {
+        "input": "radio",
+        "name": "Show: ",
+        "options": [
+          "share",
+          "usd"
+        ],
+        "labels": [
+          "Share of need met",
+          "US dollars a year"
+        ]
+      }
+    }
+  ],
+  "layer": [
+    {
+      "description": "Estimated need",
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "count",
+              "as": "rows"
+            }
+          ],
+          "groupby": [
+            "iso3",
+            "name",
+            "vulnerability",
+            "income_group",
+            "need_usd",
+            "need_per_person",
+            "multilateral_usd",
+            "multilateral_pct",
+            "all_finance_usd",
+            "all_finance_pct",
+            "imf_need_usd",
+            "imf_pct"
+          ]
+        },
+        {
+          "calculate": "'$' + format(datum.need_usd / 1e6, ',.0f') + ' million a year ($' + datum.need_per_person + ' per person)'",
+          "as": "need_label"
+        },
+        {
+          "calculate": "'$' + format(datum.multilateral_usd / 1e6, ',.0f') + ' million a year (' + format(datum.multilateral_pct, '.0f') + '% of need)'",
+          "as": "multi_label"
+        },
+        {
+          "calculate": "'$' + format(datum.all_finance_usd / 1e6, ',.0f') + ' million a year (' + format(datum.all_finance_pct, '.0f') + '% of need)'",
+          "as": "all_label"
+        },
+        {
+          "calculate": "isValid(datum.imf_need_usd) && datum.imf_need_usd > 0 ? 'Need is about $' + format(datum.imf_need_usd / 1e6, ',.0f') + ' million a year, so about ' + format(datum.imf_pct, '.0f') + '% is met' : 'Not a small island'",
+          "as": "imf_label"
+        },
+        {
+          "calculate": "gap_view === 'share' ? 100 : datum.need_usd / 1e6",
+          "as": "need_x"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "color": "#e4e4e4",
+        "height": {
+          "band": 0.72
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "name",
+          "type": "nominal",
+          "sort": {
+            "field": "vulnerability",
+            "op": "max",
+            "order": "descending"
+          },
+          "title": null,
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "labelFontSize": 13,
+            "labelPadding": 8
+          }
+        },
+        "x": {
+          "field": "need_x",
+          "type": "quantitative",
+          "stack": null,
+          "title": null,
+          "scale": {
+            "domainMin": 0,
+            "domainMax": {
+              "expr": "gap_view === 'share' ? 100 : 1600"
+            },
+            "clamp": true,
+            "nice": false
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "tickCount": 5,
+            "labelExpr": "gap_view === 'share' ? datum.value + '%' : '$' + format(datum.value, ',') + 'm'"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Country"
+          },
+          {
+            "field": "need_label",
+            "title": "Estimated need"
+          },
+          {
+            "field": "multi_label",
+            "title": "Multilateral finance"
+          },
+          {
+            "field": "all_label",
+            "title": "Including donor countries and private donors"
+          },
+          {
+            "field": "imf_label",
+            "title": "Against the IMF's estimate for small islands"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Multilateral finance received, stacked by source. In the share view, a country over 100% is scaled to fill the bar, so all its sources still show",
+      "transform": [
+        {
+          "filter": "datum.finance_usd > 0"
+        },
+        {
+          "calculate": "gap_view === 'share' ? datum.pct_of_need * min(1, 100 / datum.multilateral_pct) : datum.finance_usd / 1e6",
+          "as": "v"
+        },
+        {
+          "calculate": "indexof(['World Bank', 'EU institutions', 'Regional development banks', 'Climate funds', 'IMF', 'UN and others'], datum.source)",
+          "as": "source_order"
+        },
+        {
+          "stack": "v",
+          "groupby": [
+            "name"
+          ],
+          "sort": [
+            {
+              "field": "source_order"
+            }
+          ],
+          "as": [
+            "v0",
+            "v1"
+          ]
+        },
+        {
+          "calculate": "'$' + format(datum.finance_usd / 1e6, ',.1f') + ' million a year'",
+          "as": "amount_label"
+        },
+        {
+          "calculate": "format(datum.pct_of_need, '.1f') + '% of estimated need'",
+          "as": "pct_label"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.72
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "name",
+          "type": "nominal",
+          "sort": {
+            "field": "vulnerability",
+            "op": "max",
+            "order": "descending"
+          },
+          "title": null,
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "labelFontSize": 13,
+            "labelPadding": 8
+          }
+        },
+        "x": {
+          "field": "v0",
+          "type": "quantitative",
+          "stack": null,
+          "title": null,
+          "scale": {
+            "domainMin": 0,
+            "domainMax": {
+              "expr": "gap_view === 'share' ? 100 : 1600"
+            },
+            "clamp": true,
+            "nice": false
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "tickCount": 5,
+            "labelExpr": "gap_view === 'share' ? datum.value + '%' : '$' + format(datum.value, ',') + 'm'"
+          }
+        },
+        "x2": {
+          "field": "v1"
+        },
+        "color": {
+          "field": "source",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "World Bank",
+              "EU institutions",
+              "Regional development banks",
+              "Climate funds",
+              "IMF",
+              "UN and others"
+            ],
+            "range": [
+              "#0072B2",
+              "#E69F00",
+              "#009E73",
+              "#CC79A7",
+              "#56B4E9",
+              "#999999"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columns": 6,
+            "symbolType": "square"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Country"
+          },
+          {
+            "field": "source",
+            "title": "Source"
+          },
+          {
+            "field": "amount_label",
+            "title": "Adaptation finance"
+          },
+          {
+            "field": "pct_label",
+            "title": "Share"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Share of need met, at the end of each bar",
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "count",
+              "as": "rows"
+            }
+          ],
+          "groupby": [
+            "iso3",
+            "name",
+            "vulnerability",
+            "income_group",
+            "need_usd",
+            "need_per_person",
+            "multilateral_usd",
+            "multilateral_pct",
+            "all_finance_usd",
+            "all_finance_pct",
+            "imf_need_usd",
+            "imf_pct"
+          ]
+        },
+        {
+          "calculate": "gap_view === 'share' ? 100 : max(datum.need_usd, datum.multilateral_usd) / 1e6",
+          "as": "need_x"
+        },
+        {
+          "calculate": "(datum.multilateral_pct > 100 ? 'over 100%' : format(datum.multilateral_pct, '.0f') + '%') + (isValid(datum.imf_need_usd) && datum.imf_need_usd > 0 ? '*' : '')",
+          "as": "end_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#222"
+      },
+      "encoding": {
+        "y": {
+          "field": "name",
+          "type": "nominal",
+          "sort": {
+            "field": "vulnerability",
+            "op": "max",
+            "order": "descending"
+          },
+          "title": null,
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "labelFontSize": 13,
+            "labelPadding": 8
+          }
+        },
+        "x": {
+          "field": "need_x",
+          "type": "quantitative",
+          "stack": null,
+          "title": null,
+          "scale": {
+            "domainMin": 0,
+            "domainMax": {
+              "expr": "gap_view === 'share' ? 100 : 1600"
+            },
+            "clamp": true,
+            "nice": false
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "tickCount": 5,
+            "labelExpr": "gap_view === 'share' ? datum.value + '%' : '$' + format(datum.value, ',') + 'm'"
+          }
+        },
+        "text": {
+          "field": "end_label"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "EB Garamond, Garamond, Georgia, serif",
+    "legend": {
+      "labelLimit": 220,
+      "labelFontSize": 12
+    }
+  }
+}

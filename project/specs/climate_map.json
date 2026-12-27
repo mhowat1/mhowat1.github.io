@@ -1,0 +1,557 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "World map with three views. Projected warming is greatest at high northern latitudes, in Canada, Russia and Scandinavia. Projected extra warm-spell days are greatest near the equator. Climate vulnerability (ND-GAIN) is highest in sub-Saharan Africa, South Asia and small island states. Use the buttons to change the view; the emissions scenario and period dropdowns apply to the temperature view only. India is outlined in black.",
+  "title": {
+    "text": "The far north warms most, but the tropics face more of the harm",
+    "subtitle": {
+      "expr": "view === 'warming' ? ['Projected change in annual mean temperature (°C) vs 1995–2014, median of CMIP6 models.', 'Land warms faster than the ocean, so most countries warm more than the global average.'] : view === 'warm_spells' ? ['Projected extra warm-spell days per year, 2040–2070 vs 1960–1990, mid-range emissions (RCP4.5).', 'A warm spell is six or more days in a row that are unusually hot for that place and time of year.'] : ['ND-GAIN vulnerability, 0–1 (higher = more vulnerable). Combines exposure to climate change,', 'sensitivity to it, and capacity to adapt. Hover a country to see the three parts.']"
+    },
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "height": 400,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "projection": {
+    "type": "equalEarth",
+    "scale": {
+      "expr": "width / 5.3"
+    },
+    "translate": {
+      "expr": "[width / 2, height / 2 + 30]"
+    }
+  },
+  "params": [
+    {
+      "name": "view",
+      "value": "warming",
+      "bind": {
+        "input": "radio",
+        "name": "Show: ",
+        "options": [
+          "warming",
+          "vulnerability",
+          "warm_spells"
+        ],
+        "labels": [
+          "Temperature increase",
+          "Vulnerability (ND-GAIN)",
+          "Extra warm-spell days"
+        ]
+      }
+    },
+    {
+      "name": "scenario",
+      "value": "ssp245",
+      "bind": {
+        "input": "select",
+        "name": "Emissions scenario: ",
+        "options": [
+          "ssp126",
+          "ssp245",
+          "ssp370",
+          "ssp585"
+        ],
+        "labels": [
+          "Low (SSP1-2.6)",
+          "Middle of the road (SSP2-4.5)",
+          "High (SSP3-7.0)",
+          "Very high (SSP5-8.5)"
+        ]
+      }
+    },
+    {
+      "name": "period",
+      "value": "2040-2059",
+      "bind": {
+        "input": "select",
+        "name": "Period: ",
+        "options": [
+          "2040-2059",
+          "2080-2099"
+        ],
+        "labels": [
+          "2040–2059",
+          "2080–2099"
+        ]
+      }
+    }
+  ],
+  "layer": [
+    {
+      "description": "Base layer: every country in grey, so countries without data still show",
+      "data": {
+        "url": "data/raw/countries-50m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.id !== '010'"
+        },
+        {
+          "calculate": "'No data'",
+          "as": "no_data"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e0e0e0",
+        "stroke": "white",
+        "strokeWidth": 0.3,
+        "clip": true
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "title": "Country"
+          },
+          {
+            "field": "no_data",
+            "title": "This measure"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Warming layer: map shapes joined to the CCKP data for the selected scenario and period",
+      "data": {
+        "url": "data/raw/countries-50m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "filter": "view === 'warming' && datum.id !== '010'"
+        },
+        {
+          "calculate": "datum.id + '|' + scenario + '|' + period",
+          "as": "join_key"
+        },
+        {
+          "lookup": "join_key",
+          "from": {
+            "data": {
+              "url": "data/clean/map_warming.csv",
+              "format": {
+                "type": "csv",
+                "parse": {
+                  "iso_num": "string"
+                }
+              }
+            },
+            "key": "join_key",
+            "fields": [
+              "iso3",
+              "name",
+              "anomaly_p10",
+              "anomaly_median",
+              "anomaly_p90"
+            ]
+          }
+        },
+        {
+          "calculate": "'+' + format(datum.anomaly_median, '.1f') + '°C'",
+          "as": "warming_label"
+        },
+        {
+          "calculate": "format(datum.anomaly_p10, '.1f') + ' to ' + format(datum.anomaly_p90, '.1f') + '°C'",
+          "as": "range_label"
+        },
+        {
+          "calculate": "datum.anomaly_median",
+          "as": "value"
+        },
+        {
+          "filter": "isValid(datum.value)"
+        }
+      ],
+      "params": [
+        {
+          "name": "hover_warming",
+          "select": {
+            "type": "point",
+            "on": "pointerover",
+            "clear": "pointerout",
+            "fields": [
+              "iso3"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "clip": true
+      },
+      "encoding": {
+        "color": {
+          "field": "value",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "scheme": {
+              "expr": "view === 'warming' ? 'orangered' : view === 'warm_spells' ? 'yelloworangebrown' : 'purples'"
+            },
+            "domainMin": {
+              "expr": "view === 'warming' ? 0 : view === 'warm_spells' ? 0 : 0.2"
+            },
+            "domainMax": {
+              "expr": "view === 'warming' ? 10 : view === 'warm_spells' ? 200 : 0.7"
+            },
+            "zero": false,
+            "nice": false,
+            "clamp": true
+          },
+          "legend": {
+            "orient": "bottom-left",
+            "direction": "horizontal",
+            "gradientLength": 180,
+            "title": null,
+            "values": {
+              "expr": "view === 'warming' ? [0, 2, 4, 6, 8, 10] : view === 'warm_spells' ? [0, 50, 100, 150, 200] : [0.2, 0.3, 0.4, 0.5, 0.6, 0.7]"
+            },
+            "labelExpr": "view === 'warming' ? datum.value + '°C' : view === 'warm_spells' ? datum.value + (datum.value >= 200 ? '+' : '') : format(datum.value, '.1f')"
+          }
+        },
+        "strokeWidth": {
+          "condition": {
+            "param": "hover_warming",
+            "empty": false,
+            "value": 1.5
+          },
+          "value": 0.3
+        },
+        "stroke": {
+          "condition": {
+            "param": "hover_warming",
+            "empty": false,
+            "value": "#222"
+          },
+          "value": "white"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Country"
+          },
+          {
+            "field": "warming_label",
+            "title": "Projected warming (median)"
+          },
+          {
+            "field": "range_label",
+            "title": "Range across models (10th–90th percentile)"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Warm-spell layer: ND-GAIN's projected extra warm-spell days joined to country shapes",
+      "data": {
+        "url": "data/raw/countries-50m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "filter": "view === 'warm_spells' && datum.id !== '010'"
+        },
+        {
+          "lookup": "id",
+          "from": {
+            "data": {
+              "url": "data/clean/map_warm_spells.csv",
+              "format": {
+                "type": "csv",
+                "parse": {
+                  "iso_num": "string",
+                  "warm_spell_days": "number"
+                }
+              }
+            },
+            "key": "iso_num",
+            "fields": [
+              "iso3",
+              "name",
+              "warm_spell_days"
+            ]
+          }
+        },
+        {
+          "calculate": "'+' + format(datum.warm_spell_days, '.0f') + ' days per year'",
+          "as": "days_label"
+        },
+        {
+          "calculate": "datum.warm_spell_days",
+          "as": "value"
+        },
+        {
+          "filter": "isValid(datum.value)"
+        }
+      ],
+      "params": [
+        {
+          "name": "hover_warm_spells",
+          "select": {
+            "type": "point",
+            "on": "pointerover",
+            "clear": "pointerout",
+            "fields": [
+              "iso3"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "clip": true
+      },
+      "encoding": {
+        "color": {
+          "field": "value",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "scheme": {
+              "expr": "view === 'warming' ? 'orangered' : view === 'warm_spells' ? 'yelloworangebrown' : 'purples'"
+            },
+            "domainMin": {
+              "expr": "view === 'warming' ? 0 : view === 'warm_spells' ? 0 : 0.2"
+            },
+            "domainMax": {
+              "expr": "view === 'warming' ? 10 : view === 'warm_spells' ? 200 : 0.7"
+            },
+            "zero": false,
+            "nice": false,
+            "clamp": true
+          },
+          "legend": {
+            "orient": "bottom-left",
+            "direction": "horizontal",
+            "gradientLength": 180,
+            "title": null,
+            "values": {
+              "expr": "view === 'warming' ? [0, 2, 4, 6, 8, 10] : view === 'warm_spells' ? [0, 50, 100, 150, 200] : [0.2, 0.3, 0.4, 0.5, 0.6, 0.7]"
+            },
+            "labelExpr": "view === 'warming' ? datum.value + '°C' : view === 'warm_spells' ? datum.value + (datum.value >= 200 ? '+' : '') : format(datum.value, '.1f')"
+          }
+        },
+        "strokeWidth": {
+          "condition": {
+            "param": "hover_warm_spells",
+            "empty": false,
+            "value": 1.5
+          },
+          "value": 0.3
+        },
+        "stroke": {
+          "condition": {
+            "param": "hover_warm_spells",
+            "empty": false,
+            "value": "#222"
+          },
+          "value": "white"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Country"
+          },
+          {
+            "field": "days_label",
+            "title": "Extra warm-spell days"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Vulnerability layer: ND-GAIN scores joined to country shapes",
+      "data": {
+        "url": "data/raw/countries-50m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "filter": "view === 'vulnerability' && datum.id !== '010'"
+        },
+        {
+          "lookup": "id",
+          "from": {
+            "data": {
+              "url": "data/clean/map_vulnerability.csv",
+              "format": {
+                "type": "csv",
+                "parse": {
+                  "iso_num": "string"
+                }
+              }
+            },
+            "key": "iso_num",
+            "fields": [
+              "iso3",
+              "name",
+              "vulnerability",
+              "exposure",
+              "sensitivity",
+              "capacity"
+            ]
+          }
+        },
+        {
+          "calculate": "isValid(datum.exposure) ? format(datum.exposure, '.2f') : '—'",
+          "as": "exposure_label"
+        },
+        {
+          "calculate": "isValid(datum.sensitivity) ? format(datum.sensitivity, '.2f') : '—'",
+          "as": "sensitivity_label"
+        },
+        {
+          "calculate": "isValid(datum.capacity) ? format(datum.capacity, '.2f') : '—'",
+          "as": "capacity_label"
+        },
+        {
+          "calculate": "datum.vulnerability",
+          "as": "value"
+        },
+        {
+          "filter": "isValid(datum.value)"
+        }
+      ],
+      "params": [
+        {
+          "name": "hover_vulnerability",
+          "select": {
+            "type": "point",
+            "on": "pointerover",
+            "clear": "pointerout",
+            "fields": [
+              "iso3"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "clip": true
+      },
+      "encoding": {
+        "color": {
+          "field": "value",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "scheme": {
+              "expr": "view === 'warming' ? 'orangered' : view === 'warm_spells' ? 'yelloworangebrown' : 'purples'"
+            },
+            "domainMin": {
+              "expr": "view === 'warming' ? 0 : view === 'warm_spells' ? 0 : 0.2"
+            },
+            "domainMax": {
+              "expr": "view === 'warming' ? 10 : view === 'warm_spells' ? 200 : 0.7"
+            },
+            "zero": false,
+            "nice": false,
+            "clamp": true
+          },
+          "legend": {
+            "orient": "bottom-left",
+            "direction": "horizontal",
+            "gradientLength": 180,
+            "title": null,
+            "values": {
+              "expr": "view === 'warming' ? [0, 2, 4, 6, 8, 10] : view === 'warm_spells' ? [0, 50, 100, 150, 200] : [0.2, 0.3, 0.4, 0.5, 0.6, 0.7]"
+            },
+            "labelExpr": "view === 'warming' ? datum.value + '°C' : view === 'warm_spells' ? datum.value + (datum.value >= 200 ? '+' : '') : format(datum.value, '.1f')"
+          }
+        },
+        "strokeWidth": {
+          "condition": {
+            "param": "hover_vulnerability",
+            "empty": false,
+            "value": 1.5
+          },
+          "value": 0.3
+        },
+        "stroke": {
+          "condition": {
+            "param": "hover_vulnerability",
+            "empty": false,
+            "value": "#222"
+          },
+          "value": "white"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Country"
+          },
+          {
+            "field": "vulnerability",
+            "title": "Vulnerability (0–1)",
+            "format": ".2f"
+          },
+          {
+            "field": "exposure_label",
+            "title": "Exposure (projected climate stress on food, water, health and more)"
+          },
+          {
+            "field": "sensitivity_label",
+            "title": "Sensitivity (dependence on climate-hit sectors)"
+          },
+          {
+            "field": "capacity_label",
+            "title": "Capacity score (higher = less able to adapt)"
+          }
+        ]
+      }
+    },
+    {
+      "description": "India outline. The null fill lets the pointer reach the country underneath",
+      "data": {
+        "url": "data/raw/countries-50m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.id === '356'"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "black",
+        "strokeWidth": 1.5,
+        "tooltip": null,
+        "clip": true,
+        "fill": null
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "EB Garamond, Garamond, Georgia, serif"
+  }
+}

@@ -114,6 +114,9 @@ def main():
 
     finance = load_finance(skip)
     finance = finance[finance["finance_usd_avg"] > 0]
+    if finance.empty:
+        sys.exit("No donor countries found in the CRDF files, so nothing was saved. "
+                 "Check which column was used for the provider name (printed above).")
 
     owid = load_owid(skip)
     year = int(owid.dropna(subset=["cumulative_co2"]).groupby("year").size().loc[lambda s: s >= 150].index.max())
