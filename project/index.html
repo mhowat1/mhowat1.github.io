@@ -18,6 +18,8 @@
   <style>
     .project-title { font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.3rem, 8vw, 3.8rem); line-height: 1.1; margin-bottom: 14px; }
     .project-subtitle { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 1.5rem; line-height: 1.35; margin-bottom: 32px; }
+    .project-heading { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 1.5rem; margin: 0 0 12px; padding: 0; border: 0; }
+    .chart-intro.project-aims { margin-bottom: 40px; }
     .chart-section figure, .chart-section figure select, #vg-tooltip-element { font-family: "EB Garamond", Garamond, Georgia, serif; }
     /* No black frames around the charts on this page */
     .chart-section figure { margin: 0 0 56px; border: 0; padding: 0; }
@@ -65,8 +67,11 @@
 
 <main class="wrap">
 
-  <h1 class="project-title">Who pays to keep cool?</h1>
-  <p class="project-subtitle">Breaking down climate adaptation funding from global to local, with a case study in Delhi</p>
+  <h1 class="project-title">The Cost of Keeping Cool</h1>
+  <p class="project-subtitle">Investigating climate adaptation funding: who needs it, who gives it, and what are its aims?</p>
+
+  <h2 class="project-heading">Project Aims</h2>
+  <p class="chart-intro project-aims">This project investigates who requires adaptation funding (who is most vulnerable to the effects of climate change), who provides this funding, and what this funding is used for in practice, using India as a case study.</p>
 
   <section class="chart-section">
 
@@ -74,10 +79,10 @@
     <figure>
       <div id="climate_map" class="chart"></div>
       <figcaption>
-        Sources: temperature, <a href="https://climateknowledgeportal.worldbank.org/">World Bank Climate Change Knowledge Portal</a> (CMIP6 ensemble);
-        warm spells and vulnerability, <a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a> (University of Notre Dame), 2026 release.
-        Warm-spell projections use older (CMIP5) models and an earlier baseline than the temperature projections.
-        Boundaries: Natural Earth; they imply no position on disputed territory.
+        Data: temperature from <a href="https://climateknowledgeportal.worldbank.org/">World Bank Climate Change Knowledge Portal</a>; warm spells and vulnerability from the
+        <a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a> (University of Notre Dame).
+        Warm-spell projections use older (CMIP5) models and an earlier baseline than the temperature projections.<br>
+        Country boundaries: <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/">Natural Earth 1:50m</a> via world-atlas v2.
       </figcaption>
     </figure>
     <p class="chart-intro">
@@ -104,8 +109,8 @@
       <figcaption>
         Sources: <a href="https://webfs.oecd.org/climate/ProviderPerspective/">OECD Climate-related Development Finance</a>
         (provider perspective), <a href="https://github.com/owid/co2-data">Our World in Data</a>.
-        Bilateral finance only: money from development banks and climate funds is reported under the institution, not the countries that fund it.
-        Large emitters that don't report to the OECD as donors, including China, India and Russia, are not shown.
+        The biggest limitation of this data is that it's bilateral finance only: money from development banks and climate funds is reported under the institution, not the countries that fund it.
+        The data also excludes large emitters that don't report to the OECD (e.g., China, India, Russia).
       </figcaption>
     </figure>
 

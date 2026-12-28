@@ -2,7 +2,7 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "description": "Bar chart of international adaptation finance to India by type of project, yearly average 2022 to 2024. Cities receive the most, about $489 million a year, then roads and transport, $421 million, and water and sanitation, $350 million. Projects mainly about extreme heat receive about $2.8 million, roughly 0.1% of the total. About 89% of the money is loans.",
   "title": {
-    "text": "India's adaptation money goes to cities, roads and water. Almost none targets heat",
+    "text": "India's adaptation money goes to cities, roads and water",
     "subtitle": [
       "International adaptation finance to India by type of project, yearly average 2022–2024. Total: $2.6 billion a year, 89% of it loans.",
       "* Projects whose main aim is dealing with extreme heat: $2.8 million a year. Also counted in the categories above."

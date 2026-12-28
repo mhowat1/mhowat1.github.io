@@ -4,7 +4,7 @@
   "title": {
     "text": "The far north warms most, but the tropics face more of the harm",
     "subtitle": {
-      "expr": "view === 'warming' ? ['Projected change in annual mean temperature (°C) vs 1995–2014, median of CMIP6 models.', 'Land warms faster than the ocean, so most countries warm more than the global average.'] : view === 'warm_spells' ? ['Projected extra warm-spell days per year, 2040–2070 vs 1960–1990, mid-range emissions (RCP4.5).', 'A warm spell is six or more days in a row that are unusually hot for that place and time of year.'] : ['ND-GAIN vulnerability, 0–1 (higher = more vulnerable). Combines exposure to climate change,', 'sensitivity to it, and capacity to adapt. Hover a country to see the three parts.']"
+      "expr": "view === 'warming' ? ['Projected change in annual mean temperature (°C) vs 1995–2014, median of CMIP6 models.', 'Since land warms faster than the ocean, most countries warm more than the reported global average increase.'] : view === 'warm_spells' ? ['Projected extra warm-spell days per year, 2040–2070 vs 1960–1990 under a mid-range emissions scenario (RCP4.5).'] : ['ND-GAIN vulnerability, 0–1 (higher = more vulnerable). Combines exposure to climate change,', 'sensitivity to it, and capacity to adapt. Hover over a country to see the three parts.']"
     },
     "anchor": "start",
     "fontSize": 18,
