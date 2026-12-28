@@ -29,10 +29,11 @@
     .vega-bind { display: inline-block; margin: 8px 16px 0 0; font-size: 14px; }
     /* The emissions chart has four long radio-button labels, so they sit on their own line */
     #emissions_vulnerability .vega-bind { display: block; }
-    /* Its Countries / Regional averages switch sits above the chart, as a two-part button */
-    #emissions_vulnerability .chart-wrapper { display: flex; flex-direction: column; }
+    /* Its Countries / Regional averages switch is a two-part button, placed in the gap left under
+       the chart title (the title "offset" in specs/emissions_vulnerability.json) */
+    #emissions_vulnerability .chart-wrapper { display: flex; flex-direction: column; position: relative; }
     #emissions_vulnerability .vega-bindings { display: contents; }
-    #emissions_vulnerability .vega-bind:has(input[name="show"]) { order: -1; margin: 0 0 16px; }
+    #emissions_vulnerability .vega-bind:has(input[name="show"]) { position: absolute; top: 62px; left: 5px; margin: 0; }
     #emissions_vulnerability .vega-bind:has(input[name="show"]) .vega-bind-name { display: none; }
     #emissions_vulnerability .vega-bind-radio:has(input[name="show"]) { display: inline-flex; border: 2px solid #111; }
     #emissions_vulnerability label:has(input[name="show"]) { position: relative; margin: 0; padding: 8px 20px; font-size: 1.1rem; cursor: pointer; }
@@ -85,6 +86,7 @@
         Country boundaries: <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/">Natural Earth 1:50m</a> via world-atlas v2.
       </figcaption>
     </figure>
+    <!-- TO REWRITE: define vulnerability, the ND-GAIN index and warm spells. Old text, kept for reference:
     <p class="chart-intro">
       Vulnerability is not the same as warming. The IPCC defines it as a predisposition to be harmed: how sensitive
       people are to climate hazards, and how able they are to cope. The ND-GAIN index used here combines exposure to
@@ -92,6 +94,7 @@
       adaptive capacity (such as access to clean water, doctors and electricity). Most of its indicators describe
       development, not climate, which is why vulnerability can be reduced, and why who pays for adaptation matters.
     </p>
+    -->
 
     <!-- 2. Who emits vs who is vulnerable -->
     <figure>
@@ -127,7 +130,9 @@
       </figcaption>
     </figure>
 
+    <!-- TO REWRITE: introduce India. Old text, kept for reference:
     <p class="chart-intro">India shows how this plays out in one country. It ranks 73rd of 190 for overall vulnerability, but 26th for exposure to climate hazards. It is the second-largest recipient of international adaptation finance, yet that comes to about $1.80 per person a year.</p>
+    -->
 
     <!-- 5. India: what the money pays for -->
     <figure>
