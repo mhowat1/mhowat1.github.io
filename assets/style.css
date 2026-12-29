@@ -160,6 +160,8 @@ table.simple .meta { margin-top: 4px; }
   border: 2px solid var(--ink); border-bottom-width: 6px;
 }
 .chart-section figure + figure { margin-top: 24px; }
+/* Pages with <body class="no-chart-frames"> show charts without the black frame */
+.no-chart-frames .chart-section figure { border: 0; padding: 0; }
 .chart-section figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 .chart-section figure .chart-placeholder { margin-top: 0; }
 .chart-section figure.fit { width: fit-content; }
@@ -184,3 +186,15 @@ table.simple .meta { margin-top: 4px; }
 .switch-chart .vega-bind-radio label:has(input:checked) { background: var(--ink); color: var(--paper); }
 .switch-chart .vega-bind-radio label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 .chart-section figure + .meta { margin-top: 12px; }
+
+/* ---------- Landing page fonts (<body class="home"> only) ---------- */
+.home {
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--sans);
+}
+.home h1, .home h2, .home h3 { font-weight: 500; letter-spacing: -0.01em; }
+.home h1 { font-size: 2.6rem; }
+.home h2 { font-size: 1.6rem; }
+.home h3 { font-size: 1.3rem; }
+.home .lede { font-family: var(--serif); }

@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meghan Howat · Data Visualisation</title>
   <meta name="description" content="Portfolio of data visualisation and data analysis projects.">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <!-- Landing page fonts: Source Serif 4 for headings and intro, Inter for small text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="home">
 
 <header class="site-header">
   <div class="wrap">
@@ -16,7 +22,7 @@
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="project/">Project</a></li>
-        <li><a href="class-portfolio.html">Portfolio</a></li>
+        <li><a href="class-portfolio.html">Coding Challenges</a></li>
         <li><a href="research.html">Projects &amp; Publications</a></li>
       </ul>
     </nav>
@@ -29,7 +35,7 @@
   <section class="intro">
     <div>
       <h1>Meghan Howat</h1>
-      <p class="lede">Hi! I'm Meghan, an MPA Candidate in Data Science for Public Policy at the London School of Economics</p>
+      <p class="lede">I am an MPA Candidate in Data Science for Public Policy at the London School of Economics. I work at the Grantham Research Institute, answering questions about levers on food consumption choices and their impact on the UK's net zero plans.</p>
       <p class="links">
         <a href="about.html">About</a>
         <a href="research.html">Projects &amp; publications</a>
@@ -40,8 +46,8 @@
     <img class="portrait" src="images/portrait.jpg" alt="Portrait of Meghan Howat">
   </section>
 
-  <!-- Selected work: the main body of the landing page -->
-  <h2>Selected work</h2>
+  <!-- Projects: the main body of the landing page -->
+  <h2>Projects</h2>
   <div class="cards single">
 
     <!-- Not a link until the page is public: see the notes at the top of deliberation.html -->
@@ -55,6 +61,32 @@
       </div>
     </div>
 
+  </div>
+  <div class="cards">
+
+    <a class="card" href="project/">
+      <img class="thumb" src="images/thumb-project.png" alt="World map of climate vulnerability: scores are highest in sub-Saharan Africa and South Asia, and lowest in Europe, North America and Australia">
+      <div class="body">
+        <div class="tag">Coursework · PP434</div>
+        <h3>The Cost of Keeping Cool</h3>
+        <p>Investigating climate adaptation funding and local heat management plans in Delhi</p>
+        <span class="go">View project →</span>
+      </div>
+    </a>
+
+    <a class="card" href="class-portfolio.html">
+      <img class="thumb" src="images/thumb-portfolio.png" alt="Stacked bar chart: data centres' share of Ireland's metered electricity rose from 5% in 2015 to 23% in 2025">
+      <div class="body">
+        <div class="tag">Coursework · PP434</div>
+        <h3>Coding Challenges</h3>
+        <p>Weekly exercises from the Automated Data Visualisation class: Vega-Lite charts, code and short write-ups.</p>
+        <span class="go">View challenges →</span>
+      </div>
+    </a>
+
+  </div>
+  <div class="cards single">
+
     <a class="card" href="https://plateprintkitchen.lovable.app">
       <img class="thumb" src="images/thumb-plateprint.jpg" alt="Plate Print Kitchen home page, with the heading What shall we cook today?">
       <div class="body">
@@ -65,26 +97,13 @@
       </div>
     </a>
 
-  </div>
-  <div class="cards">
-
-    <a class="card" href="project/">
+    <a class="card" href="https://github.com/wmca-422/wmca_project">
       <div class="thumb">Image</div>
       <div class="body">
-        <div class="tag">Coursework · PP434</div>
-        <h3>Who pays to keep cool? Breaking down climate adaptation funding from global to local</h3>
-        <p>Data visualisation project for PP434 - an Automated Data Visualisation course.</p>
-        <span class="go">View project →</span>
-      </div>
-    </a>
-
-    <a class="card" href="class-portfolio.html">
-      <img class="thumb" src="images/thumb-portfolio.png" alt="Stacked bar chart: data centres' share of Ireland's metered electricity rose from 5% in 2015 to 23% in 2025">
-      <div class="body">
-        <div class="tag">Coursework · PP434</div>
-        <h3>PP434 Class Portfolio</h3>
-        <p>Weekly exercises from the Automated Data Visualisation class: Vega-Lite charts, code and short write-ups.</p>
-        <span class="go">View portfolio →</span>
+        <div class="tag">Group project</div>
+        <h3>UK Industrial Strategy analysis</h3>
+        <p>A group project modelling local conditions behind sector presence in the West Midlands Combined Authority</p>
+        <span class="go">GitHub →</span>
       </div>
     </a>
 
