@@ -35,7 +35,7 @@ import requests
 BASE = "https://datacatalogapi.worldbank.org/ddhxext/v3/cckp"
 
 SCENARIOS = ["ssp126", "ssp245", "ssp370", "ssp585"]
-PERIODS = ["2040-2059", "2080-2099"]
+PERIODS = ["2040-2059", "2060-2079", "2080-2099"]
 PERCENTILES = ["p10", "median", "p90"]  # spread across the climate-model ensemble
 
 # Paths relative to the project folder (this script lives in scripts/)

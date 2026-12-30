@@ -29,7 +29,7 @@ scripts/        one script per step
 |---|---|
 | Source | World Bank Climate Change Knowledge Portal (CCKP), CMIP6 0.25° collection ([DOI](https://doi.org/10.57966/b54h-7s87), CC BY 4.0) |
 | Access | CCKP API, no key needed. URL pattern documented at the top of `scripts/fetch_cckp.py`; codebook in the [CCKP metadata document](https://climateknowledgeportal.worldbank.org/media/document/metatag.pdf) |
-| Variable | Change in annual mean temperature (`tas` anomaly, °C) vs 1995–2014, for SSP1-2.6, SSP2-4.5, SSP3-7.0 and SSP5-8.5, in 2040–2059 and 2080–2099. 10th, 50th and 90th percentiles of the model ensemble |
+| Variable | Change in annual mean temperature (`tas` anomaly, °C) vs 1995–2014, for SSP1-2.6, SSP2-4.5, SSP3-7.0 and SSP5-8.5, in 2040–2059, 2060–2079 and 2080–2099. 10th, 50th and 90th percentiles of the model ensemble |
 | Map | [world-atlas v2](https://github.com/topojson/world-atlas) 1:50m TopoJSON (Natural Earth boundaries, ISC licence) |
 | Scripts | `fetch_cckp.py` downloads the projections; `prep_chart1.py` adds ISO numeric codes so the data joins the map |
 | Output | `data/clean/chart1_warming.csv`, drawn by `specs/chart1.json` |
