@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deliberating Food Consumption Choices · Meghan Howat</title>
-  <meta name="description" content="Data visualisations, briefing videos and an automated messaging pipeline for a randomised controlled trial on citizen deliberation and food choice.">
+  <meta name="description" content="Data visualisations, briefing videos, an automated messaging pipeline and a recipe website for a randomised controlled trial on citizen deliberation and food choice.">
   <link rel="icon" type="image/png" href="../images/icon.png">
   <link rel="apple-touch-icon" href="../images/icon.png">
   <link rel="stylesheet" href="../assets/style.css">
@@ -14,6 +14,8 @@
     .chart-section figure { margin: 16px 0 44px; }
     .chart-section figure.tall img { width: 100%; max-width: 520px; }
     .chart-section figure.wide img { width: 100%; }
+    #recipes ~ .chart-section figure { margin-bottom: 0; }
+    #recipes ~ .chart-section img { border: 1px solid var(--rule); box-sizing: border-box; }
     .steps { margin: 0 0 18px; padding-left: 1.3em; }
     .steps li { margin-bottom: 8px; }
   </style>
@@ -41,8 +43,8 @@
   <p class="lede">A randomised controlled trial on citizen deliberation and food choice.</p>
   <p class="meta">Grantham Research Institute on Climate Change and the Environment, LSE · 2026</p>
 
-  <p>This study tests whether discussing the food system with other people changes the food choices we make. I worked on three parts of it: the briefing material and its charts, the scripts for the briefing videos, and the pipeline that sends participants their surveys.</p>
-  <p class="links"><a href="#visualisations">Visualisations</a><a href="#videos">Videos</a><a href="#pipeline">Messaging pipeline</a></p>
+  <p>This study tests whether discussing the food system with other people changes the food choices we make. I worked on four parts of it: the briefing material and its charts, the scripts for the briefing videos, the pipeline that sends participants their surveys, and a recipe website.</p>
+  <p class="links"><a href="#visualisations">Visualisations</a><a href="#videos">Videos</a><a href="#pipeline">Messaging pipeline</a><a href="#recipes">Recipe website</a></p>
 
   <h2 id="visualisations">Briefing visualisations</h2>
   <p>The briefing summarises existing evidence on food and climate, nature, animal welfare, health, cost and culture. It is written for a general audience, so I designed each chart to make one point that readers could take in quickly. All six were made in Python with pandas and Matplotlib.</p>
@@ -105,6 +107,16 @@
     <li><strong>Record every message.</strong> The log stops the same message being sent twice, even if the pipeline restarts or catches up after a break.</li>
   </ol>
   <p class="links"><a href="https://github.com/mhowat1/otree-communication-pipeline">Read more on GitHub</a></p>
+
+  <h2 id="recipes">Plate Print Kitchen</h2>
+  <p>Plate Print Kitchen is a recipe development website, used in the study as a treatment cross-randomised with deliberation. It suggests globally inspired recipes based on how much time someone has, any ingredients they ask for and their choice of protein.</p>
+  <p>Both the protein options and the final recipes come with evidence-based information on the meal's impact on climate, nature, animal welfare, health and cost.</p>
+  <section class="chart-section">
+    <figure class="wide">
+      <a href="https://plateprintkitchen.lovable.app"><img src="../images/thumb-plateprint.jpg" alt="Plate Print Kitchen home page, with the heading What shall we cook today?"></a>
+    </figure>
+  </section>
+  <p class="links"><a href="https://plateprintkitchen.lovable.app">Visit Plate Print Kitchen</a></p>
 
 </main>
 
