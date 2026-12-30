@@ -84,65 +84,12 @@
   <h2 class="project-heading">Project Aims</h2>
   <p class="chart-intro">This project investigates who is most vulnerable to the effects of climate change, who provides adaptation funding, and what this funding is used for in practice, using Delhi's Heat Plans as a case study.</p>
 
-  <h2 class="project-heading">Data Used</h2>
-  <table class="simple data-table">
-  <thead>
-    <tr><th>Data</th><th>Source</th><th>Description</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Projected warming</td>
-      <td><a href="https://climateknowledgeportal.worldbank.org/">World Bank Climate Change Knowledge Portal</a></td>
-      <td>Projects temperature increases based on emissions scenarios from the Shared Socioeconomic Pathways (SSPs) for standard 20-year climatological periods. This project uses 2040-2059, 2060-2079, and 2080-2099.</td>
-    </tr>
-    <tr>
-      <td>Vulnerability and warm spells</td>
-      <td><a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a>, 2026 release</td>
-      <td>Notre Dame's Global Adaptation INitiative. The index is based on vulnerability indicators on food, water, health, ecosystem services, human habitat, and infrastructure, and readiness indicators on economic, governance, and social factors. ND-GAIN's number of warm spells are also used in the project.</td>
-    </tr>
-    <tr>
-      <td>Emissions</td>
-      <td><a href="https://ourworldindata.org/datasets/emissions/owid-co2">Our World in Data</a></td>
-      <td>Data on CO₂ and other greenhouse gas emissions, including CO2 per person, cumulative CO2, and relative contribution to warming. This file is updated every December and re-running the analysis will use the most recent version. Initial release uses the December 2026 version.</td>
-    </tr>
-    <tr>
-      <td>Adaptation finance</td>
-      <td>OECD Climate-related Development Finance, 2022–2024 (<a href="https://webfs.oecd.org/climate/ProviderPerspective/">provider</a> and <a href="https://webfs.oecd.org/climate/RecipientPerspective/">recipient</a> perspectives)</td>
-      <td>This comes from project-level records of climate-related finance, including projects that also target mitigation, aggregated by the OECD. This project uses commitments as an average over 2022 to 2024 in constant 2024 USD.</td>
-    </tr>
-    <tr>
-      <td>Adaptation need</td>
-      <td><a href="https://www.unep.org/en/publications/report/adaptation-gap-report-2026">UNEP Adaptation Gap Report 2025</a></td>
-      <td>UNEP's assessment of climate adaptation needs based on each country's own national climate and adaptation plans. This project uses its average need per person per year based on the World Bank income groups (low, lower middle, and upper middle).</td>
-    </tr>
-    <tr>
-      <td>Population and income groups</td>
-      <td><a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a></td>
-      <td>Used to normalize different data sources and calculate per capita metrics.</td>
-    </tr>
-    <tr>
-      <td>Delhi temperatures</td>
-      <td><a href="https://open-meteo.com/en/docs/climate-api">Open-Meteo Climate API</a></td>
-      <td>This includes daily temperatures from 7 climate models.</td>
-    </tr>
-    <tr>
-      <td>Delhi's heat response</td>
-      <td><a href="https://cdn.s3waas.gov.in/s35b8add2a5d98b1a652ea7fd72d942dac/uploads/2026/05/17794449973740.pdf">Delhi Heat Action Plan 2026</a></td>
-      <td>The city's current strategies and actions to address extreme heat events.</td>
-    </tr>
-    <tr>
-      <td>Losses from heat</td>
-      <td><a href="https://lancetcountdown.org/wp-content/uploads/2026/10/INDIA-Data-sheet-2026.pdf">Lancet Countdown India data sheet 2026</a>, <a href="https://www.unicef.org/reports/learning-interrupted-global-snapshot-2024">UNICEF</a></td>
-      <td>Information on health impacts and economic losses due to extreme heat events throughout India.</td>
-    </tr>
-  </tbody>
-</table>
-
   <h2 class="project-heading">Methods</h2>
- <p class="chart-intro"></p>
-
-
-  </p>
+ <p class="chart-intro">
+This project uses publicly available data on climate vulnerability, greenhouse gas emissions, and climate-related development finance to explore the relationship between vulnerability and funding. It also examines Delhi's Heat Action Plans to assess how adaptation funding is being used at the local level. 
+Python scripts download, clean, and export the data, using APIs where available (the World Bank Climate Change Knowledge Portal, World Bank API, and Open-Meteo for past weather records in Delhi). Other data is downloaded as CSV, ZIP, or Excel. The Delhi Heat Action Plan was hand-coded. The charts are created in Vega-Lite. 
+See the <a href="#data-sources">Data Sources</a> section.for links and detailed descriptions of all data used in this project.
+ </p>
 
   <section class="chart-section">
 
@@ -203,16 +150,16 @@
       <div id="adaptation_slider" class="chart"></div>
       <figcaption>
         Sources: <a href="https://webfs.oecd.org/climate/RecipientPerspective/">OECD Climate-related Development Finance</a> (recipient perspective),
-        <a href="https://www.unep.org/en/publications/report/adaptation-gap-report-2026">UNEP Adaptation Gap Report 2026</a>, World Bank population and income groups.
+        <a href="https://www.unep.org/en/publications/report/adaptation-gap-report-2025">UNEP Adaptation Gap Report 2025</a>, World Bank population and income groups.
         Includes finance from individual countries as well as development banks and climate funds. Finance is money committed, not necessarily paid out.
-        Need is a benchmark, not a national costing: UNEP's average need per person for each income group ($31, $62 or $158 a year). It is likely too low for small islands.
+        Need is a benchmark, not a national costing: UNEP's average need per person for each income group ($31, $62 or $158 a year), from the 2025 report because the 2026 report no longer gives need per person. It is likely too low for small islands.
         High-income countries are left out.
       </figcaption>
     </figure>
 
     <!-- introduce India   -->
   
-    <h2 class="project-heading">Case Study: India</h2>
+    <h2 class="project-heading">Case Study: Delhi's Heat Response</h2>
 
     <p class="chart-intro"> India is an anomaly among the world's largest greenhouse gas emitters in that it is also highly vulnerable to climate change. 
       
@@ -258,11 +205,60 @@ Climate vulnerability is well measured, though adaptation finance is not yet wel
 
 High emitters should continue to increase their climate finance to match their responsibility for climate change, and at the local level, cities and municipalities receiving finance should ensure their adaptation plans cover pertinent local vulnerabilities (e.g. nighttime heat in Delhi). 
 
-
-
-
     </p>
-
+<h2 class="project-heading" id="data-sources">Data Sources</h2>
+  <table class="simple data-table">
+  <thead>
+    <tr><th>Data</th><th>Source</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Projected warming</td>
+      <td><a href="https://climateknowledgeportal.worldbank.org/">World Bank Climate Change Knowledge Portal</a></td>
+      <td>Projects temperature increases based on emissions scenarios from the Shared Socioeconomic Pathways (SSPs) for standard 20-year climatological periods. This project uses 2040-2059, 2060-2079, and 2080-2099.</td>
+    </tr>
+    <tr>
+      <td>Vulnerability and warm spells</td>
+      <td><a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a>, 2026 release</td>
+      <td>Notre Dame's Global Adaptation INitiative. The index is based on vulnerability indicators on food, water, health, ecosystem services, human habitat, and infrastructure, and readiness indicators on economic, governance, and social factors. ND-GAIN's number of warm spells are also used in the project.</td>
+    </tr>
+    <tr>
+      <td>Emissions</td>
+      <td><a href="https://ourworldindata.org/datasets/emissions/owid-co2">Our World in Data</a></td>
+      <td>Data on CO₂ and other greenhouse gas emissions, including CO2 per person, cumulative CO2, and relative contribution to warming. This file is updated every December and re-running the analysis will use the most recent version. Initial release uses the December 2026 version.</td>
+    </tr>
+    <tr>
+      <td>Adaptation finance</td>
+      <td>OECD Climate-related Development Finance, 2022–2024 (<a href="https://webfs.oecd.org/climate/ProviderPerspective/">provider</a> and <a href="https://webfs.oecd.org/climate/RecipientPerspective/">recipient</a> perspectives)</td>
+      <td>This comes from project-level records of climate-related finance, including projects that also target mitigation, aggregated by the OECD. This project uses commitments as an average over 2022 to 2024 in constant 2024 USD.</td>
+    </tr>
+    <tr>
+      <td>Adaptation need</td>
+      <td><a href="https://www.unep.org/en/publications/report/adaptation-gap-report-2025">UNEP Adaptation Gap Report 2025</a></td>
+      <td>UNEP's assessment of climate adaptation needs based on each country's own national climate and adaptation plans. This project uses its average need per person per year based on the World Bank income groups (low, lower middle, and upper middle).</td>
+    </tr>
+    <tr>
+      <td>Population and income groups</td>
+      <td><a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a></td>
+      <td>Used to normalize different data sources and calculate per capita metrics.</td>
+    </tr>
+    <tr>
+      <td>Delhi temperatures</td>
+      <td><a href="https://open-meteo.com/en/docs/climate-api">Open-Meteo Climate API</a></td>
+      <td>This includes daily temperatures from 7 climate models.</td>
+    </tr>
+    <tr>
+      <td>Delhi's heat response</td>
+      <td><a href="https://cdn.s3waas.gov.in/s35b8add2a5d98b1a652ea7fd72d942dac/uploads/2026/05/17794449973740.pdf">Delhi Heat Action Plan 2026</a></td>
+      <td>The city's current strategies and actions to address extreme heat events.</td>
+    </tr>
+    <tr>
+      <td>Losses from heat</td>
+      <td><a href="https://lancetcountdown.org/wp-content/uploads/2026/10/INDIA-Data-sheet-2026.pdf">Lancet Countdown India data sheet 2026</a>, <a href="https://www.unicef.org/reports/learning-interrupted-global-snapshot-2024">UNICEF</a></td>
+      <td>Information on health impacts and economic losses due to extreme heat events throughout India.</td>
+    </tr>
+  </tbody>
+</table>
 
   </section>
 
