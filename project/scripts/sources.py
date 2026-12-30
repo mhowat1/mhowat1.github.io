@@ -154,9 +154,12 @@ def load_wb_population(years, skip=False):
 
 # ---------------------------------------------------------------- Our World in Data
 # Our World in Data CO2 and greenhouse gas emissions, CC BY 4.0
-# https://github.com/owid/co2-data  (codebook: owid-co2-codebook.csv in the same repo)
-OWID_URL = "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv"
-OWID_FILE = RAW / "owid" / "owid-co2-data.csv"
+# https://ourworldindata.org/datasets/emissions/owid-co2  (the page links to a codebook)
+# Replaces the owid/co2-data GitHub repo, archived in November 2026.
+# Updated every December. This link serves the current file, so rerun WITHOUT --skip-download to
+# get the newest data. Last used: the 18 December 2026 release.
+OWID_URL = "https://catalog.ourworldindata.org/emissions/owid_co2/owid_co2.csv"
+OWID_FILE = RAW / "owid" / "owid_co2.csv"
 
 
 def load_owid(skip=False):

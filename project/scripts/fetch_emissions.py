@@ -3,7 +3,7 @@ Who emits vs who is affected: emissions and vulnerability by country (scatter ch
 
 Sources (download and citation details in scripts/sources.py)
   - Our World in Data CO2 and greenhouse gas emissions (Global Carbon Project; Jones et al.
-    for each country's contribution to warming)   https://github.com/owid/co2-data
+    for each country's contribution to warming)   https://ourworldindata.org/datasets/emissions/owid-co2
   - ND-GAIN vulnerability, 2026 release            https://gain.nd.edu/
   - World Bank country names, regions, income groups
 
@@ -38,14 +38,6 @@ OUT_FILE = CLEAN / "emissions_vulnerability.csv"
 MIN_COUNTRIES = 150  # a year counts as "available" once this many countries have data
 
 
-def owid_world_warming(year, skip):
-    """Total human-caused warming in OWID's 'World' row for that year, degrees C."""
-    import pandas as pd
-    from sources import OWID_FILE
-    raw = pd.read_csv(OWID_FILE, usecols=["country", "year", "temperature_change_from_ghg"])
-    return float(raw[(raw["country"] == "World") & (raw["year"] == year)]["temperature_change_from_ghg"].iloc[0])
-
-
 def latest_full_year(df, col):
     counts = df.dropna(subset=[col]).groupby("year").size()
     return int(counts[counts >= MIN_COUNTRIES].index.max())
@@ -75,10 +67,6 @@ def main():
         "temperature_change_from_ch4": "warming_from_ch4_c",
         "share_of_temperature_change_from_ghg": "warming_share_pct",
     }).drop(columns="cumulative_co2")
-    # OWID rounds warming to 0.001 C, which makes 70+ small countries exactly zero. The share
-    # of global warming is stored more precisely, so rebuild the degrees from the share.
-    world = owid_world_warming(year, skip)
-    em["warming_contribution_c"] = em["warming_share_pct"] / 100 * world
     em["warming_from_ch4_c"] = em["warming_from_ch4_c"].where(em["warming_from_ch4_c"] > 0)
     em["emissions_year"] = year
 
