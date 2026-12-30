@@ -4,8 +4,8 @@
   "title": {
     "text": "An extra $31 per person would close the gap in every low-income country",
     "subtitle": [
-      "Each dot is a country. Its position shows how much of its estimated adaptation need is covered by",
-      "international finance (2022–2024 average). Move the slider to add funding and see who crosses the line."
+      "Each dot is a country, sized by population. Its position shows how much of its estimated adaptation need is",
+      "covered by international finance (2022–2024 average). Move the slider to add funding and see who crosses the line."
     ],
     "anchor": "start",
     "fontSize": 18,
@@ -31,7 +31,8 @@
       "type": "csv",
       "parse": {
         "adapt_usd_per_capita": "number",
-        "crdf_recipient": "string"
+        "crdf_recipient": "string",
+        "pop": "number"
       }
     }
   },
@@ -67,6 +68,10 @@
     {
       "calculate": "datum.share >= 1 ? 1 : 0",
       "as": "met"
+    },
+    {
+      "calculate": "datum.met * datum.pop",
+      "as": "pop_met"
     }
   ],
   "layer": [
@@ -82,12 +87,22 @@
             {
               "op": "count",
               "as": "total_n"
+            },
+            {
+              "op": "sum",
+              "field": "pop_met",
+              "as": "pm"
+            },
+            {
+              "op": "sum",
+              "field": "pop",
+              "as": "pt"
             }
           ],
           "groupby": []
         },
         {
-          "calculate": "datum.n + ' of ' + datum.total_n + ' countries have their estimated need met'",
+          "calculate": "datum.n + ' of ' + datum.total_n + ' countries have their need met (' + (datum.pm / datum.pt < 0.01 ? 'less than 1%' : format(datum.pm / datum.pt, '.0%')) + ' of people)'",
           "as": "t"
         }
       ],
@@ -130,7 +145,7 @@
           ]
         },
         {
-          "calculate": "(datum.i * 0.618034) % 1",
+          "calculate": "datum.pop > 1e8 ? 0.3 + 0.4 * ((datum.i * 0.618034) % 1) : (datum.i * 0.618034) % 1",
           "as": "jitter"
         },
         {
@@ -152,12 +167,15 @@
         {
           "calculate": "'$' + datum.need",
           "as": "need_l"
+        },
+        {
+          "calculate": "datum.pop >= 1e9 ? format(datum.pop / 1e9, '.2f') + ' billion' : datum.pop >= 1e6 ? format(datum.pop / 1e6, '.1f') + ' million' : format(datum.pop, ',.0f')",
+          "as": "pop_l"
         }
       ],
       "mark": {
         "type": "circle",
-        "size": 75,
-        "opacity": 0.85,
+        "opacity": 0.75,
         "stroke": "white",
         "strokeWidth": 0.7
       },
@@ -179,7 +197,7 @@
             "ticks": false,
             "domain": false,
             "labelFontSize": 12,
-            "labelPadding": 10,
+            "labelPadding": 30,
             "labelExpr": "datum.value === 'Low income' ? ['Low income', 'needs $31'] : datum.value === 'Lower middle income' ? ['Lower middle', 'needs $62'] : ['Upper middle', 'needs $158']"
           }
         },
@@ -245,6 +263,10 @@
             "title": "Country"
           },
           {
+            "field": "pop_l",
+            "title": "Population"
+          },
+          {
             "field": "now_l",
             "title": "Receives now, per person a year"
           },
@@ -262,7 +284,40 @@
             "format": ".0%",
             "title": "Share of need covered"
           }
-        ]
+        ],
+        "size": {
+          "field": "pop",
+          "type": "quantitative",
+          "scale": {
+            "type": "linear",
+            "domain": [
+              0,
+              1450000000.0
+            ],
+            "range": [
+              28,
+              1800
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "title": null,
+            "values": [
+              10000000.0,
+              100000000.0,
+              1000000000.0
+            ],
+            "labelExpr": "datum.value >= 1e9 ? '1 billion people' : datum.value / 1e6 + ' million'",
+            "labelFontSize": 12,
+            "symbolFillColor": "#a3a3a3",
+            "symbolStrokeColor": "white"
+          }
+        },
+        "order": {
+          "field": "pop",
+          "type": "quantitative",
+          "sort": "descending"
+        }
       }
     },
     {
@@ -335,7 +390,7 @@
             "ticks": false,
             "domain": false,
             "labelFontSize": 12,
-            "labelPadding": 10,
+            "labelPadding": 30,
             "labelExpr": "datum.value === 'Low income' ? ['Low income', 'needs $31'] : datum.value === 'Lower middle income' ? ['Lower middle', 'needs $62'] : ['Upper middle', 'needs $158']"
           }
         },
