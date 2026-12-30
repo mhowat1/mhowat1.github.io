@@ -1,0 +1,363 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Dot plot of 128 developing countries in three income groups. Each dot shows the share of a country's estimated adaptation need covered by international finance. A slider adds funding per person. With no extra money 18 countries meet their need. With $31 more per person all 24 low-income countries do, against 10 of 58 upper-middle-income countries.",
+  "title": {
+    "text": "An extra $31 per person would close the gap in every low-income country",
+    "subtitle": [
+      "Each dot is a country. Its position shows how much of its estimated adaptation need is covered by",
+      "international finance (2022–2024 average). Move the slider to add funding and see who crosses the line."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "height": 360,
+  "padding": {
+    "left": 5,
+    "top": 5,
+    "bottom": 5,
+    "right": 28
+  },
+  "data": {
+    "url": "data/clean/finance_received.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "adapt_usd_per_capita": "number",
+        "crdf_recipient": "string"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "extra",
+      "value": 0,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 160,
+        "step": 1,
+        "name": "Extra funding per person a year (US$): "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.crdf_recipient === 'True' && indexof(['Low income','Lower middle income','Upper middle income'], datum.income_group) >= 0"
+    },
+    {
+      "calculate": "datum.income_group === 'Low income' ? 31 : datum.income_group === 'Lower middle income' ? 62 : 158",
+      "as": "need"
+    },
+    {
+      "calculate": "datum.adapt_usd_per_capita + extra",
+      "as": "total"
+    },
+    {
+      "calculate": "datum.total / datum.need",
+      "as": "share"
+    },
+    {
+      "calculate": "datum.share >= 1 ? 1 : 0",
+      "as": "met"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "met",
+              "as": "n"
+            },
+            {
+              "op": "count",
+              "as": "total_n"
+            }
+          ],
+          "groupby": []
+        },
+        {
+          "calculate": "datum.n + ' of ' + datum.total_n + ' countries have their estimated need met'",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "color": "#111"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": -10
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "i"
+            }
+          ],
+          "groupby": [
+            "income_group"
+          ],
+          "sort": [
+            {
+              "field": "iso3"
+            }
+          ]
+        },
+        {
+          "calculate": "(datum.i * 0.618034) % 1",
+          "as": "jitter"
+        },
+        {
+          "calculate": "min(datum.share, 1.5)",
+          "as": "x"
+        },
+        {
+          "calculate": "datum.met ? 'Need met' : 'Need not met'",
+          "as": "status"
+        },
+        {
+          "calculate": "'$' + format(datum.adapt_usd_per_capita, ',.2f')",
+          "as": "now_l"
+        },
+        {
+          "calculate": "'$' + format(datum.total, ',.2f')",
+          "as": "tot_l"
+        },
+        {
+          "calculate": "'$' + datum.need",
+          "as": "need_l"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "size": 75,
+        "opacity": 0.85,
+        "stroke": "white",
+        "strokeWidth": 0.7
+      },
+      "encoding": {
+        "y": {
+          "field": "income_group",
+          "type": "nominal",
+          "sort": [
+            "Low income",
+            "Lower middle income",
+            "Upper middle income"
+          ],
+          "title": null,
+          "scale": {
+            "paddingInner": 0.18,
+            "paddingOuter": 0.05
+          },
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "labelFontSize": 12,
+            "labelPadding": 10,
+            "labelExpr": "datum.value === 'Low income' ? ['Low income', 'needs $31'] : datum.value === 'Lower middle income' ? ['Lower middle', 'needs $62'] : ['Upper middle', 'needs $158']"
+          }
+        },
+        "yOffset": {
+          "field": "jitter",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -0.05,
+              1.05
+            ]
+          }
+        },
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": "Share of estimated need covered",
+          "scale": {
+            "domain": [
+              0,
+              1.5
+            ],
+            "nice": false
+          },
+          "axis": {
+            "values": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1,
+              1.25,
+              1.5
+            ],
+            "labelExpr": "format(datum.value, '.0%') + (datum.value >= 1.5 ? '+' : '')",
+            "gridOpacity": 0.4,
+            "titleFontWeight": "normal"
+          }
+        },
+        "color": {
+          "field": "status",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Need met",
+              "Need not met"
+            ],
+            "range": [
+              "#2a78d6",
+              "#a3a3a3"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "title": null,
+            "labelFontSize": 12,
+            "symbolOpacity": 1
+          }
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Country"
+          },
+          {
+            "field": "now_l",
+            "title": "Receives now, per person a year"
+          },
+          {
+            "field": "tot_l",
+            "title": "With the extra funding"
+          },
+          {
+            "field": "need_l",
+            "title": "Estimated need, per person a year"
+          },
+          {
+            "field": "share",
+            "type": "quantitative",
+            "format": ".0%",
+            "title": "Share of need covered"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 1
+          }
+        ]
+      },
+      "transform": [],
+      "mark": {
+        "type": "rule",
+        "color": "#111",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "met",
+              "as": "n"
+            },
+            {
+              "op": "count",
+              "as": "total_n"
+            }
+          ],
+          "groupby": [
+            "income_group"
+          ]
+        },
+        {
+          "calculate": "datum.n + ' of ' + datum.total_n",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 12,
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#111"
+      },
+      "encoding": {
+        "y": {
+          "field": "income_group",
+          "type": "nominal",
+          "sort": [
+            "Low income",
+            "Lower middle income",
+            "Upper middle income"
+          ],
+          "title": null,
+          "scale": {
+            "paddingInner": 0.18,
+            "paddingOuter": 0.05
+          },
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "labelFontSize": 12,
+            "labelPadding": 10,
+            "labelExpr": "datum.value === 'Low income' ? ['Low income', 'needs $31'] : datum.value === 'Lower middle income' ? ['Lower middle', 'needs $62'] : ['Upper middle', 'needs $158']"
+          }
+        },
+        "x": {
+          "value": {
+            "expr": "width"
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "EB Garamond, Garamond, Georgia, serif",
+    "legend": {
+      "labelLimit": 220,
+      "labelFontSize": 12
+    }
+  }
+}

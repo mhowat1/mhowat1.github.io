@@ -1,0 +1,243 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Heat map of average scores for five country groups on six nature indicators, coloured by difference from the average of all 152 countries. Well-protected countries stand out on habitat conserved and urban open space, high emitters score far below average on climate-friendly economy, and the high extinction footprint group scores far below average on biodiversity-friendly consumption.",
+  "title": {
+    "text": "No group is strong on everything",
+    "subtitle": [
+      "Average score for each group, 0 to 1 (higher is better). Blue is above the average for all 152 countries,",
+      "orange is below. Stronger colour means a bigger difference."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "height": 330,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "nri_clusters.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "kba_habitat_conserved": "number",
+        "cfe_climate_friendly_economy": "number",
+        "bfc_biodiversity_friendly_consumption": "number",
+        "aous_accessible_open_urban_space": "number",
+        "shl_shared_landscapes": "number",
+        "caw_clean_air_water": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "fold": [
+        "kba_habitat_conserved",
+        "cfe_climate_friendly_economy",
+        "bfc_biodiversity_friendly_consumption",
+        "aous_accessible_open_urban_space",
+        "shl_shared_landscapes",
+        "caw_clean_air_water"
+      ],
+      "as": [
+        "indicator",
+        "score"
+      ]
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "mean",
+          "field": "score",
+          "as": "world"
+        }
+      ],
+      "groupby": [
+        "indicator"
+      ]
+    },
+    {
+      "aggregate": [
+        {
+          "op": "mean",
+          "field": "score",
+          "as": "mean_score"
+        },
+        {
+          "op": "min",
+          "field": "world",
+          "as": "world"
+        },
+        {
+          "op": "count",
+          "as": "n"
+        }
+      ],
+      "groupby": [
+        "cluster",
+        "indicator"
+      ]
+    },
+    {
+      "calculate": "datum.mean_score - datum.world",
+      "as": "diff"
+    },
+    {
+      "calculate": "datum.indicator === 'kba_habitat_conserved' ? 'Habitat conserved' : datum.indicator === 'cfe_climate_friendly_economy' ? 'Climate-friendly economy' : datum.indicator === 'bfc_biodiversity_friendly_consumption' ? 'Biodiversity-friendly consumption' : datum.indicator === 'aous_accessible_open_urban_space' ? 'Urban open space' : datum.indicator === 'shl_shared_landscapes' ? 'Shared landscapes' : datum.indicator === 'caw_clean_air_water' ? 'Clean air and water' : ''",
+      "as": "label"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "indicator",
+      "type": "nominal",
+      "sort": [
+        "kba_habitat_conserved",
+        "cfe_climate_friendly_economy",
+        "bfc_biodiversity_friendly_consumption",
+        "aous_accessible_open_urban_space",
+        "shl_shared_landscapes",
+        "caw_clean_air_water"
+      ],
+      "title": null,
+      "axis": {
+        "orient": "top",
+        "labelAngle": 0,
+        "labelExpr": "datum.value === 'kba_habitat_conserved' ? [' ', 'Habitat', 'conserved'] : datum.value === 'cfe_climate_friendly_economy' ? [' ', 'Climate-friendly', 'economy'] : datum.value === 'bfc_biodiversity_friendly_consumption' ? ['Biodiversity-', 'friendly', 'consumption'] : datum.value === 'aous_accessible_open_urban_space' ? [' ', 'Urban open', 'space'] : datum.value === 'shl_shared_landscapes' ? [' ', 'Shared', 'landscapes'] : datum.value === 'caw_clean_air_water' ? [' ', 'Clean air', 'and water'] : datum.value",
+        "labelFontSize": 11,
+        "labelLimit": 0,
+        "ticks": false,
+        "domain": false,
+        "labelPadding": 36
+      }
+    },
+    "y": {
+      "field": "cluster",
+      "type": "nominal",
+      "sort": [
+        "Well-protected habitats",
+        "High emissions",
+        "High extinction footprint",
+        "Shared landscapes, few urban spaces",
+        "Low footprint, weaker protection"
+      ],
+      "title": null,
+      "axis": {
+        "labelExpr": "datum.value === 'Well-protected habitats' ? ['Well-protected', 'habitats', '(33 countries)'] : datum.value === 'High emissions' ? ['High emissions', '(15 countries)'] : datum.value === 'High extinction footprint' ? ['High extinction', 'footprint', '(22 countries)'] : datum.value === 'Shared landscapes, few urban spaces' ? ['Shared landscapes,', 'few urban spaces', '(47 countries)'] : datum.value === 'Low footprint, weaker protection' ? ['Low footprint,', 'weaker protection', '(35 countries)'] : datum.value",
+        "labelFontSize": 11,
+        "labelLimit": 0,
+        "ticks": false,
+        "domain": false,
+        "labelPadding": 8,
+        "labelOffset": -11
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "white",
+        "strokeWidth": 2,
+        "cornerRadius": 3
+      },
+      "encoding": {
+        "color": {
+          "field": "diff",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -0.45,
+              0,
+              0.45
+            ],
+            "range": [
+              "#c2410c",
+              "#f2f2f2",
+              "#1f63b8"
+            ],
+            "clamp": true,
+            "interpolate": "rgb"
+          },
+          "legend": {
+            "orient": "bottom",
+            "title": "Difference from the average for all countries",
+            "titleFontWeight": "normal",
+            "titleLimit": 0,
+            "gradientLength": 240,
+            "values": [
+              -0.4,
+              -0.2,
+              0,
+              0.2,
+              0.4
+            ],
+            "labelExpr": "datum.value === 0 ? '0' : format(datum.value, '+.1f')"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "cluster",
+            "title": "Group"
+          },
+          {
+            "field": "label",
+            "title": "Indicator"
+          },
+          {
+            "field": "mean_score",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Group average"
+          },
+          {
+            "field": "world",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "All countries"
+          },
+          {
+            "field": "diff",
+            "type": "quantitative",
+            "format": "+.2f",
+            "title": "Difference"
+          },
+          {
+            "field": "n",
+            "title": "Countries in group"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 14,
+        "tooltip": null
+      },
+      "encoding": {
+        "text": {
+          "field": "mean_score",
+          "type": "quantitative",
+          "format": ".2f"
+        },
+        "color": {
+          "condition": {
+            "test": "abs(datum.diff) > 0.35",
+            "value": "white"
+          },
+          "value": "#111"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

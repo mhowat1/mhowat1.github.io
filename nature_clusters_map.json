@@ -1,0 +1,231 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "World map of 152 countries in five groups found by k-means clustering on the six Nature Relationship Index indicators. Most of Europe and Japan have well-protected habitats. The US, Canada, Russia and Gulf states are high emitters. Much of Latin America and Australia have a high extinction footprint. Most of sub-Saharan Africa has shared landscapes but little urban open space. India, China and much of the Middle East have low footprints but weaker protection.",
+  "title": {
+    "text": "Five ways countries relate to nature",
+    "subtitle": [
+      "Countries grouped by k-means clustering on six indicators, scored 0 to 1 (higher is better).",
+      "Click a group in the legend to highlight it. Hover over a country for its scores."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "height": 320,
+  "projection": {
+    "type": "equalEarth",
+    "scale": {
+      "expr": "width / 5.3"
+    },
+    "translate": {
+      "expr": "[width / 2, height / 2 + 24]"
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "project/data/raw/countries-50m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.id !== '010'"
+        },
+        {
+          "calculate": "'Not scored: missing at least one indicator'",
+          "as": "nd"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e0e0e0",
+        "stroke": "white",
+        "strokeWidth": 0.3,
+        "clip": true
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "title": "Country"
+          },
+          {
+            "field": "nd",
+            "title": "Group"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "project/data/raw/countries-50m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "transform": [
+        {
+          "lookup": "id",
+          "from": {
+            "data": {
+              "url": "nri_clusters.csv",
+              "format": {
+                "type": "csv",
+                "parse": {
+                  "iso_num": "string",
+                  "nri": "number",
+                  "shl_shared_landscapes": "number",
+                  "aous_accessible_open_urban_space": "number",
+                  "cfe_climate_friendly_economy": "number",
+                  "bfc_biodiversity_friendly_consumption": "number",
+                  "kba_habitat_conserved": "number",
+                  "caw_clean_air_water": "number"
+                }
+              }
+            },
+            "key": "iso_num",
+            "fields": [
+              "country_or_territory",
+              "cluster",
+              "nri",
+              "shl_shared_landscapes",
+              "aous_accessible_open_urban_space",
+              "cfe_climate_friendly_economy",
+              "bfc_biodiversity_friendly_consumption",
+              "kba_habitat_conserved",
+              "caw_clean_air_water"
+            ]
+          }
+        },
+        {
+          "filter": "isValid(datum.cluster)"
+        }
+      ],
+      "params": [
+        {
+          "name": "pick_group",
+          "select": {
+            "type": "point",
+            "fields": [
+              "cluster"
+            ]
+          },
+          "bind": "legend"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 0.3,
+        "clip": true
+      },
+      "encoding": {
+        "color": {
+          "field": "cluster",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Well-protected habitats",
+              "High emissions",
+              "High extinction footprint",
+              "Shared landscapes, few urban spaces",
+              "Low footprint, weaker protection"
+            ],
+            "range": [
+              "#2a78d6",
+              "#d9480f",
+              "#eda100",
+              "#1baf7a",
+              "#4a3aa7"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "columns": 2,
+            "title": null,
+            "labelLimit": 0,
+            "labelFontSize": 12,
+            "symbolType": "square",
+            "symbolOpacity": 1,
+            "columnPadding": 24
+          }
+        },
+        "opacity": {
+          "condition": {
+            "param": "pick_group",
+            "value": 1
+          },
+          "value": 0.12
+        },
+        "tooltip": [
+          {
+            "field": "country_or_territory",
+            "title": "Country"
+          },
+          {
+            "field": "cluster",
+            "title": "Group"
+          },
+          {
+            "field": "nri",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Overall index"
+          },
+          {
+            "field": "shl_shared_landscapes",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Shared landscapes"
+          },
+          {
+            "field": "aous_accessible_open_urban_space",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Urban open space"
+          },
+          {
+            "field": "cfe_climate_friendly_economy",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Climate-friendly economy"
+          },
+          {
+            "field": "bfc_biodiversity_friendly_consumption",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Biodiversity-friendly consumption"
+          },
+          {
+            "field": "kba_habitat_conserved",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Habitat conserved"
+          },
+          {
+            "field": "caw_clean_air_water",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Clean air and water"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

@@ -185,7 +185,16 @@ table.simple .meta { margin-top: 4px; }
 .switch-chart .vega-bind-radio input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .switch-chart .vega-bind-radio label:has(input:checked) { background: var(--ink); color: var(--paper); }
 .switch-chart .vega-bind-radio label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
-.chart-section figure + .meta { margin-top: 12px; }
+.chart-section figure + p { margin-top: 12px; }
+
+/* Detailed charts keep a readable width on phones; the frame scrolls sideways */
+.wide-chart .chart-wrapper { min-width: 620px; }
+/* Charts with a slider, dropdown or search box: controls sit above the chart, with their labels */
+.control-chart .chart-wrapper { display: flex; flex-direction: column; }
+.control-chart .vega-bindings { order: -1; display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 18px; font-size: 0.95rem; }
+.control-chart .vega-bind { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.control-chart .vega-bind input[type="range"] { width: 240px; max-width: 100%; accent-color: var(--ink); }
+.control-chart .vega-bind select, .control-chart .vega-bind input[type="search"] { font: inherit; padding: 4px 8px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
 
 /* ---------- Landing page fonts (<body class="home"> only) ---------- */
 .home {

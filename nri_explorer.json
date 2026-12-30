@@ -1,0 +1,456 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Scatter plot of 152 countries: Human Development Index against a chosen Nature Relationship Index score. The overall index is almost unrelated to human development (correlation 0.09), but urban open space rises with it (0.69) and climate-friendly economy falls (-0.70).",
+  "title": {
+    "text": "More developed, worse for nature? It depends what you measure",
+    "subtitle": {
+      "expr": "['Up the side: ' + (indicator === 'nri' ? 'Overall index' : indicator === 'shl_shared_landscapes' ? 'Shared landscapes' : indicator === 'aous_accessible_open_urban_space' ? 'Urban open space' : indicator === 'cfe_climate_friendly_economy' ? 'Climate-friendly economy' : indicator === 'bfc_biodiversity_friendly_consumption' ? 'Biodiversity-friendly consumption' : indicator === 'kba_habitat_conserved' ? 'Habitat conserved' : indicator === 'caw_clean_air_water' ? 'Clean air and water' : '') + ' score, 0 to 1. ' + (indicator === 'nri' ? 'All six indicators combined.' : indicator === 'shl_shared_landscapes' ? 'Land and people in lived-in landscapes that keep enough natural habitat.' : indicator === 'aous_accessible_open_urban_space' ? 'City residents living within 400 m of open public space.' : indicator === 'cfe_climate_friendly_economy' ? 'CO₂ emissions per person. Lower emissions score higher.' : indicator === 'bfc_biodiversity_friendly_consumption' ? 'Extinction risk from producing the food and goods a country consumes. Lower risk scores higher.' : indicator === 'kba_habitat_conserved' ? 'Share of key biodiversity areas that are protected.' : indicator === 'caw_clean_air_water' ? 'Air quality and freshwater pollution. Cleaner scores higher.' : ''), 'Along the bottom: Human Development Index. Click a region in the legend to see it alone.']"
+    },
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555",
+    "offset": 12
+  },
+  "width": "container",
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "height": 400,
+  "data": {
+    "url": "nature-relationship-index-v0.98.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "hdi_2025": "number",
+        "nri": "number",
+        "shl_shared_landscapes": "number",
+        "aous_accessible_open_urban_space": "number",
+        "cfe_climate_friendly_economy": "number",
+        "bfc_biodiversity_friendly_consumption": "number",
+        "kba_habitat_conserved": "number",
+        "caw_clean_air_water": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "indicator",
+      "value": "nri",
+      "bind": {
+        "input": "select",
+        "name": "Indicator: ",
+        "options": [
+          "nri",
+          "shl_shared_landscapes",
+          "aous_accessible_open_urban_space",
+          "cfe_climate_friendly_economy",
+          "bfc_biodiversity_friendly_consumption",
+          "kba_habitat_conserved",
+          "caw_clean_air_water"
+        ],
+        "labels": [
+          "Overall index",
+          "Shared landscapes",
+          "Urban open space",
+          "Climate-friendly economy",
+          "Biodiversity-friendly consumption",
+          "Habitat conserved",
+          "Clean air and water"
+        ]
+      }
+    },
+    {
+      "name": "find",
+      "value": "",
+      "bind": {
+        "input": "search",
+        "name": "Find a country: ",
+        "placeholder": "e.g. Brazil"
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "datum[indicator]",
+      "as": "score"
+    },
+    {
+      "calculate": "datum.region === 'Asia' || datum.region === 'Oceania' ? 'Asia and Oceania' : datum.region",
+      "as": "area"
+    },
+    {
+      "calculate": "length(trim(find)) > 1 && indexof(lower(datum.country_or_territory), lower(trim(find))) >= 0",
+      "as": "found"
+    },
+    {
+      "calculate": "replace(datum.country_or_territory, / \\(.*\\)/, '')",
+      "as": "short"
+    }
+  ],
+  "layer": [
+    {
+      "params": [
+        {
+          "name": "pick_region",
+          "select": {
+            "type": "point",
+            "fields": [
+              "area"
+            ]
+          },
+          "bind": "legend"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "size": 70,
+        "stroke": "white",
+        "strokeWidth": 0.7
+      },
+      "encoding": {
+        "x": {
+          "field": "hdi_2025",
+          "type": "quantitative",
+          "title": "Human Development Index (2025)",
+          "scale": {
+            "domain": [
+              0.35,
+              1
+            ],
+            "nice": false
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "titleFontWeight": "normal",
+            "format": ".1f",
+            "tickCount": 7
+          }
+        },
+        "y": {
+          "field": "score",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "titleFontWeight": "normal",
+            "format": ".1f",
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "area",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Africa",
+              "Americas",
+              "Asia and Oceania",
+              "Europe"
+            ],
+            "range": [
+              "#eda100",
+              "#d9480f",
+              "#1baf7a",
+              "#2a78d6"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "title": null,
+            "labelFontSize": 12,
+            "symbolOpacity": 1
+          }
+        },
+        "opacity": {
+          "condition": {
+            "param": "pick_region",
+            "value": 0.85
+          },
+          "value": 0.08
+        },
+        "tooltip": [
+          {
+            "field": "country_or_territory",
+            "title": "Country"
+          },
+          {
+            "field": "score",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Selected score"
+          },
+          {
+            "field": "nri",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Overall index"
+          },
+          {
+            "field": "hdi_2025",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Human Development Index"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "pick_region"
+          }
+        },
+        {
+          "regression": "score",
+          "on": "hdi_2025"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#111",
+        "strokeWidth": 2,
+        "strokeDash": [
+          6,
+          4
+        ],
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "hdi_2025",
+          "type": "quantitative",
+          "title": "Human Development Index (2025)",
+          "scale": {
+            "domain": [
+              0.35,
+              1
+            ],
+            "nice": false
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "titleFontWeight": "normal",
+            "format": ".1f",
+            "tickCount": 7
+          }
+        },
+        "y": {
+          "field": "score",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "titleFontWeight": "normal",
+            "format": ".1f",
+            "tickCount": 5
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.found"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": false,
+        "size": 170,
+        "stroke": "#111",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "hdi_2025",
+          "type": "quantitative",
+          "title": "Human Development Index (2025)",
+          "scale": {
+            "domain": [
+              0.35,
+              1
+            ],
+            "nice": false
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "titleFontWeight": "normal",
+            "format": ".1f",
+            "tickCount": 7
+          }
+        },
+        "y": {
+          "field": "score",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "titleFontWeight": "normal",
+            "format": ".1f",
+            "tickCount": 5
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.found"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": {
+          "expr": "datum.score > 0.9 ? 20 : -16"
+        },
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#111",
+        "stroke": null,
+        "align": {
+          "expr": "datum.hdi_2025 > 0.85 ? 'right' : 'center'"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "hdi_2025",
+          "type": "quantitative",
+          "title": "Human Development Index (2025)",
+          "scale": {
+            "domain": [
+              0.35,
+              1
+            ],
+            "nice": false
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "titleFontWeight": "normal",
+            "format": ".1f",
+            "tickCount": 7
+          }
+        },
+        "y": {
+          "field": "score",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "axis": {
+            "gridOpacity": 0.4,
+            "titleFontWeight": "normal",
+            "format": ".1f",
+            "tickCount": 5
+          }
+        },
+        "text": {
+          "field": "short"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "pick_region"
+          }
+        },
+        {
+          "calculate": "datum.score * datum.hdi_2025",
+          "as": "xy"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "count",
+              "as": "n"
+            },
+            {
+              "op": "mean",
+              "field": "xy",
+              "as": "mxy"
+            },
+            {
+              "op": "mean",
+              "field": "score",
+              "as": "my"
+            },
+            {
+              "op": "mean",
+              "field": "hdi_2025",
+              "as": "mx"
+            },
+            {
+              "op": "stdevp",
+              "field": "score",
+              "as": "sy"
+            },
+            {
+              "op": "stdevp",
+              "field": "hdi_2025",
+              "as": "sx"
+            }
+          ],
+          "groupby": []
+        },
+        {
+          "calculate": "(datum.mxy - datum.mx * datum.my) / (datum.sx * datum.sy)",
+          "as": "r"
+        },
+        {
+          "calculate": "(abs(datum.r) < 0.2 ? 'Little or no link' : (abs(datum.r) < 0.5 ? 'Weak to moderate link' : 'Strong link') + (datum.r > 0 ? ': rises with development' : ': falls with development')) + ' (correlation ' + format(datum.r, '+.2f') + ', ' + datum.n + ' countries)'",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "color": "#111"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": -8
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

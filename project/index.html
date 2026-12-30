@@ -42,7 +42,11 @@
     #emissions_vulnerability input[name="show"] { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
     #emissions_vulnerability label:has(input[name="show"]:checked) { background: #111; color: #fff; }
     #emissions_vulnerability label:has(input[name="show"]:focus-visible) { outline: 2px solid #111; outline-offset: 3px; }
-    #financing_gap .vega-bind, #india_projects .vega-bind, #delhi_heat .vega-bind { display: block; }
+    #adaptation_slider .vega-bind, #india_projects .vega-bind, #delhi_heat .vega-bind { display: block; }
+    /* The funding slider sits above its chart */
+    #adaptation_slider .chart-wrapper { display: flex; flex-direction: column; }
+    #adaptation_slider .vega-bindings { order: -1; margin-bottom: 14px; }
+    #adaptation_slider input[type="range"] { width: 240px; vertical-align: middle; margin: 0 8px; accent-color: #111; }
     /* Lists of actions in the heat plan tooltip go on separate lines */
     #vg-tooltip-element td.value { white-space: pre-line; }
     /* World map: the view buttons get their own line, and the scenario and period dropdowns
@@ -127,16 +131,15 @@
       </figcaption>
     </figure>
 
-    <!-- 4. The financing gap -->
+    <!-- 4. The financing gap: slider adds funding per person -->
     <figure>
-      <div id="financing_gap" class="chart"></div>
+      <div id="adaptation_slider" class="chart"></div>
       <figcaption>
         Sources: <a href="https://webfs.oecd.org/climate/RecipientPerspective/">OECD Climate-related Development Finance</a> (recipient perspective),
-        <a href="https://www.unep.org/en/publications/report/adaptation-gap-report-2025">UNEP Adaptation Gap Report 2025</a>,
-        <a href="https://gain.nd.edu/our-work/country-index/">ND-GAIN Country Index</a>, World Bank population and income groups.
-        Need is a benchmark, not a national costing: UNEP's average need per person for each country's income group ($31, $62 or $158 a year), multiplied by population.
-        Small-island comparison: <a href="https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026083-source-pdf.pdf">IMF Working Paper 26/83</a>, read from a chart, so approximate.
-        Finance is money committed, not necessarily paid out. Across all ten countries it comes to $1.1 billion a year, against an estimated need of $5.8 billion.
+        <a href="https://www.unep.org/en/publications/report/adaptation-gap-report-2025">UNEP Adaptation Gap Report 2025</a>, World Bank population and income groups.
+        Includes finance from individual countries as well as development banks and climate funds. Finance is money committed, not necessarily paid out.
+        Need is a benchmark, not a national costing: UNEP's average need per person for each income group ($31, $62 or $158 a year). It is likely too low for small islands.
+        High-income countries are left out.
       </figcaption>
     </figure>
 
@@ -214,7 +217,7 @@
   ]).catch(() => {});
 
   // Each id matches both a <div> above and a spec file in specs/
-  const charts = ['climate_map', 'emissions_vulnerability', 'finance_provided', 'financing_gap', 'india_projects', 'delhi_heat', 'delhi_heat_plan'];
+  const charts = ['climate_map', 'emissions_vulnerability', 'finance_provided', 'adaptation_slider', 'india_projects', 'delhi_heat', 'delhi_heat_plan'];
   // 'no-cache' makes the browser check for a newer version of every spec and data file, so a chart
   // never mixes a new spec with an old saved copy of its data after an update.
   const opts = { loader: { http: { cache: 'no-cache' } }, actions: { export: true, source: true, compiled: false, editor: false } };

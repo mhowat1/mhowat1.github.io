@@ -171,10 +171,38 @@
   </section>
 
   <h2>Challenge 9: Creating Interactive Charts</h2>
-  <section class="chart-section"></section>
+
+  <section class="chart-section">
+    <h3>Who Would Extra Adaptation Funding Help?</h3>
+    <p>Move the slider to add climate adaptation funding per person and see which countries reach their estimated need. The same amount goes furthest in the poorest countries, where the estimated need per person is lowest. This chart extends my <a href="project/">course project</a>.</p>
+    <figure id="Location15" class="control-chart wide-chart"></figure>
+    <p class="meta">Sources: <a href="https://webfs.oecd.org/climate/RecipientPerspective/">OECD Climate-related Development Finance</a>, <a href="https://www.unep.org/en/publications/report/adaptation-gap-report-2025">UNEP Adaptation Gap Report 2025</a>, World Bank. Finance is money committed, not necessarily paid out. Need is UNEP's average per person for each income group, not a costing for each country. High-income countries are left out.</p>
+  </section>
+
+  <section class="chart-section">
+    <h3>Exploring the UN's New Nature Relationship Index</h3>
+    <p>The overall index has almost no link with human development, but some of its parts do. More developed countries tend to have more accessible urban open space and much higher emissions, and these pull the index in opposite directions. Choose an indicator, click a region, or search for a country.</p>
+    <figure id="Location16" class="control-chart wide-chart"></figure>
+    <p class="meta">Source: UNDP <a href="https://nri.hdr.undp.org/">Nature Relationship Index</a>, inaugural version (2026), 152 countries and territories. The dashed line is a linear trend for the countries selected.</p>
+  </section>
 
   <h2>Challenge 10: Advanced Analysis and Machine Learning</h2>
-  <section class="chart-section"></section>
+
+  <section class="chart-section">
+    <h3>Machine Learning: Grouping Countries by Their Relationship with Nature</h3>
+    <p><strong>Hypothesis:</strong> Countries fall into distinct nature profiles, and countries with similar overall scores can have very different strengths.</p>
+    <figure id="Location17" class="wide-chart"></figure>
+    <p><strong>Findings:</strong> The groups are real but overlap, explaining 43% of score differences. The UK, Colombia, Iceland and Namibia score almost equally, through different strengths.</p>
+    <p>See the k-means clustering code in this <a href="https://colab.research.google.com/github/mhowat1/mhowat1.github.io/blob/main/CC10_Nature_Clusters.ipynb">Google Colab notebook</a>.</p>
+    <p class="meta">Source: UNDP <a href="https://nri.hdr.undp.org/">Nature Relationship Index</a>, inaugural version (2026). Grey countries are missing at least one indicator. Country boundaries: Natural Earth.</p>
+  </section>
+
+  <section class="chart-section">
+    <h3>Advanced Chart: What Makes Each Group Different?</h3>
+    <p>This heat map shows the average profile behind each group on the map. The well-protected group leads on conserved habitat and urban open space, but scores below average on emissions. Each of the other groups has its own weak spot.</p>
+    <figure id="Location18" class="wide-chart"></figure>
+    <p class="meta">Source: UNDP <a href="https://nri.hdr.undp.org/">Nature Relationship Index</a>, inaugural version (2026). The groups were formed from these six indicators, so some contrast is expected. Averages hide variation within each group.</p>
+  </section>
 
 </main>
 
@@ -206,6 +234,10 @@
   vegaEmbed('#Location12', "gva_wales.json");
   vegaEmbed('#Location13', "menu_prices.json");
   vegaEmbed('#Location14', "fish_chips_map.json");
+  vegaEmbed('#Location15', "adaptation_slider.json");
+  vegaEmbed('#Location16', "nri_explorer.json");
+  vegaEmbed('#Location17', "nature_clusters_map.json");
+  vegaEmbed('#Location18', "nature_clusters_heatmap.json");
 
   // Challenge 5: live data from the NPS Visitor Use Statistics API.
   // The API doesn't allow cross-origin fetches (no CORS headers), so the data is
