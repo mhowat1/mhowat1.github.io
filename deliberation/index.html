@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deliberating Food Consumption Choices · Meghan Howat</title>
+  <meta name="description" content="Data visualisations, briefing videos and an automated messaging pipeline for a randomised controlled trial on citizen deliberation and food choice.">
+  <link rel="icon" type="image/png" href="../images/icon.png">
+  <link rel="apple-touch-icon" href="../images/icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .chart-section { margin-bottom: 0; }
+    .chart-section .takeaway { margin: 28px 0 0; }
+    .chart-section figure { margin: 16px 0 44px; }
+    .chart-section figure.tall img { width: 100%; max-width: 520px; }
+    .chart-section figure.wide img { width: 100%; }
+    .steps { margin: 0 0 18px; padding-left: 1.3em; }
+    .steps li { margin-bottom: 8px; }
+  </style>
+</head>
+<body class="no-chart-frames">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="../index.html">Meghan Howat</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../project/">Project</a></li>
+        <li><a href="../class-portfolio.html">Coding Challenges</a></li>
+        <li><a href="../research.html">Projects &amp; Publications</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Deliberating Food Consumption Choices</h1>
+  <p class="lede">A randomised controlled trial on citizen deliberation and food choice.</p>
+  <p class="meta">Grantham Research Institute on Climate Change and the Environment, LSE · 2026</p>
+
+  <p>This study tests whether discussing the food system with other people changes the food choices we make. I worked on three parts of it: the briefing material and its charts, the scripts for the briefing videos, and the pipeline that sends participants their surveys.</p>
+  <p class="links"><a href="#visualisations">Visualisations</a><a href="#videos">Videos</a><a href="#pipeline">Messaging pipeline</a></p>
+
+  <h2 id="visualisations">Briefing visualisations</h2>
+  <p>The briefing summarises existing evidence on food and climate, nature, animal welfare, health, cost and culture. It is written for a general audience, so I designed each chart to make one point that readers could take in quickly. All six were made in Python with pandas and Matplotlib.</p>
+
+  <section class="chart-section">
+    <h3>Climate</h3>
+
+    <p class="takeaway">Food produces about a quarter of global greenhouse gas emissions. Livestock and fish farms are the largest single source within that.</p>
+    <figure class="tall">
+      <img src="images/food-system-emissions.png" alt="Stacked bar chart: food makes up 26% of global emissions. Within food, livestock and fisheries account for 31%, crop production 27%, land use 24% and the supply chain 18%.">
+    </figure>
+
+    <p class="takeaway">For the same amount of protein, beef produces far more emissions than any other food shown.</p>
+    <figure class="tall">
+      <img src="images/emissions-by-food.png" alt="Bar chart of emissions per 100g of protein, in kg CO2-equivalent: beans and lentils 0.8, tofu 2.0, eggs 4.2, chicken 5.7, pork 7.6, cheese 10.8, lamb 19.9 and beef 49.9.">
+      <figcaption>Beef is from beef herds. Beef from dairy herds is lower, at 16.9 kg.</figcaption>
+    </figure>
+
+    <p class="takeaway">Changing diet saves less than giving up a car, but giving up beef alone achieves most of the saving from a vegetarian diet.</p>
+    <figure class="tall">
+      <img src="images/co2-savings.png" alt="Bar chart of annual CO2 savings: selling a car and using public transport 2,400 kg, installing a heat pump 2,000 kg, avoiding one transatlantic flight 1,600 kg, adopting a vegetarian diet 1,230 kg and eliminating beef 900 kg.">
+    </figure>
+  </section>
+
+  <section class="chart-section">
+    <h3>Land</h3>
+
+    <p class="takeaway">Lamb and beef from beef herds need far more land than the other foods shown.</p>
+    <figure class="tall">
+      <img src="images/land-use.png" alt="Bar chart of land use in square metres per kg of food: lamb and mutton 369.8, beef from beef herds 326.2, cheese 87.8, beef from dairy herds 43.2, and all other foods shown below 18.">
+    </figure>
+  </section>
+
+  <section class="chart-section">
+    <h3>Cost</h3>
+
+    <p class="takeaway">Beans and pulses are the cheapest protein sources. Branded meat alternatives cost about as much as poultry.</p>
+    <figure class="wide">
+      <img src="images/protein-prices.png" alt="Bar chart of average UK prices per 100g in 2025, from lamb at £1.70 and beef at £1.24 down to fresh pulses at £0.29 and shelf-stable beans at £0.18. Branded plant-based alternatives cost £1.00 and poultry £1.07.">
+    </figure>
+
+    <p class="takeaway">How an animal is raised can matter more to the price than which animal it is.</p>
+    <figure class="wide">
+      <img src="images/price-ranges.png" alt="Dot plot of UK prices per 100g in 2025 from budget to organic: eggs £0.22 to £0.65, chicken £0.33 to £2.30 and beef £0.68 to £3.20.">
+    </figure>
+  </section>
+
+  <h2 id="videos">Briefing videos</h2>
+  <p>I also wrote the scripts for a set of short videos that introduce the evidence. They will be added here once the experiment is over.</p>
+  <!-- When the experiment is over, replace the placeholder with one of these per video:
+       <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Briefing video: TOPIC" allowfullscreen></iframe></div> -->
+  <div class="video placeholder">Available after the experiment</div>
+
+  <h2 id="pipeline">Messaging pipeline</h2>
+  <p>Participants keep a food diary for 21 days, and each person starts on a different date. I built a Python pipeline that sends every participant the right survey at the right time, without anyone tracking it by hand.</p>
+  <ol class="steps">
+    <li><strong>Check responses.</strong> Every hour, the pipeline collects completed surveys from Qualtrics.</li>
+    <li><strong>Work out who is due.</strong> Each participant has their own study calendar, which starts when they finish their first survey.</li>
+    <li><strong>Send surveys and reminders.</strong> Emails go out through SendGrid with a personal survey link. Anyone who misses a survey gets a reminder.</li>
+    <li><strong>Record every message.</strong> The log stops the same message being sent twice, even if the pipeline restarts or catches up after a break.</li>
+  </ol>
+  <p class="links"><a href="https://github.com/mhowat1/otree-communication-pipeline">Read more on GitHub</a></p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/mhowat1">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/meghan-howat-462604154/">LinkedIn</a></li>
+      <li><a href="mailto:m.l.howat@lse.ac.uk">Email</a></li>
+    </ul>
+    <span class="muted">© 2026 Meghan Howat</span>
+  </div>
+</footer>
+
+</body>
+</html>
