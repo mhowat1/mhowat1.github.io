@@ -4,7 +4,7 @@
   "title": {
     "text": "Who gives their share?",
     "subtitle": [
-      "Each donor's share of bilateral adaptation finance (2022–2024 average) vs its share of donors' CO₂ since 1750.",
+      "Each donor's share of bilateral adaptation finance (2022–2024 average) vs its share of total* CO₂ since 1750.",
       "Above the line: gives more than its share of past emissions. Below: gives less. Both axes on a log scale.",
       "Shares below 0.02% are drawn at the edge of the chart; hover for exact figures."
     ],
@@ -212,12 +212,12 @@
               },
               {
                 "field": "share_of_finance_pct",
-                "title": "Share of donors' finance (%)",
+                "title": "Share of total finance (%)",
                 "format": ".3~r"
               },
               {
                 "field": "share_of_responsibility_pct",
-                "title": "Share of donors' CO₂ since 1750 (%)",
+                "title": "Share of total CO₂ since 1750 (%)",
                 "format": ".3~r"
               },
               {
@@ -309,7 +309,7 @@
         "clamp": true
       },
       "axis": {
-        "title": "Share of donors' CO₂ emitted since 1750 (%)",
+        "title": "Share of total CO₂ emitted since 1750 (%)",
         "labelExpr": "format(datum.value, '~g') + '%'",
         "gridOpacity": 0.4,
         "values": [
@@ -338,7 +338,7 @@
         "clamp": true
       },
       "axis": {
-        "title": "Share of donors' bilateral adaptation finance (%)",
+        "title": "Share of total bilateral adaptation finance (%)",
         "labelExpr": "format(datum.value, '~g') + '%'",
         "gridOpacity": 0.4,
         "values": [
