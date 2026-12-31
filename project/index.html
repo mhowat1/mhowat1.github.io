@@ -18,16 +18,20 @@
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
   <style>
-    .project-title { font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.3rem, 8vw, 3.8rem); line-height: 1.1; margin-bottom: 14px; }
+    /* This page is about an inch (96px) wider on each side than the rest of the site (760px) */
+    :root { --measure: 952px; }
+    .project-title { font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.1rem, 7vw, 3.2rem); line-height: 1.1; margin-bottom: 14px; }
     .project-subtitle { font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: 1.5rem; line-height: 1.35; margin-bottom: 32px; }
     .project-heading { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 1.5rem; margin: 28px 0 12px; padding: 0; border: 0; }
     .chart-intro.project-intro-end { margin-bottom: 40px; }
     .chart-section figure, .chart-section figure select, #vg-tooltip-element { font-family: "EB Garamond", Garamond, Georgia, serif; }
     /* No black frames around the charts on this page */
     .chart-section figure { margin: 0 0 56px; border: 0; padding: 0; }
-    .chart-intro { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 1.15rem; line-height: 1.5; max-width: 720px; margin: 0 0 16px; }
+    .chart-intro { font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 1.15rem; line-height: 1.5; margin: 0 0 16px; }
     /* Below this width the charts collapse, so on phones they scroll sideways */
-    .chart { width: 100%; min-width: 660px; }
+    /* Charts keep their original width, centred under the wider text */
+    .chart { width: 100%; min-width: 660px; max-width: 712px; margin: 0 auto; }
+    .chart.vega-embed { display: block; }
     .vega-bind { display: inline-block; margin: 8px 16px 0 0; font-size: 14px; }
     /* The emissions chart has four long radio-button labels, so they sit on their own line */
     #emissions_vulnerability .vega-bind { display: block; }
@@ -192,12 +196,6 @@ What is the real impact of heat on Delhi's population, and how does the city pla
     <p class="chart-intro"><strong>What could come first.</strong> Cool roofs are the closest thing in the plan to an answer for hot homes. It says they can lower indoor temperatures by 2 to 5°C at relatively low cost. When charities fitted them in Delhi slums, residents reported sleeping better (page 133). But the city's own action for slum roofs is still a pilot. The long-term Delhi Cooling Action Plan is part of BeCool, the Swiss-funded project that makes up most of India's international heat money in the chart above.</p>
     -->
 
-    <h2 class="project-heading">Challenges</h2>
-    <p class="chart-intro">
-
-
-    </p>
-
     <h2 class="project-heading">Conclusions</h2>
     <p class="chart-intro">
 Climate vulnerability is well measured, though adaptation finance is not yet well targeted to vulnerabilities, both at the country level and within cities. 
@@ -206,7 +204,7 @@ High emitters should continue to increase their climate finance to match their r
 
     </p>
 
-      <h2 class="project-heading">Methods</h2>
+      <h2 class="project-heading">Methods & Challenges </h2>
  <p class="chart-intro">
 This project uses publicly available data on climate vulnerability, greenhouse gas emissions, and climate-related development finance to explore the relationship between vulnerability and funding. It also examines Delhi's Heat Action Plans to assess how adaptation funding is being used at the local level. 
 
