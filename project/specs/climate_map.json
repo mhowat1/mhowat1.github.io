@@ -2,7 +2,7 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "description": "World map with three views. Projected warming is greatest at high northern latitudes, in Canada, Russia and Scandinavia. Projected extra warm-spell days are greatest near the equator. Climate vulnerability (ND-GAIN) is highest in sub-Saharan Africa, South Asia and small island states. Use the buttons to change the view; the emissions scenario and period dropdowns apply to the temperature view only.",
   "title": {
-    "text": "The far north warms most, but the tropics face more of the harm",
+    "text": "The far north warms most, but the tropics are most vulnerable",
     "subtitle": {
       "expr": "view === 'warming' ? ['Projected change in annual mean temperature (°C) vs 1995–2014, median of CMIP6 models.', 'Since land warms faster than the ocean, most countries warm more than the reported global average increase.'] : view === 'warm_spells' ? ['Projected extra warm-spell days per year, 2040–2070 vs 1960–1990 under a mid-range emissions scenario (RCP4.5).'] : ['ND-GAIN vulnerability, 0–1 (higher = more vulnerable). Combines exposure to climate change,', 'sensitivity to it, and capacity to adapt. Hover over a country to see the three parts.']"
     },
