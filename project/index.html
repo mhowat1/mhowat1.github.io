@@ -208,12 +208,14 @@ High emitters should continue to increase their climate finance to match their r
       <h2 class="project-heading">Methods & Challenges </h2>
  <p class="chart-intro">
 This project uses publicly available data on climate vulnerability, greenhouse gas emissions, and climate-related development finance to explore the relationship between vulnerability and funding. It also examines Delhi's Heat Action Plans to assess how adaptation funding is being used at the local level. 
+</p>
+<p class="chart-intro">
+Python scripts download, clean, and export the data, using APIs where available (the World Bank Climate Change Knowledge Portal, World Bank API, and Open-Meteo for modelled past and future temperatures in Delhi). Other data is downloaded as CSV, ZIP, or Excel. The Delhi Heat Action Plan was hand-coded. The charts are created in Vega-Lite. 
+</p>
+<p class="chart-intro">
+The biggest data cleaning challenges were normalizing country names across datasets using the World Bank ISO codes, converting UNEP's adaptation need per income group into a per-country metric, and converting Delhi's heat plan into a structured dataset. The largest limitation is that the donor comparison covers only bilateral finance, and leaves out large emitters that do not report to the OECD (e.g., China, India, Russia).
 
-Python scripts download, clean, and export the data, using APIs where available (the World Bank Climate Change Knowledge Portal, World Bank API, and Open-Meteo for past weather records in Delhi). Other data is downloaded as CSV, ZIP, or Excel. The Delhi Heat Action Plan was hand-coded. The charts are created in Vega-Lite. 
-
-The biggest data cleaning challenges were normalizing country names across datasets using the World Bank ISO codes, coverting UNEP's adaptation need per income group into a per-country metric, and converting Delhi's heat plan into a structured dataset. The largest limitation in the data is that the OECD's climate finance data only includes bilateral finance, and does not include large emitters that do not report to the OECD (e.g., China, India, Russia).
-
-See the <a href="#data-sources">Data Sources</a> section.for links and detailed descriptions of all data used in this project.
+See the <a href="#data-sources">Data Sources</a> section for links and detailed descriptions of all data used in this project.
  </p>
 
 <h2 class="project-heading" id="data-sources">Data Sources</h2>
@@ -281,7 +283,7 @@ See the <a href="#data-sources">Data Sources</a> section.for links and detailed 
       <li><a href="https://www.linkedin.com/in/meghan-howat-462604154/">LinkedIn</a></li>
       <li><a href="mailto:m.l.howat@lse.ac.uk">Email</a></li>
     </ul>
-    <span class="muted">© 2026 Meghan Howat</span>
+    <span class="muted">© 2027 Meghan Howat</span>
   </div>
 </footer>
 
