@@ -84,13 +84,6 @@
   <h2 class="project-heading">Project Aims</h2>
   <p class="chart-intro">This project investigates who is most vulnerable to the effects of climate change, who provides adaptation funding, and what this funding is used for in practice, using Delhi's Heat Plans as a case study.</p>
 
-  <h2 class="project-heading">Methods</h2>
- <p class="chart-intro">
-This project uses publicly available data on climate vulnerability, greenhouse gas emissions, and climate-related development finance to explore the relationship between vulnerability and funding. It also examines Delhi's Heat Action Plans to assess how adaptation funding is being used at the local level. 
-Python scripts download, clean, and export the data, using APIs where available (the World Bank Climate Change Knowledge Portal, World Bank API, and Open-Meteo for past weather records in Delhi). Other data is downloaded as CSV, ZIP, or Excel. The Delhi Heat Action Plan was hand-coded. The charts are created in Vega-Lite. 
-See the <a href="#data-sources">Data Sources</a> section.for links and detailed descriptions of all data used in this project.
- </p>
-
   <section class="chart-section">
 
     <!-- 1. Who heats up, and who is vulnerable: one map, three views -->
@@ -199,6 +192,12 @@ What is the real impact of heat on Delhi's population, and how does the city pla
     <p class="chart-intro"><strong>What could come first.</strong> Cool roofs are the closest thing in the plan to an answer for hot homes. It says they can lower indoor temperatures by 2 to 5°C at relatively low cost. When charities fitted them in Delhi slums, residents reported sleeping better (page 133). But the city's own action for slum roofs is still a pilot. The long-term Delhi Cooling Action Plan is part of BeCool, the Swiss-funded project that makes up most of India's international heat money in the chart above.</p>
     -->
 
+    <h2 class="project-heading">Challenges</h2>
+    <p class="chart-intro">
+
+
+    </p>
+
     <h2 class="project-heading">Conclusions</h2>
     <p class="chart-intro">
 Climate vulnerability is well measured, though adaptation finance is not yet well targeted to vulnerabilities, both at the country level and within cities. 
@@ -206,6 +205,18 @@ Climate vulnerability is well measured, though adaptation finance is not yet wel
 High emitters should continue to increase their climate finance to match their responsibility for climate change, and at the local level, cities and municipalities receiving finance should ensure their adaptation plans cover pertinent local vulnerabilities (e.g. nighttime heat in Delhi). 
 
     </p>
+
+      <h2 class="project-heading">Methods</h2>
+ <p class="chart-intro">
+This project uses publicly available data on climate vulnerability, greenhouse gas emissions, and climate-related development finance to explore the relationship between vulnerability and funding. It also examines Delhi's Heat Action Plans to assess how adaptation funding is being used at the local level. 
+
+Python scripts download, clean, and export the data, using APIs where available (the World Bank Climate Change Knowledge Portal, World Bank API, and Open-Meteo for past weather records in Delhi). Other data is downloaded as CSV, ZIP, or Excel. The Delhi Heat Action Plan was hand-coded. The charts are created in Vega-Lite. 
+
+The biggest data cleaning challenges were normalizing country names across datasets using the World Bank ISO codes, coverting UNEP's adaptation need per income group into a per-country metric, and converting Delhi's heat plan into a structured dataset. The largest limitation in the data is that the OECD's climate finance data only includes bilateral finance, and does not include large emitters that do not report to the OECD (e.g., China, India, Russia).
+
+See the <a href="#data-sources">Data Sources</a> section.for links and detailed descriptions of all data used in this project.
+ </p>
+
 <h2 class="project-heading" id="data-sources">Data Sources</h2>
   <table class="simple data-table">
   <thead>
